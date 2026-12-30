@@ -78,6 +78,8 @@ Rules:
 - Phase 2 evidence: `TDD/evidence/F2/phpunit.log` and `TDD/evidence/F2/phpunit.xml`.
 - Phase 3 idempotent API implementation is green on branch `feat/TDD_phase3`.
 - Phase 3 evidence: `TDD/evidence/F3/phpunit.log` and `TDD/evidence/F3/phpunit.xml`.
+- Phase 4 migration engine is green on branch `feat/TDD_phase4`.
+- Phase 4 evidence: `TDD/evidence/F4/phpunit.log` and `TDD/evidence/F4/phpunit.xml`.
 - Phase 1 configurability implementation is green on branch `feat/TDD_phase1`.
 - Phase 1 evidence: `TDD/evidence/F1/phpunit.log` and `TDD/evidence/F1/phpunit.xml`.
 

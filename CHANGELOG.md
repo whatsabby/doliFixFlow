@@ -18,6 +18,7 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 - Brand and generic profile catalogs outside core source logic.
 - Phase 2 ticket status, transition, and role visibility domain rules.
 - Phase 3 idempotency ledger, API conflict contracts, and ticket payload filtering.
+- Phase 4 migration engine with dry-run, source identity dedupe, and resume support.
 
 ### Changed
 - _Pending_
