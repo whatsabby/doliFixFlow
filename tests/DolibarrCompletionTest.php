@@ -74,4 +74,29 @@ final class DolibarrCompletionTest extends TestCase
         self::assertIsString($descriptor);
         self::assertStringContainsString("_load_tables('/letsfixtickets/sql/')", $descriptor);
     }
+
+    public function testNativeTicketExtrafieldInstallerDeclaresApprovedFields(): void
+    {
+        $installerPath = $this->moduleRoot() . '/class/letsfixticketsextrafields.class.php';
+
+        self::assertFileExists($installerPath);
+        $installer = file_get_contents($installerPath);
+        self::assertIsString($installer);
+        self::assertStringContainsString("'ticket'", $installer);
+        self::assertStringContainsString('addExtraField(', $installer);
+
+        foreach ([
+            'device_type',
+            'device_brand',
+            'device_model',
+            'reception_visual_inspection',
+            'sc_ticket_id',
+            'sc_customer_id',
+            'sc_agent_id',
+            'sc_attachment_id',
+            'ticket_origin',
+        ] as $field) {
+            self::assertStringContainsString("'" . $field . "'", $installer);
+        }
+    }
 }

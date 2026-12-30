@@ -31,8 +31,12 @@ final class NativeTicketIntegrationTest extends TestCase
         $adapter = NativeTicketAdapter::create();
 
         self::assertSame(0, $adapter->nativeStatus('new'));
-        self::assertSame(3, $adapter->nativeStatus('closed'));
-        self::assertSame(2, $adapter->nativeStatus('waiting_customer'));
+        self::assertSame(2, $adapter->nativeStatus('assigned'));
+        self::assertSame(3, $adapter->nativeStatus('in_progress'));
+        self::assertSame(5, $adapter->nativeStatus('waiting_customer'));
+        self::assertSame(7, $adapter->nativeStatus('waiting_internal'));
+        self::assertSame(8, $adapter->nativeStatus('closed'));
+        self::assertSame(9, $adapter->nativeStatus('canceled'));
     }
 
     public function testUnknownStatusMappingIsRejected(): void
@@ -67,21 +71,33 @@ final class NativeTicketIntegrationTest extends TestCase
     public function testCustomerIdentityMapsOnceToThirdParty(): void
     {
         $adapter = NativeTicketAdapter::create();
+        $adapter->registerIdentityMapping('customer', 'supportcandy', '900', 'thirdparty', 11);
 
         $first = $adapter->mapIdentity('customer', 'supportcandy', '900');
         $second = $adapter->mapIdentity('customer', 'supportcandy', '900');
 
         self::assertSame($first, $second);
-        self::assertSame(['type' => 'thirdparty', 'target_id' => 42], $first);
+        self::assertSame(['type' => 'thirdparty', 'target_id' => 11], $first);
     }
 
     public function testAgentIdentityMapsToDolibarrUserWithoutNumericEqualityAssumption(): void
     {
         $adapter = NativeTicketAdapter::create();
+        $adapter->registerIdentityMapping('agent', 'supportcandy', '900', 'dolibarr_user', 2);
 
         $mapping = $adapter->mapIdentity('agent', 'supportcandy', '900');
 
-        self::assertSame(['type' => 'dolibarr_user', 'target_id' => 7], $mapping);
+        self::assertSame(['type' => 'dolibarr_user', 'target_id' => 2], $mapping);
+    }
+
+    public function testUnmappedIdentityDoesNotInventNativeTargetId(): void
+    {
+        $adapter = NativeTicketAdapter::create();
+
+        $this->expectException(NativeTicketIntegrationException::class);
+        $this->expectExceptionMessage('No native target mapping for customer');
+
+        $adapter->mapIdentity('customer', 'supportcandy', 'unmapped-900');
     }
 
     public function testAttachmentUsesNativeDocumentPath(): void

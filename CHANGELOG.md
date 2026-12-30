@@ -26,6 +26,7 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 - Phase 9 REST route contract, authorization, replay, conflict, masking, and pagination behavior.
 - Phase 10 staging reconciliation, resume, package-layout validation, and checksum manifest behavior.
 - Dolibarr mapping DAO/table, REST API skeleton, operational ticket pages, migration CLI, and package build guard.
+- Idempotent native Ticket extrafield installation and Phase C staging validation for CRUD, assignment, native catalogs, and document storage.
 
 ### Changed
 - _Pending_

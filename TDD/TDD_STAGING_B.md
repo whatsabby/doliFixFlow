@@ -2,7 +2,7 @@
 
 > Phase: Staging B
 > Track: Letsfix-first live staging lifecycle
-> Status: 0.6.2 staging candidate active; table creation and reactivation verified, residual lifecycle fixtures pending
+> Status: Stage B observations used 0.6.2; current staging module is 0.6.3 per Stage C. Residual Stage B fixtures remain.
 > Source: `lf_specs_definition/staging_stage_b_definition.md`
 
 ## 1) Test objective

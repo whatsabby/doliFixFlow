@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$OutputDirectory = "dist/staging",
-    [string]$Version = "0.6.2",
+    [string]$Version = "0.6.3",
     [switch]$StagingCandidate,
     [switch]$OwnerAuthorized
 )
@@ -31,7 +31,7 @@ if (-not (Test-Path $manifestFile)) {
 }
 
 $entries = @(Get-Content -LiteralPath $manifestFile | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
-$requiredFiles = @('core/modules/modLetsfixTickets.class.php', 'sql/llx_letsfixtickets_mapping.sql', 'sql/llx_letsfixtickets_mapping.key.sql')
+$requiredFiles = @('core/modules/modLetsfixTickets.class.php', 'class/letsfixticketsextrafields.class.php', 'sql/llx_letsfixtickets_mapping.sql', 'sql/llx_letsfixtickets_mapping.key.sql')
 $requiredDirectories = @('admin/', 'class/', 'sql/', 'langs/', 'lib/', 'docs/')
 foreach ($required in $requiredFiles) {
     if ($entries -notcontains $required) {
@@ -89,7 +89,7 @@ try {
     $archive = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
     try {
         $archivePaths = @($archive.Entries | ForEach-Object { $_.FullName })
-        foreach ($required in @('letsfixtickets/core/modules/modLetsfixTickets.class.php', 'letsfixtickets/sql/llx_letsfixtickets_mapping.sql', 'letsfixtickets/sql/llx_letsfixtickets_mapping.key.sql')) {
+        foreach ($required in @('letsfixtickets/core/modules/modLetsfixTickets.class.php', 'letsfixtickets/class/letsfixticketsextrafields.class.php', 'letsfixtickets/sql/llx_letsfixtickets_mapping.sql', 'letsfixtickets/sql/llx_letsfixtickets_mapping.key.sql')) {
             if ($archivePaths -notcontains $required) {
                 throw "Built ZIP is missing required entry: $required"
             }

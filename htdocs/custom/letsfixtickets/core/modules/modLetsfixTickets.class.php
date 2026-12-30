@@ -20,7 +20,7 @@ class modLetsfixTickets extends DolibarrModules
         $this->descriptionlong = 'Letsfix-first Dolibarr module with native Ticket integration and SupportCandy migration preparation.';
         $this->editor_name = 'Letsfix';
         $this->editor_url = '';
-        $this->version = '0.6.2';
+        $this->version = '0.6.3';
         $this->const_name = 'MAIN_MODULE_' . strtoupper($this->name);
         $this->picto = 'ticket';
 
@@ -135,7 +135,17 @@ class modLetsfixTickets extends DolibarrModules
         $result = $this->_init($sql, $options);
 
         if ($result > 0) {
-            $this->_load_tables('/letsfixtickets/sql/');
+            if ($this->_load_tables('/letsfixtickets/sql/') <= 0) {
+                $this->error = 'Unable to load Letsfix Tickets SQL files.';
+                return 0;
+            }
+
+            require_once DOL_DOCUMENT_ROOT.'/custom/letsfixtickets/class/letsfixticketsextrafields.class.php';
+            $extraFieldResult = LetsfixTicketsExtrafields::install($this->db);
+            if ($extraFieldResult['result'] <= 0) {
+                $this->error = 'Unable to install native Ticket extrafield '.$extraFieldResult['field'].': '.$extraFieldResult['error'];
+                return 0;
+            }
         }
 
         return $result;
