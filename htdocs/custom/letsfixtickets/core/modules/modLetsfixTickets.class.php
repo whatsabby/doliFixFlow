@@ -20,7 +20,7 @@ class modLetsfixTickets extends DolibarrModules
         $this->descriptionlong = 'Letsfix-first Dolibarr module with native Ticket integration and SupportCandy migration preparation.';
         $this->editor_name = 'Letsfix';
         $this->editor_url = '';
-        $this->version = '0.6.0';
+        $this->version = '0.6.2';
         $this->const_name = 'MAIN_MODULE_' . strtoupper($this->name);
         $this->picto = 'ticket';
 
@@ -118,7 +118,7 @@ class modLetsfixTickets extends DolibarrModules
             'user' => 2,
         );
 
-        $this->depends = array('ticket');
+        $this->depends = array('modTicket');
         $this->required_by = array();
         $this->conflict_with = array();
 
@@ -135,7 +135,7 @@ class modLetsfixTickets extends DolibarrModules
         $result = $this->_init($sql, $options);
 
         if ($result > 0) {
-            $this->_load_tables('/letsfixtickets/sql');
+            $this->_load_tables('/letsfixtickets/sql/');
         }
 
         return $result;

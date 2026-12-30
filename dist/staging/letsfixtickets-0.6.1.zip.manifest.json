@@ -1,0 +1,53 @@
+{
+  "type": "staging-candidate",
+  "zip_sha256": "c0541e850c00957abf00d8a944265ad2fb5806424e3564c698dc28dd9db9dfa6",
+  "files": {
+    "class/letsfixticketsmapping.class.php": {
+      "size": 2353,
+      "sha256": "a510c57a264288cf3d5c6af69da213b6926343bdd3a5a58f00a09c8389d4f1ce"
+    },
+    "class/api_letsfixtickets.class.php": {
+      "size": 1448,
+      "sha256": "2b79963a249d43125837c2d556dc68469cfa1a5491a14f21d00db8d5aec38874"
+    },
+    "langs/en_US/letsfixtickets.lang": {
+      "size": 172,
+      "sha256": "04659a2994b6cd850bee9a7100b76b9a479e30818014dd7f2e2eb0b54237c454"
+    },
+    "admin/migration.php": {
+      "size": 768,
+      "sha256": "cc72af09933fb32f8085ef66d1abd2a80dfcfe2e1c9cbb216bda1eaa215033e8"
+    },
+    "sql/llx_letsfixtickets_mapping.sql": {
+      "size": 449,
+      "sha256": "7bde6f0ffa6a66429ed6a8d4135e3cddb09dcf98a2357fe5fa3f8443da2e5d5e"
+    },
+    "core/modules/modLetsfixTickets.class.php": {
+      "size": 5049,
+      "sha256": "62354ac886108410d1c20f3f267b60365bba39389ad9bc488578078b8560eba1"
+    },
+    "ticket_card.php": {
+      "size": 759,
+      "sha256": "f67c0a0e28d761524c1506e824a618107f9b6d48aadc1e200a6a9d2fd10ebc2d"
+    },
+    "ticket_list.php": {
+      "size": 1214,
+      "sha256": "a33b6f3a2ee0a14303adb5d7b82a27600dcba6ac016f29558526536b57ac2b14"
+    },
+    "scripts/migrate_supportcandy.php": {
+      "size": 1211,
+      "sha256": "f346d3559344197586e8829c2172305332139f5fb43fc3989ee8a37f232ef9bc"
+    },
+    "admin/setup.php": {
+      "size": 636,
+      "sha256": "01a1ef2c076befc2a9ed132d9665cac97b3e5398b163c4973af3881f9ed51755"
+    },
+    "sql/llx_letsfixtickets_mapping.key.sql": {
+      "size": 253,
+      "sha256": "a9082dfe7670650300f4f5563af4d86014fc29349f2198c79c95f4c596dbf7c9"
+    }
+  },
+  "zip": "letsfixtickets-0.6.1.zip",
+  "version": "0.6.1",
+  "package": "letsfixtickets"
+}

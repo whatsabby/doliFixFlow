@@ -62,7 +62,16 @@ final class DolibarrCompletionTest extends TestCase
 
         self::assertIsString($descriptor);
         self::assertStringContainsString("rights_class = 'letsfixtickets'", $descriptor);
+        self::assertStringContainsString("depends = array('modTicket')", $descriptor);
         self::assertStringContainsString("'tickets'", $descriptor);
         self::assertStringContainsString("'migrate'", $descriptor);
+    }
+
+    public function testDescriptorLoadsSqlWithTrailingSlash(): void
+    {
+        $descriptor = file_get_contents($this->moduleRoot() . '/core/modules/modLetsfixTickets.class.php');
+
+        self::assertIsString($descriptor);
+        self::assertStringContainsString("_load_tables('/letsfixtickets/sql/')", $descriptor);
     }
 }

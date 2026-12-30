@@ -5,3 +5,4 @@ PROJECT_MEMORY.md
 .phpunit.result.cache
 *.sql
 *.cache
+!htdocs/custom/letsfixtickets/sql/*.sql
