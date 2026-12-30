@@ -2,7 +2,7 @@
 
 > Phase: 8
 > Track: Letsfix-first Dolibarr UI and role boundaries
-> Status: Draft for review
+> Status: Green — implementation complete (2026-12-30)
 > Source: `lf_specs_definition/phase_8_definition.md`
 
 ## 1) Test objective
@@ -90,4 +90,15 @@ Covered: UI leakage, permission drift, menu visibility. Not covered: external AP
 
 ## 13) Entry/exit gates
 
-Entry: Phase 7 green. Exit: UI/permission evidence complete.
+### Entry gate
+
+- [x] `lf_specs_definition/phase_8_definition.md` approved.
+- [x] Phase 7 evidence reviewed.
+- [x] Role and visibility assumptions confirmed.
+
+### Exit gate
+
+- [x] All green criteria satisfied at unit-test level.
+- [x] Evidence set complete at `TDD/evidence/F8/`.
+- Live Dolibarr menu, screen, and permission checks remain staging gates.
+- Approval to move to Phase 9 TDD drafting.
