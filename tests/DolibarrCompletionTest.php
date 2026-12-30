@@ -45,8 +45,12 @@ final class DolibarrCompletionTest extends TestCase
 
         $list = file_get_contents($this->moduleRoot() . '/ticket_list.php');
         self::assertIsString($list);
-        self::assertStringContainsString('restrictedArea', $list);
+        self::assertStringContainsString('letsfixRequireTicketReadAccess()', $list);
         self::assertStringContainsString('unresolved', $list);
+        self::assertStringContainsString('new Ticket($db)', $list);
+        self::assertStringContainsString('->fetchAll(', $list);
+        self::assertStringContainsString("getEntity('ticket')", $list);
+        self::assertStringNotContainsString('Native Dolibarr Ticket list integration is pending.', $list);
     }
 
     public function testModuleHasMigrationCliAndPackageBuildFiles(): void
@@ -73,5 +77,48 @@ final class DolibarrCompletionTest extends TestCase
 
         self::assertIsString($descriptor);
         self::assertStringContainsString("_load_tables('/letsfixtickets/sql/')", $descriptor);
+    }
+
+    public function testNativeTicketExtrafieldInstallerDeclaresApprovedFields(): void
+    {
+        $installerPath = $this->moduleRoot() . '/class/letsfixticketsextrafields.class.php';
+
+        self::assertFileExists($installerPath);
+        $installer = file_get_contents($installerPath);
+        self::assertIsString($installer);
+        self::assertStringContainsString("'ticket'", $installer);
+        self::assertStringContainsString('addExtraField(', $installer);
+
+        foreach ([
+            'device_type',
+            'device_brand',
+            'device_model',
+            'reception_visual_inspection',
+            'sc_ticket_id',
+            'sc_customer_id',
+            'sc_agent_id',
+            'sc_attachment_id',
+            'ticket_origin',
+        ] as $field) {
+            self::assertStringContainsString("'" . $field . "'", $installer);
+        }
+    }
+
+    public function testGlobalAdministratorCanReadModulePagesWithoutGrantingNormalUsersAccess(): void
+    {
+        $libraryPath = $this->moduleRoot() . '/lib/letsfixtickets.lib.php';
+
+        self::assertFileExists($libraryPath);
+        $library = file_get_contents($libraryPath);
+        self::assertIsString($library);
+        self::assertStringContainsString('if (empty($user->admin))', $library);
+        self::assertStringContainsString("restrictedArea(\$user, 'letsfixtickets'", $library);
+        self::assertStringContainsString("restrictedArea(\$user, 'ticket')", $library);
+
+        foreach (['ticket_list.php', 'ticket_card.php'] as $page) {
+            $contents = file_get_contents($this->moduleRoot() . '/' . $page);
+            self::assertIsString($contents);
+            self::assertStringContainsString('letsfixRequireTicketReadAccess();', $contents);
+        }
     }
 }

@@ -90,7 +90,9 @@ Rules:
 - Phase 6 live Dolibarr activation in a 20.0.2 staging instance remains a manual TDD gate.
 - Phase 7 native Ticket adapter is unit-green on branch `feat/TDD_phase7`.
 - Phase 7 evidence: `TDD/evidence/F7/phpunit.log` and `TDD/evidence/F7/phpunit.xml`.
-- Phase 7 live Dolibarr CRUD, extrafield, document, and relationship checks remain manual staging gates.
+- Phase 7 / staging Stage C live validation completed on Dolibarr 20.0.2; initial evidence is in `TDD/evidence/staging/native_ticket/phase_c_live_validation.md`.
+- Follow-up permission fix: global admins can access the custom native Ticket list; regular users still require Letsfix and native Ticket read rights. Verified with staging module 0.6.6.
+- Dolibarr 24.x Ticket status and ExtraFields source signatures were reviewed; 24.x runtime remains untested.
 - Phase 8 operational UI policy is unit-green on branch `feat/TDD_phase8`.
 - Phase 8 evidence: `TDD/evidence/F8/phpunit.log` and `TDD/evidence/F8/phpunit.xml`.
 - Live Dolibarr menu, screen, and permission checks remain manual staging gates.
@@ -100,7 +102,7 @@ Rules:
 - Phase 10 staging/package validation is unit-green on branch `feat/TDD_phase10`.
 - Phase 10 evidence: `TDD/evidence/F10/phpunit.log` and `TDD/evidence/F10/phpunit.xml`.
 - The Dolibarr module source now includes a mapping SQL/DAO, REST API skeleton, ticket list/detail pages, migration CLI, and guarded package build script.
-- Live Dolibarr activation, authorized SupportCandy export, real database migration, staging HTTP verification, package build, checksum, and formal owner decision remain external gates.
+- Authorized SupportCandy export, real database migration, Stage D–G validation, release packaging, and formal owner decision remain external gates.
 - The live execution plan is `STAGING_EXECUTION_PLAN.md` on branch `feat/staging-execution_plan`.
 - Stage A live baseline captured: Dolibarr 20.0.2, PHP 8.2.35, Apache 2.4.69/OpenSSL 1.1.1w, MariaDB 10.6.28, UTF8MB4/utf8mb4_general_ci.
 - Stage A native Ticket module 56000 is enabled; role fixtures and production-isolation review remain pending.
@@ -109,7 +111,7 @@ Rules:
 - Local-only Dolibarr prerequisite specifications are in `dolibarr_prerequisites_specs/README.md`.
 - The local-only consolidated checklist is `DOLIBARR_FUNCTIONAL_PREREQUISITES.md`.
 - Staging, authorized exports, live UI/API, real migration, and packaging deployment remain external gates.
-- No Dolibarr release package or ZIP artifact has been created.
+- No distributable release ZIP has been created; staging-only candidates are under `dist/staging/`.
 
 ## 9) Repo docs / versioning
 

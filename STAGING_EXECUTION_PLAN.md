@@ -1,15 +1,15 @@
 # Dolibarr Staging Execution Plan
 
 > Scope: Letsfix-first Dolibarr staging, migration, validation, and package eligibility
-> Status: Draft for approval
-> Branch: `feat/staging-execution_plan`
+> Status: Execution in progress; Stage C validated on Dolibarr 20.0.2
+> Branch: `feat/execution_plan_phaseC`
 > Production cutover: explicitly excluded
 
 ## Objective
 
 Provide an ordered, evidence-driven plan for converting the green local implementation into a validated Dolibarr module and, only after formal approval, a distributable package.
 
-This plan does not execute live staging, modify production, access SupportCandy, publish a release, or build a ZIP.
+Execution is authorized in staging only. Production access/cutover, SupportCandy export access, release publication, and distributable ZIP creation remain excluded until their later gates.
 
 ## Preconditions
 
@@ -56,10 +56,12 @@ Evidence:
 
 Exit gate:
 
-- [ ] Descriptor activates and deactivates cleanly.
+- [x] Descriptor activates and deactivates cleanly.
 - [ ] Missing native Ticket dependency blocks activation.
 - [ ] Reinstall is idempotent.
-- [ ] Setup page and permissions are reachable.
+- [x] Setup page and admin permissions are reachable.
+
+Stage B has verified activation/deactivation/reactivation and setup reachability with candidate 0.6.3. The missing-Ticket negative case and full remove/reinstall remain open.
 
 Evidence:
 
@@ -79,10 +81,10 @@ Evidence:
 
 Exit gate:
 
-- [ ] Native objects remain source of truth.
-- [ ] Extrafields round-trip successfully.
-- [ ] Source identities remain traceable.
-- [ ] No custom table duplicates native data.
+- [x] Native objects remain source of truth.
+- [x] Extrafields round-trip successfully.
+- [x] Source identities remain traceable through synthetic ticket metadata; source-catalog mapping remains provisional.
+- [x] No custom table duplicates native data.
 
 Evidence:
 

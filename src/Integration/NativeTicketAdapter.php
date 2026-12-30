@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace Letsfix\Tickets\Integration;
 
+use Letsfix\Tickets\Mapping\MappingException;
+use Letsfix\Tickets\Mapping\SourceIdentityRegistry;
+
 final class NativeTicketAdapter
 {
-    private array $identityMap = [];
-
     private array $tickets = [];
+
+    private SourceIdentityRegistry $identityRegistry;
 
     private function __construct()
     {
+        $this->identityRegistry = new SourceIdentityRegistry();
     }
 
     public static function create(): self
@@ -37,8 +41,12 @@ final class NativeTicketAdapter
     {
         $mapping = [
             'new' => 0,
-            'waiting_customer' => 2,
-            'closed' => 3,
+            'assigned' => 2,
+            'in_progress' => 3,
+            'waiting_customer' => 5,
+            'waiting_internal' => 7,
+            'closed' => 8,
+            'canceled' => 9,
         ];
 
         if (!isset($mapping[$statusCode])) {
@@ -50,28 +58,54 @@ final class NativeTicketAdapter
 
     public function mapIdentity(string $entityType, string $sourceSystem, string $sourceId): array
     {
-        $sourceSystem = trim($sourceSystem);
-        $sourceId = trim($sourceId);
-
-        if ($entityType === '' || $sourceSystem === '' || $sourceId === '') {
+        if (trim($entityType) === '' || trim($sourceSystem) === '' || trim($sourceId) === '') {
             throw new NativeTicketIntegrationException('Missing source identity mapping');
         }
 
-        $key = $entityType . '\0' . $sourceSystem . '\0' . $sourceId;
-        if (isset($this->identityMap[$key])) {
-            return $this->identityMap[$key];
-        }
-
-        if ($entityType === 'customer') {
-            $mapping = ['type' => 'thirdparty', 'target_id' => 42];
-        } elseif ($entityType === 'agent') {
-            $mapping = ['type' => 'dolibarr_user', 'target_id' => 7];
-        } else {
+        if (!in_array($entityType, ['customer', 'agent'], true)) {
             throw new NativeTicketIntegrationException('Unsupported source identity entity type: ' . $entityType);
         }
 
-        $this->identityMap[$key] = $mapping;
-        return $mapping;
+        $mapping = $this->identityRegistry->resolve($sourceSystem, $entityType, $sourceId);
+        if ($mapping === null) {
+            throw new NativeTicketIntegrationException('No native target mapping for ' . $entityType);
+        }
+
+        return ['type' => $mapping['target_type'], 'target_id' => $mapping['target_id']];
+    }
+
+    public function registerIdentityMapping(
+        string $entityType,
+        string $sourceSystem,
+        string $sourceId,
+        string $targetType,
+        int $targetId
+    ): array {
+        $expectedTargetType = [
+            'customer' => 'thirdparty',
+            'agent' => 'dolibarr_user',
+        ][$entityType] ?? null;
+
+        if ($expectedTargetType === null) {
+            throw new NativeTicketIntegrationException('Unsupported source identity entity type: ' . $entityType);
+        }
+        if ($targetType !== $expectedTargetType || $targetId < 1) {
+            throw new NativeTicketIntegrationException('Invalid native target mapping for ' . $entityType);
+        }
+
+        try {
+            $mapping = $this->identityRegistry->register(
+                $sourceSystem,
+                $entityType,
+                $sourceId,
+                $targetType,
+                $targetId
+            );
+        } catch (MappingException $exception) {
+            throw new NativeTicketIntegrationException($exception->getMessage(), 0, $exception);
+        }
+
+        return ['type' => $mapping['target_type'], 'target_id' => $mapping['target_id']];
     }
 
     public function attachDocument(

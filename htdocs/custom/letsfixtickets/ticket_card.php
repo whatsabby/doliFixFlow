@@ -14,7 +14,8 @@ if (! $res) {
     die('Include of main.inc.php fails');
 }
 
-restrictedArea($user, 'letsfixtickets', 0, '', 'read');
+require_once __DIR__.'/lib/letsfixtickets.lib.php';
+letsfixRequireTicketReadAccess();
 
 $id = (int) GETPOST('id', 'int');
 llxHeader('', 'Letsfix Ticket');
