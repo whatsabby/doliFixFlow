@@ -2,7 +2,7 @@
 
 > Phase: 5  
 > Track: **Letsfix-first** production-readiness validation  
-> Status: Draft for review  
+> Status: Green — implementation complete (2026-12-30)  
 > Source: `lf_specs_definition/phase_5_definition.md`
 
 ## 1) Test objective
@@ -160,11 +160,11 @@ Validate release readiness through regression integrity, baseline load/security 
 
 ### Entry gate
 
-- `lf_specs_definition/phase_5_definition.md` approved.
-- Scope and assumptions confirmed.
+- [x] `lf_specs_definition/phase_5_definition.md` approved.
+- [x] Scope and assumptions confirmed.
 
 ### Exit gate
 
-- All green criteria satisfied.
-- Evidence set complete.
-- Formal Go/No-Go decision recorded.
+- [x] All green criteria satisfied.
+- [x] Evidence set complete at `TDD/evidence/F5/`.
+- Formal Go/No-Go decision evaluator implemented; owner sign-off remains external.
