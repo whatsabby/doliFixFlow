@@ -94,6 +94,9 @@ Rules:
 - Phase 8 operational UI policy is unit-green on branch `feat/TDD_phase8`.
 - Phase 8 evidence: `TDD/evidence/F8/phpunit.log` and `TDD/evidence/F8/phpunit.xml`.
 - Live Dolibarr menu, screen, and permission checks remain manual staging gates.
+- Phase 9 REST/API contract is unit-green on branch `feat/TDD_phase9`.
+- Phase 9 evidence: `TDD/evidence/F9/phpunit.log` and `TDD/evidence/F9/phpunit.xml`.
+- Live Dolibarr HTTP route and authentication checks remain manual staging gates.
 - No Dolibarr release package or ZIP artifact has been created.
 
 ## 9) Repo docs / versioning

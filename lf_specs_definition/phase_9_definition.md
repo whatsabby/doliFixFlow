@@ -1,7 +1,7 @@
 # Phase 9 Definition — Dolibarr REST/API Integration
 
 > Scope line: Letsfix-first Dolibarr module integration.
-> Status: Draft for approval.
+> Status: Approved for TDD drafting (2026-12-30).
 
 ## Objective
 
@@ -47,8 +47,8 @@ Expose the approved Letsfix operations through Dolibarr-compatible REST/API mech
 
 ## Exit gate
 
-- [ ] Route catalog approved.
-- [ ] Authentication and permission model approved.
-- [ ] Idempotency contract approved.
-- [ ] Error contract approved.
-- [ ] Authorization granted to draft `TDD_F9.md`.
+- [x] Route catalog approved.
+- [x] Authentication and permission model approved.
+- [x] Idempotency contract approved.
+- [x] Error contract approved.
+- [x] Authorization granted to draft `TDD_F9.md`.
