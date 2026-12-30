@@ -1,7 +1,7 @@
 # Phase 8 Definition — Menus, Permissions and Operational UI
 
 > Scope line: Letsfix-first Dolibarr module integration.
-> Status: Draft for approval.
+> Status: Approved for TDD drafting (2026-12-30).
 
 ## Objective
 
@@ -48,8 +48,8 @@ Provide the operational Dolibarr UI and role boundaries needed to manage Letsfix
 
 ## Exit gate
 
-- [ ] Menu and permission matrix approved.
-- [ ] Screen scope approved.
-- [ ] Internal-note isolation approved.
-- [ ] UI compatibility strategy approved.
-- [ ] Authorization granted to draft `TDD_F8.md`.
+- [x] Menu and permission matrix approved.
+- [x] Screen scope approved.
+- [x] Internal-note isolation approved.
+- [x] UI compatibility strategy approved.
+- [x] Authorization granted to draft `TDD_F8.md`.

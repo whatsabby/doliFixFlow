@@ -91,7 +91,10 @@ Rules:
 - Phase 7 native Ticket adapter is unit-green on branch `feat/TDD_phase7`.
 - Phase 7 evidence: `TDD/evidence/F7/phpunit.log` and `TDD/evidence/F7/phpunit.xml`.
 - Phase 7 live Dolibarr CRUD, extrafield, document, and relationship checks remain manual staging gates.
-- No Dolibarr integration source code or package artifact has been created.
+- Phase 8 operational UI policy is unit-green on branch `feat/TDD_phase8`.
+- Phase 8 evidence: `TDD/evidence/F8/phpunit.log` and `TDD/evidence/F8/phpunit.xml`.
+- Live Dolibarr menu, screen, and permission checks remain manual staging gates.
+- No Dolibarr release package or ZIP artifact has been created.
 
 ## 9) Repo docs / versioning
 
