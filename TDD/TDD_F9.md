@@ -2,7 +2,7 @@
 
 > Phase: 9
 > Track: Letsfix-first Dolibarr API integration
-> Status: Draft for review
+> Status: Green — implementation complete (2026-12-30)
 > Source: `lf_specs_definition/phase_9_definition.md`
 
 ## 1) Test objective
@@ -94,4 +94,15 @@ Covered: API replay, conflicts, authorization, masking, contracts. Not covered: 
 
 ## 13) Entry/exit gates
 
-Entry: Phase 8 green. Exit: route/API evidence complete.
+### Entry gate
+
+- [x] `lf_specs_definition/phase_9_definition.md` approved.
+- [x] Phase 8 evidence reviewed.
+- [x] Route and permission assumptions confirmed.
+
+### Exit gate
+
+- [x] All green criteria satisfied at unit-test level.
+- [x] Evidence set complete at `TDD/evidence/F9/`.
+- Live Dolibarr HTTP route and authentication checks remain staging gates.
+- Approval to move to Phase 10 TDD drafting.
