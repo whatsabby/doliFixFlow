@@ -16,6 +16,7 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 - Fail-closed environment and native Ticket dependency preflight guards with focused tests.
 - Phase 1 configuration resolver for profile, module slug, API prefix, and brand settings.
 - Brand and generic profile catalogs outside core source logic.
+- Phase 2 ticket status, transition, and role visibility domain rules.
 
 ### Changed
 - _Pending_

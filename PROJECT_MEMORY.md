@@ -74,6 +74,8 @@ Rules:
 
 - Implement Letsfix-specific first.
 - Generic track exists under ia_specs_decisions/generic_specs/ for later.
+- Phase 2 ticket-domain implementation is green on branch `feat/TDD_phase2`.
+- Phase 2 evidence: `TDD/evidence/F2/phpunit.log` and `TDD/evidence/F2/phpunit.xml`.
 - Phase 1 configurability implementation is green on branch `feat/TDD_phase1`.
 - Phase 1 evidence: `TDD/evidence/F1/phpunit.log` and `TDD/evidence/F1/phpunit.xml`.
 

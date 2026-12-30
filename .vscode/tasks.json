@@ -1,0 +1,35 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Test Phase 2 and capture evidence",
+			"type": "shell",
+			"command": "C:\\laragon\\bin\\php\\php-8.3.30-Win32-vs16-x64\\php.exe",
+			"args": [
+				"vendor\\bin\\phpunit",
+				"--configuration",
+				"phpunit.xml.dist",
+				"--filter",
+				"TicketDomainTest",
+				"--log-junit",
+				"TDD\\evidence\\F2\\phpunit.xml"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Run complete PHPUnit suite for Phase 2 evidence",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"C:\\laragon\\bin\\php\\php-8.3.30-Win32-vs16-x64\\php.exe vendor\\bin\\phpunit --configuration phpunit.xml.dist --log-junit TDD\\evidence\\F2\\phpunit.xml > TDD\\evidence\\F2\\phpunit.log 2>&1"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}
