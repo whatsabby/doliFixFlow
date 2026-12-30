@@ -1,6 +1,6 @@
 # 05 — Package Manifest and Checksum
 
-> Status: Local implementation specification
+> Status: Green — local implementation complete (2026-12-30)
 > Scope: reproducible package manifest and checksum validation
 > Phase dependency: 10
 
@@ -30,7 +30,7 @@ Implement and test package-layout validation and integrity metadata without buil
 - Package layout tests.
 - Manifest fixtures.
 - SHA-256 mismatch fixtures.
-- JUnit/XML and console logs.
+- JUnit/XML and console logs: `TDD/evidence/spec_05/phpunit.log`, `TDD/evidence/spec_05/phpunit.xml`.
 
 ## Staging dependency
 
