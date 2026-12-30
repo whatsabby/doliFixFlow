@@ -88,8 +88,9 @@ Rules:
 - Phase 6 module skeleton is unit-green on branch `feat/TDD_phase6`.
 - Phase 6 evidence: `TDD/evidence/F6/phpunit.log` and `TDD/evidence/F6/phpunit.xml`.
 - Phase 6 live Dolibarr activation in a 20.0.2 staging instance remains a manual TDD gate.
-- Dolibarr integration roadmap is drafted in `DOLIBARR_INTEGRATION_ROADMAP.md`.
-- Integration phases 6–10 are documentation-only drafts: module skeleton, native data, UI/permissions, API, migration/staging/package.
+- Phase 7 native Ticket adapter is unit-green on branch `feat/TDD_phase7`.
+- Phase 7 evidence: `TDD/evidence/F7/phpunit.log` and `TDD/evidence/F7/phpunit.xml`.
+- Phase 7 live Dolibarr CRUD, extrafield, document, and relationship checks remain manual staging gates.
 - No Dolibarr integration source code or package artifact has been created.
 
 ## 9) Repo docs / versioning
