@@ -2,7 +2,7 @@
 
 > Phase: 3  
 > Track: **Letsfix-first** (`brand`) with deterministic API behavior  
-> Status: Draft for review  
+> Status: Green — implementation complete (2026-12-30)  
 > Source: `lf_specs_definition/phase_3_definition.md`
 
 ## 1) Test objective
@@ -161,11 +161,11 @@ Validate that write APIs are idempotent, contracts are stable, and authorization
 
 ### Entry gate
 
-- `lf_specs_definition/phase_3_definition.md` approved.
-- Scope and assumptions confirmed.
+- [x] `lf_specs_definition/phase_3_definition.md` approved.
+- [x] Scope and assumptions confirmed.
 
 ### Exit gate
 
-- All green criteria satisfied.
-- Evidence set complete.
+- [x] All green criteria satisfied.
+- [x] Evidence set complete at `TDD/evidence/F3/`.
 - Approval to move to Phase 4 TDD drafting.
