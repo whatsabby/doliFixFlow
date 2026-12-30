@@ -101,6 +101,9 @@ Rules:
 - Phase 10 evidence: `TDD/evidence/F10/phpunit.log` and `TDD/evidence/F10/phpunit.xml`.
 - The Dolibarr module source now includes a mapping SQL/DAO, REST API skeleton, ticket list/detail pages, migration CLI, and guarded package build script.
 - Live Dolibarr activation, authorized SupportCandy export, real database migration, staging HTTP verification, package build, checksum, and formal owner decision remain external gates.
+- Local-only Dolibarr prerequisite specifications are in `dolibarr_prerequisites_specs/README.md`.
+- The local-only consolidated checklist is `DOLIBARR_FUNCTIONAL_PREREQUISITES.md`.
+- Staging, authorized exports, live UI/API, real migration, and packaging deployment remain external gates.
 - No Dolibarr release package or ZIP artifact has been created.
 
 ## 9) Repo docs / versioning
