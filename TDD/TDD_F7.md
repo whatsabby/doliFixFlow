@@ -2,7 +2,7 @@
 
 > Phase: 7
 > Track: Letsfix-first native Dolibarr Ticket integration
-> Status: Draft for review
+> Status: Green — implementation complete (2026-12-30)
 > Source: `lf_specs_definition/phase_7_definition.md`
 
 ## 1) Test objective
@@ -90,4 +90,15 @@ Covered: native divergence, duplicate storage, orphan relationships. Not covered
 
 ## 13) Entry/exit gates
 
-Entry: Phase 6 green. Exit: native/data integration evidence complete.
+### Entry gate
+
+- [x] `lf_specs_definition/phase_7_definition.md` approved.
+- [x] Phase 6 evidence reviewed.
+- [x] Native reuse assumptions confirmed.
+
+### Exit gate
+
+- [x] All green criteria satisfied at unit-test level.
+- [x] Evidence set complete at `TDD/evidence/F7/`.
+- Live Dolibarr staging CRUD, extrafield, document, and relationship checks remain manual gates.
+- Approval to move to Phase 8 TDD drafting.

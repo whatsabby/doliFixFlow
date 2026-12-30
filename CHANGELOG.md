@@ -21,6 +21,7 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 - Phase 4 migration engine with dry-run, source identity dedupe, and resume support.
 - Phase 5 fail-closed release gate for regression, security, load, checklist, and rollback readiness.
 - Phase 6 Dolibarr module skeleton, descriptor metadata, lifecycle, setup page, and standard layout.
+- Phase 7 native Ticket adapter, status mapping, extrafield round-trip, source identities, and document attachment preference.
 
 ### Changed
 - _Pending_

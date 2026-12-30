@@ -1,7 +1,7 @@
 # Phase 7 Definition — Native Ticket and Data Integration
 
 > Scope line: Letsfix-first Dolibarr module integration.
-> Status: Draft for approval.
+> Status: Approved for TDD drafting (2026-12-30).
 
 ## Objective
 
@@ -47,8 +47,8 @@ Integrate the Letsfix vertical layer with native Dolibarr Ticket objects and app
 
 ## Exit gate
 
-- [ ] Native reuse decision approved.
-- [ ] Field and extrafield catalog approved.
-- [ ] Mapping scope approved.
-- [ ] Staging evidence requirements approved.
-- [ ] Authorization granted to draft `TDD_F7.md`.
+- [x] Native reuse decision approved.
+- [x] Field and extrafield catalog approved.
+- [x] Mapping scope approved.
+- [x] Staging evidence requirements approved.
+- [x] Authorization granted to draft `TDD_F7.md`.
