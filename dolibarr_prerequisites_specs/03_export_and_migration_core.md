@@ -1,6 +1,6 @@
 # 03 — Export and Migration Core
 
-> Status: Local implementation specification
+> Status: Green — local implementation complete (2026-12-30)
 > Scope: offline parsing, normalization, batch, reconciliation, resume
 > Staging required: no
 
@@ -35,7 +35,7 @@ Implement the local source/migration core that consumes privacy-approved normali
 - PHPUnit test report.
 - JSON fixture snapshots.
 - Reconciliation report fixture.
-- Red/green history in `TDD/evidence/F*/`.
+- Evidence: `TDD/evidence/spec_03/phpunit.log`, `TDD/evidence/spec_03/phpunit.xml`.
 
 ## External dependency
 
