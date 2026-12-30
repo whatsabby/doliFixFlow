@@ -2,7 +2,7 @@
 
 > Phase: 6
 > Track: Letsfix-first external Dolibarr module
-> Status: Draft for review
+> Status: Green — implementation complete (2026-12-30)
 > Source: `lf_specs_definition/phase_6_definition.md`
 
 ## 1) Test objective
@@ -92,4 +92,14 @@ Covered: module discovery, dependency failure, lifecycle duplication, partial st
 
 ## 13) Entry/exit gates
 
-Entry: Phase 6 definition approved. Exit: lifecycle green and evidence complete.
+### Entry gate
+
+- [x] `lf_specs_definition/phase_6_definition.md` approved.
+- [x] Scope and assumptions confirmed.
+
+### Exit gate
+
+- [x] All green criteria satisfied at unit-test level.
+- [x] Evidence set complete at `TDD/evidence/F6/`.
+- Staging activation must be revalidated in a live Dolibarr 20.0.2 instance.
+- Approval to move to Phase 7 TDD drafting.

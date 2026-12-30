@@ -1,7 +1,7 @@
 # Phase 6 Definition — Dolibarr Module Skeleton and Lifecycle
 
 > Scope line: Letsfix-first Dolibarr module integration.
-> Status: Draft for approval.
+> Status: Approved for TDD drafting (2026-12-30).
 
 ## Objective
 
@@ -49,8 +49,8 @@ Create the minimum external Dolibarr module skeleton, descriptor, lifecycle beha
 
 ## Exit gate
 
-- [ ] Objective approved.
-- [ ] Scope approved.
-- [ ] Dolibarr layout approved.
-- [ ] Lifecycle and compatibility assumptions approved.
-- [ ] Authorization granted to draft `TDD_F6.md`.
+- [x] Objective approved.
+- [x] Scope approved.
+- [x] Dolibarr layout approved.
+- [x] Lifecycle and compatibility assumptions approved.
+- [x] Authorization granted to draft `TDD_F6.md`.
