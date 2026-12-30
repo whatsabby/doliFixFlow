@@ -33,7 +33,7 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 - _Pending_
 
 ### Fixed
-- _Pending_
+- Redirect external users from Dolibarr's unfiltered native ticket messaging and agenda timelines to the authorized ticket card.
 
 ## [0.0.0] - 2026-10-04
 

@@ -1,8 +1,8 @@
 # Dolibarr Staging Execution Plan
 
 > Scope: Letsfix-first Dolibarr staging, migration, validation, and package eligibility
-> Status: Execution in progress; Stage C validated on Dolibarr 20.0.2
-> Branch: `feat/execution_plan_phaseC`
+> Status: Stage D 0.6.8 live customer timeline privacy passes; custom-role and technician/integration gates remain open
+> Branch: `feat/execution_plan_phaseD`
 > Production cutover: explicitly excluded
 
 ## Objective

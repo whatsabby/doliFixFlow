@@ -16,11 +16,21 @@ if (! $res) {
 
 require_once __DIR__.'/lib/letsfixtickets.lib.php';
 letsfixRequireTicketReadAccess();
+require_once DOL_DOCUMENT_ROOT.'/ticket/class/ticket.class.php';
 
 $id = (int) GETPOST('id', 'int');
-llxHeader('', 'Letsfix Ticket');
-print '<div class="fichecenter">';
-print '<h2>Letsfix Ticket #'.dol_escape_htmltag((string) $id).'</h2>';
-print '<p>Native Dolibarr Ticket detail integration is pending.</p>';
-print '</div>';
-llxFooter();
+if ($id <= 0) {
+    accessforbidden();
+}
+
+$ticket = new Ticket($db);
+if ($ticket->fetch($id) <= 0) {
+    accessforbidden();
+}
+
+if (empty($user->admin)) {
+    restrictedArea($user, 'ticket', $ticket->id);
+}
+
+header('Location: '.DOL_URL_ROOT.'/ticket/card.php?id='.(int) $ticket->id);
+exit;

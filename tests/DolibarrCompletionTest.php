@@ -121,4 +121,31 @@ final class DolibarrCompletionTest extends TestCase
             self::assertStringContainsString('letsfixRequireTicketReadAccess();', $contents);
         }
     }
+
+    public function testCustomTicketDetailDelegatesToNativeCardAfterObjectAuthorization(): void
+    {
+        $detail = file_get_contents($this->moduleRoot() . '/ticket_card.php');
+
+        self::assertIsString($detail);
+        self::assertStringContainsString('new Ticket($db)', $detail);
+        self::assertStringContainsString('$ticket->fetch($id)', $detail);
+        self::assertStringContainsString("restrictedArea(\$user, 'ticket', \$ticket->id)", $detail);
+        self::assertStringContainsString("DOL_URL_ROOT.'/ticket/card.php?id='", $detail);
+        self::assertStringNotContainsString('Native Dolibarr Ticket detail integration is pending.', $detail);
+    }
+
+    public function testExternalUsersAreRedirectedAwayFromNativeTicketTimelines(): void
+    {
+        $hookPath = $this->moduleRoot() . '/class/actions_letsfixtickets.class.php';
+        $hook = file_get_contents($hookPath);
+        $descriptor = file_get_contents($this->moduleRoot() . '/core/modules/modLetsfixTickets.class.php');
+
+        self::assertFileExists($hookPath);
+        self::assertIsString($hook);
+        self::assertIsString($descriptor);
+        self::assertStringContainsString("'ticketmessaging'", $descriptor);
+        self::assertStringContainsString("'ticketagenda'", $descriptor);
+        self::assertStringContainsString('empty($user->socid)', $hook);
+        self::assertStringContainsString("DOL_URL_ROOT.'/ticket/card.php?id='", $hook);
+    }
 }

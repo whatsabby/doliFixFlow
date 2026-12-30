@@ -1,0 +1,61 @@
+{
+  "package": "letsfixtickets",
+  "files": {
+    "class/api_letsfixtickets.class.php": {
+      "size": 1448,
+      "sha256": "2b79963a249d43125837c2d556dc68469cfa1a5491a14f21d00db8d5aec38874"
+    },
+    "core/modules/modLetsfixTickets.class.php": {
+      "size": 5609,
+      "sha256": "f6cdab802f6947f9421290fa6d2eb36da3d56ddfe17694edc9b169386bb5cd3d"
+    },
+    "sql/llx_letsfixtickets_mapping.sql": {
+      "size": 449,
+      "sha256": "7bde6f0ffa6a66429ed6a8d4135e3cddb09dcf98a2357fe5fa3f8443da2e5d5e"
+    },
+    "scripts/migrate_supportcandy.php": {
+      "size": 1211,
+      "sha256": "f346d3559344197586e8829c2172305332139f5fb43fc3989ee8a37f232ef9bc"
+    },
+    "admin/setup.php": {
+      "size": 636,
+      "sha256": "01a1ef2c076befc2a9ed132d9665cac97b3e5398b163c4973af3881f9ed51755"
+    },
+    "admin/migration.php": {
+      "size": 768,
+      "sha256": "cc72af09933fb32f8085ef66d1abd2a80dfcfe2e1c9cbb216bda1eaa215033e8"
+    },
+    "lib/letsfixtickets.lib.php": {
+      "size": 223,
+      "sha256": "900df691e8acd96753333e81eb59afa9460abac926ea65ead3d69b7a101627a7"
+    },
+    "langs/en_US/letsfixtickets.lang": {
+      "size": 172,
+      "sha256": "04659a2994b6cd850bee9a7100b76b9a479e30818014dd7f2e2eb0b54237c454"
+    },
+    "ticket_card.php": {
+      "size": 916,
+      "sha256": "6ce3ad6b305cc290c6e6defa03a3d9372e972cc6ae9d0c5c7a7152bb1a29ab97"
+    },
+    "sql/llx_letsfixtickets_mapping.key.sql": {
+      "size": 253,
+      "sha256": "a9082dfe7670650300f4f5563af4d86014fc29349f2198c79c95f4c596dbf7c9"
+    },
+    "ticket_list.php": {
+      "size": 3648,
+      "sha256": "d8e00bfd6009da53c9e9b7331d502d6beb2775d6788f0abf814370f6d1f054e3"
+    },
+    "class/letsfixticketsextrafields.class.php": {
+      "size": 1784,
+      "sha256": "ea462952270dca8d98fc2113955bf7607cce8433b65944ee3f38679e969f312f"
+    },
+    "class/letsfixticketsmapping.class.php": {
+      "size": 2353,
+      "sha256": "a510c57a264288cf3d5c6af69da213b6926343bdd3a5a58f00a09c8389d4f1ce"
+    }
+  },
+  "zip_sha256": "f0278d06b1153f88b1a33d502600c9227dd1452aee05d98715271bbcbdfb7dc6",
+  "zip": "letsfixtickets-0.6.7.zip",
+  "version": "0.6.7",
+  "type": "staging-candidate"
+}
