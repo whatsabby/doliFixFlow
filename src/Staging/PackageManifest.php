@@ -11,6 +11,27 @@ final class PackageManifest
         $requiredFiles = ['core/modules/modLetsfixTickets.class.php'];
         $requiredDirectories = ['admin/', 'class/', 'sql/', 'langs/', 'lib/', 'docs/'];
 
+        foreach (array_keys($entries) as $path) {
+            if (!is_string($path) || trim($path) === '') {
+                throw new StagingException('Invalid package path');
+            }
+
+            $normalized = str_replace('\\', '/', $path);
+
+            if (preg_match('#^[A-Za-z]:/#', $normalized)
+                || str_starts_with($normalized, '/')) {
+                throw new StagingException('Absolute package path: ' . $path);
+            }
+
+            if (str_starts_with($normalized, 'htdocs/core/')
+                || str_starts_with($normalized, '../')
+                || str_contains($normalized, '/../')
+                || str_starts_with($normalized, '../../')
+                || str_starts_with($normalized, 'dolibarr/')) {
+                throw new StagingException('Core override path: ' . $path);
+            }
+        }
+
         foreach ($requiredFiles as $file) {
             if (!isset($entries[$file])) {
                 throw new StagingException('Missing required package entry: ' . $file);
@@ -60,6 +81,15 @@ final class PackageManifest
                 throw new StagingException('SHA-256 checksum mismatch');
             }
             return false;
+        }
+
+        return true;
+    }
+
+    public static function authorizeZipBuild(bool $ownerAuthorized): bool
+    {
+        if (!$ownerAuthorized) {
+            throw new StagingException('Owner authorization required before ZIP build');
         }
 
         return true;
