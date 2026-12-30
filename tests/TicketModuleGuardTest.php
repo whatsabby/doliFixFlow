@@ -20,7 +20,7 @@ final class TicketModuleGuardTest extends TestCase
     public function testItFailsClearlyWhenNativeTicketModuleIsDisabled(): void
     {
         $this->expectException(MissingTicketModuleException::class);
-        $this->expectExceptionMessage('Enable the native Dolibarr Ticket module before installing Letsfix Tickets.');
+        $this->expectExceptionMessage('Enable the native Dolibarr Ticket module before installing.');
 
         TicketModuleGuard::assertEnabled(false);
     }

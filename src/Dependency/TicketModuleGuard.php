@@ -10,7 +10,7 @@ final class TicketModuleGuard
     {
         if (!$enabled) {
             throw new MissingTicketModuleException(
-                'Enable the native Dolibarr Ticket module before installing Letsfix Tickets.'
+                'Enable the native Dolibarr Ticket module before installing.'
             );
         }
     }

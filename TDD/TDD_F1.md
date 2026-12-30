@@ -2,7 +2,7 @@
 
 > Phase: 1  
 > Track: **Letsfix-first** (`brand`) with generic-ready design  
-> Status: Draft for review  
+> Status: Green — implementation complete (2026-12-30)  
 > Source: `lf_specs_definition/phase_1_definition.md`
 
 ## 1) Test objective
@@ -167,12 +167,12 @@ Validate that configuration behavior is deterministic, parameter-driven, and fre
 
 ### Entry gate
 
-- `lf_specs_definition/phase_1_definition.md` approved.
-- Scope and assumptions confirmed.
+- [x] `lf_specs_definition/phase_1_definition.md` approved.
+- [x] Scope and assumptions confirmed.
 
 ### Exit gate
 
-- All green criteria satisfied.
-- Evidence set complete.
+- [x] All green criteria satisfied.
+- [x] Evidence set complete at `TDD/evidence/F1/`.
 - Approval to move to Phase 2 TDD drafting.
 
