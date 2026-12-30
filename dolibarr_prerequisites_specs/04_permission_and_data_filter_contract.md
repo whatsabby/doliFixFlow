@@ -1,6 +1,6 @@
 # 04 — Permission and Data Filter Contract
 
-> Status: Local implementation specification
+> Status: Green — local implementation complete (2026-12-30)
 > Scope: role matrix and payload filtering
 > Staging required: no
 
@@ -31,7 +31,7 @@ Implement framework-neutral authorization and payload filtering rules that can l
 - PHPUnit permission matrix report.
 - Payload masking fixtures.
 - Direct-access denial fixtures.
-- JUnit/XML and console logs.
+- JUnit/XML and console logs: `TDD/evidence/spec_04/phpunit.log`, `TDD/evidence/spec_04/phpunit.xml`.
 
 ## External dependency
 
