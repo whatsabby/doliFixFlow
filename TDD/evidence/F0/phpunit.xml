@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="" tests="8" assertions="6" errors="0" warnings="0" failures="0" skipped="0" time="0.008684">
+    <testsuite name="Phase 0" tests="8" assertions="6" errors="0" warnings="0" failures="0" skipped="0" time="0.008684">
+      <testsuite name="Letsfix\Tickets\Tests\EnvironmentGuardTest" file="F:\repos\doliFixFlow\tests\EnvironmentGuardTest.php" tests="6" assertions="4" errors="0" warnings="0" failures="0" skipped="0" time="0.008066">
+        <testsuite name="Letsfix\Tickets\Tests\EnvironmentGuardTest::testItAllowsOnlyIdentifiedNonProductionEnvironments" tests="2" assertions="0" errors="0" warnings="0" failures="0" skipped="0" time="0.006884">
+          <testcase name="testItAllowsOnlyIdentifiedNonProductionEnvironments with data set &quot;local development&quot;" class="Letsfix\Tickets\Tests\EnvironmentGuardTest" classname="Letsfix.Tickets.Tests.EnvironmentGuardTest" file="F:\repos\doliFixFlow\tests\EnvironmentGuardTest.php" line="16" assertions="0" time="0.006842"/>
+          <testcase name="testItAllowsOnlyIdentifiedNonProductionEnvironments with data set &quot;staging&quot;" class="Letsfix\Tickets\Tests\EnvironmentGuardTest" classname="Letsfix.Tickets.Tests.EnvironmentGuardTest" file="F:\repos\doliFixFlow\tests\EnvironmentGuardTest.php" line="16" assertions="0" time="0.000042"/>
+        </testsuite>
+        <testsuite name="Letsfix\Tickets\Tests\EnvironmentGuardTest::testItFailsClosedForProductionMissingOrUnknownEnvironments" tests="4" assertions="4" errors="0" warnings="0" failures="0" skipped="0" time="0.001182">
+          <testcase name="testItFailsClosedForProductionMissingOrUnknownEnvironments with data set &quot;production&quot;" class="Letsfix\Tickets\Tests\EnvironmentGuardTest" classname="Letsfix.Tickets.Tests.EnvironmentGuardTest" file="F:\repos\doliFixFlow\tests\EnvironmentGuardTest.php" line="34" assertions="1" time="0.001111"/>
+          <testcase name="testItFailsClosedForProductionMissingOrUnknownEnvironments with data set &quot;missing&quot;" class="Letsfix\Tickets\Tests\EnvironmentGuardTest" classname="Letsfix.Tickets.Tests.EnvironmentGuardTest" file="F:\repos\doliFixFlow\tests\EnvironmentGuardTest.php" line="34" assertions="1" time="0.000034"/>
+          <testcase name="testItFailsClosedForProductionMissingOrUnknownEnvironments with data set &quot;empty&quot;" class="Letsfix\Tickets\Tests\EnvironmentGuardTest" classname="Letsfix.Tickets.Tests.EnvironmentGuardTest" file="F:\repos\doliFixFlow\tests\EnvironmentGuardTest.php" line="34" assertions="1" time="0.000019"/>
+          <testcase name="testItFailsClosedForProductionMissingOrUnknownEnvironments with data set &quot;unknown&quot;" class="Letsfix\Tickets\Tests\EnvironmentGuardTest" classname="Letsfix.Tickets.Tests.EnvironmentGuardTest" file="F:\repos\doliFixFlow\tests\EnvironmentGuardTest.php" line="34" assertions="1" time="0.000018"/>
+        </testsuite>
+      </testsuite>
+      <testsuite name="Letsfix\Tickets\Tests\TicketModuleGuardTest" file="F:\repos\doliFixFlow\tests\TicketModuleGuardTest.php" tests="2" assertions="2" errors="0" warnings="0" failures="0" skipped="0" time="0.000618">
+        <testcase name="testItAllowsInstallationWhenNativeTicketModuleIsEnabled" class="Letsfix\Tickets\Tests\TicketModuleGuardTest" classname="Letsfix.Tickets.Tests.TicketModuleGuardTest" file="F:\repos\doliFixFlow\tests\TicketModuleGuardTest.php" line="13" assertions="0" time="0.000246"/>
+        <testcase name="testItFailsClearlyWhenNativeTicketModuleIsDisabled" class="Letsfix\Tickets\Tests\TicketModuleGuardTest" classname="Letsfix.Tickets.Tests.TicketModuleGuardTest" file="F:\repos\doliFixFlow\tests\TicketModuleGuardTest.php" line="20" assertions="2" time="0.000372"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>
