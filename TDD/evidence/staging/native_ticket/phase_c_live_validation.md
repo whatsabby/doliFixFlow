@@ -2,7 +2,7 @@
 
 > Captured: 2026-12-30
 > Environment: Dolibarr 20.0.2 staging
-> Module: Letsfix Tickets 0.6.3, active (19/78)
+> Stage C initial candidate: Letsfix Tickets 0.6.3. Current staging module: 0.6.6, active (19/78).
 > Candidate SHA-256: `771a9c56a727b521ef29df3491c99bf03f76683cc3462b68caacafd2397baf1e`
 
 ## Native Ticket lifecycle
@@ -34,8 +34,15 @@
 - The local adapter rejects unknown status mappings. SupportCandy-to-native priority/category/status mappings remain provisional because no authorized source catalog was available.
 - Dolibarr 24.x source review found the same Ticket status constants and compatible leading `ExtraFields::addExtraField()` signature. 24.x runtime was not tested.
 
+## Follow-up validation on 0.6.6
+
+- The global staging administrator opened the native ticket card and custom list without access denial after the all-module permission grant.
+- Reopened the synthetic ticket, verified native waiting-for-comments status 5, and resolved it again to status 8.
+- Confirmed the synthetic attachment and extrafield values remained present after the status cycle.
+- Non-admin least-privilege behavior remains a Stage D browser test.
+
 ## Local verification
 
-- Complete PHPUnit suite: 143 tests, 329 assertions, passing.
+- Complete PHPUnit suite after follow-up: 144 tests, 342 assertions, passing.
 - Corrected staging candidate and manifest are under `dist/staging/`.
 - No production writes, source exports, or migration operations were performed.

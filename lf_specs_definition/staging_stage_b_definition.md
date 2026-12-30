@@ -1,7 +1,7 @@
 # Staging Stage B Definition — Module Deployment and Lifecycle
 
 > Scope line: Letsfix-first Dolibarr staging deployment.
-> Status: Stage B evidence used 0.6.2; current staging module is 0.6.3 per Stage C. Negative-fixture/data-preservation gates remain open.
+> Status: Stage B evidence used 0.6.2; current staging module is 0.6.6 after follow-up fixes. Negative-fixture/data-preservation gates remain open.
 
 ## Objective
 

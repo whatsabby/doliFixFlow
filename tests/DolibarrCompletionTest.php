@@ -45,8 +45,12 @@ final class DolibarrCompletionTest extends TestCase
 
         $list = file_get_contents($this->moduleRoot() . '/ticket_list.php');
         self::assertIsString($list);
-        self::assertStringContainsString('restrictedArea', $list);
+        self::assertStringContainsString('letsfixRequireTicketReadAccess()', $list);
         self::assertStringContainsString('unresolved', $list);
+        self::assertStringContainsString('new Ticket($db)', $list);
+        self::assertStringContainsString('->fetchAll(', $list);
+        self::assertStringContainsString("getEntity('ticket')", $list);
+        self::assertStringNotContainsString('Native Dolibarr Ticket list integration is pending.', $list);
     }
 
     public function testModuleHasMigrationCliAndPackageBuildFiles(): void
@@ -97,6 +101,24 @@ final class DolibarrCompletionTest extends TestCase
             'ticket_origin',
         ] as $field) {
             self::assertStringContainsString("'" . $field . "'", $installer);
+        }
+    }
+
+    public function testGlobalAdministratorCanReadModulePagesWithoutGrantingNormalUsersAccess(): void
+    {
+        $libraryPath = $this->moduleRoot() . '/lib/letsfixtickets.lib.php';
+
+        self::assertFileExists($libraryPath);
+        $library = file_get_contents($libraryPath);
+        self::assertIsString($library);
+        self::assertStringContainsString('if (empty($user->admin))', $library);
+        self::assertStringContainsString("restrictedArea(\$user, 'letsfixtickets'", $library);
+        self::assertStringContainsString("restrictedArea(\$user, 'ticket')", $library);
+
+        foreach (['ticket_list.php', 'ticket_card.php'] as $page) {
+            $contents = file_get_contents($this->moduleRoot() . '/' . $page);
+            self::assertIsString($contents);
+            self::assertStringContainsString('letsfixRequireTicketReadAccess();', $contents);
         }
     }
 }

@@ -90,7 +90,8 @@ Rules:
 - Phase 6 live Dolibarr activation in a 20.0.2 staging instance remains a manual TDD gate.
 - Phase 7 native Ticket adapter is unit-green on branch `feat/TDD_phase7`.
 - Phase 7 evidence: `TDD/evidence/F7/phpunit.log` and `TDD/evidence/F7/phpunit.xml`.
-- Phase 7 / staging Stage C live validation completed on Dolibarr 20.0.2 with module 0.6.3; evidence is in `TDD/evidence/staging/native_ticket/phase_c_live_validation.md`.
+- Phase 7 / staging Stage C live validation completed on Dolibarr 20.0.2; initial evidence is in `TDD/evidence/staging/native_ticket/phase_c_live_validation.md`.
+- Follow-up permission fix: global admins can access the custom native Ticket list; regular users still require Letsfix and native Ticket read rights. Verified with staging module 0.6.6.
 - Dolibarr 24.x Ticket status and ExtraFields source signatures were reviewed; 24.x runtime remains untested.
 - Phase 8 operational UI policy is unit-green on branch `feat/TDD_phase8`.
 - Phase 8 evidence: `TDD/evidence/F8/phpunit.log` and `TDD/evidence/F8/phpunit.xml`.

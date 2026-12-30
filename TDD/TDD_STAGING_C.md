@@ -2,7 +2,7 @@
 
 > Phase: Staging C
 > Branch: `feat/execution_plan_phaseC`
-> Status: Stage C validation complete on Dolibarr 20.0.2; source-system mapping approval remains external.
+> Status: Stage C validation complete on Dolibarr 20.0.2; current staging module 0.6.6. Source-system mapping approval remains external.
 > Source: `lf_specs_definition/staging_stage_c_definition.md`
 
 ## Objective
@@ -19,7 +19,7 @@ Validate the native Ticket path in Dolibarr 20.0.2 and install only the approved
 
 ## Given/When/Then
 
-1. Given the 0.6.3 staging candidate, when the module is reactivated, then the nine approved fields are registered on native `ticket` extrafields without creating a parallel ticket store.
+1. Given the 0.6.3 staging candidate, when the module is reactivated, then the nine approved fields are registered on native `ticket` extrafields without creating a parallel ticket store. Follow-up permission/list fix is active in 0.6.6.
 2. Given a synthetic native ticket, when the Ticket UI creates, assigns, updates, and closes it, then the native record, third-party link, and assigned user remain authoritative.
 3. Given supported extrafield values, when the ticket is saved and reopened, then values round-trip unchanged.
 4. Given the staging native catalogs, when type/category/severity values are selected, then stored codes match the catalog; unknown source mappings are rejected rather than defaulted.
@@ -30,7 +30,7 @@ Validate the native Ticket path in Dolibarr 20.0.2 and install only the approved
 
 - [x] Correct native Ticket status constants in the unit adapter contract.
 - [x] Add idempotent native Ticket extrafield installer and package it with the module.
-- [x] Full local PHPUnit suite passes: 143 tests, 329 assertions.
+- [x] Full local PHPUnit suite passes: 144 tests, 342 assertions.
 - [x] 0.6.3 staging candidate built and checksummed.
 
 ## Staging checks
