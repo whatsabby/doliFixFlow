@@ -84,6 +84,9 @@ Rules:
 - Phase 5 evidence: `TDD/evidence/F5/phpunit.log` and `TDD/evidence/F5/phpunit.xml`.
 - Phase 1 configurability implementation is green on branch `feat/TDD_phase1`.
 - Phase 1 evidence: `TDD/evidence/F1/phpunit.log` and `TDD/evidence/F1/phpunit.xml`.
+- Dolibarr integration roadmap is drafted in `DOLIBARR_INTEGRATION_ROADMAP.md`.
+- Integration phases 6–10 are documentation-only drafts: module skeleton, native data, UI/permissions, API, migration/staging/package.
+- No Dolibarr integration source code or package artifact has been created.
 
 ## 9) Repo docs / versioning
 
