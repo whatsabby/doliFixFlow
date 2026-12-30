@@ -1,6 +1,6 @@
 # 02 — Database Contract and DAO
 
-> Status: Local implementation specification
+> Status: Green — local implementation complete (2026-12-30)
 > Scope: SQL shape, DAO contracts, transactions, persistence adapters
 > Phase dependency: 6, 7, 10
 
@@ -33,7 +33,7 @@ Implement and test database-neutral contracts that can later be backed by Doliba
 - DAO unit tests.
 - Transaction contract tests.
 - Extrafield round-trip fixtures.
-- JUnit/XML and console logs.
+- JUnit/XML and console logs: `TDD/evidence/spec_02/phpunit.log`, `TDD/evidence/spec_02/phpunit.xml`.
 
 ## Staging dependency
 
