@@ -329,6 +329,21 @@
 			"isBackground": false,
 			"problemMatcher": [],
 			"group": "test"
+		},
+		{
+			"label": "Remaining Dolibarr completion red test",
+			"type": "shell",
+			"command": "C:\\laragon\\bin\\php\\php-8.3.30-Win32-vs16-x64\\php.exe",
+			"args": [
+				"vendor\\bin\\phpunit",
+				"--configuration",
+				"phpunit.xml.dist",
+				"--filter",
+				"DolibarrCompletionTest"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
 		}
 	]
 }

@@ -99,7 +99,8 @@ Rules:
 - Live Dolibarr HTTP route and authentication checks remain manual staging gates.
 - Phase 10 staging/package validation is unit-green on branch `feat/TDD_phase10`.
 - Phase 10 evidence: `TDD/evidence/F10/phpunit.log` and `TDD/evidence/F10/phpunit.xml`.
-- Live Dolibarr staging migration, authorized SupportCandy export, package build, checksum, and formal owner decision remain external gates.
+- The Dolibarr module source now includes a mapping SQL/DAO, REST API skeleton, ticket list/detail pages, migration CLI, and guarded package build script.
+- Live Dolibarr activation, authorized SupportCandy export, real database migration, staging HTTP verification, package build, checksum, and formal owner decision remain external gates.
 - No Dolibarr release package or ZIP artifact has been created.
 
 ## 9) Repo docs / versioning
