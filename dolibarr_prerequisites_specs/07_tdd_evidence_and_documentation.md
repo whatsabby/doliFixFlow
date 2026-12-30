@@ -1,6 +1,6 @@
 # 07 — TDD Evidence and Documentation Refactor
 
-> Status: Local implementation specification
+> Status: Green — local implementation complete (2026-12-30)
 > Scope: test evidence, naming, and documentation governance
 > Staging required: no
 
@@ -34,6 +34,7 @@ Keep local implementation and all future phases consistent with the repository T
 - Phase definition and TDD artifact
 - Changelog entry
 - Project-memory checkpoint
+- PHPUnit/JUnit evidence: `TDD/evidence/spec_07/phpunit.log`, `TDD/evidence/spec_07/phpunit.xml`.
 
 ## Staging dependency
 
