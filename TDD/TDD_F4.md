@@ -2,7 +2,7 @@
 
 > Phase: 4  
 > Track: **Letsfix-first** migration with full-history and duplicate-safe behavior  
-> Status: Draft for review  
+> Status: Green — implementation complete (2026-12-30)  
 > Source: `lf_specs_definition/phase_4_definition.md`
 
 ## 1) Test objective
@@ -156,11 +156,11 @@ Validate that SupportCandy migration is deterministic, resumable, and duplicate-
 
 ### Entry gate
 
-- `lf_specs_definition/phase_4_definition.md` approved.
-- Scope and assumptions confirmed.
+- [x] `lf_specs_definition/phase_4_definition.md` approved.
+- [x] Scope and assumptions confirmed.
 
 ### Exit gate
 
-- All green criteria satisfied.
-- Evidence set complete.
+- [x] All green criteria satisfied.
+- [x] Evidence set complete at `TDD/evidence/F4/`.
 - Approval to move to Phase 5 TDD drafting.

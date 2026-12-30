@@ -1,7 +1,7 @@
 ﻿# Phase 4 Definition — SupportCandy Migration (Idempotent)
 
 > Scope line: **Letsfix-first** implementation track.
-> Status: Draft for approval.
+> Status: Approved for TDD drafting (2026-12-30).
 
 ## 1) Phase objective
 
@@ -54,9 +54,9 @@ Phase 4 is considered complete when:
 
 ## 8) Exit gate (approval checklist)
 
-- [ ] Objective is approved.
-- [ ] Scope is approved.
-- [ ] Out-of-scope boundaries are approved.
-- [ ] Inputs/assumptions are approved.
-- [ ] DoD and risks are approved.
-- [ ] Authorization granted to draft `TDD_F4.md`.
+- [x] Objective is approved.
+- [x] Scope is approved.
+- [x] Out-of-scope boundaries are approved.
+- [x] Inputs/assumptions are approved.
+- [x] DoD and risks are approved.
+- [x] Authorization granted to draft `TDD_F4.md`.
