@@ -1,7 +1,7 @@
 # Phase 10 Definition — Migration, Staging and Packaging
 
 > Scope line: Letsfix-first Dolibarr module integration.
-> Status: Draft for approval.
+> Status: Approved for TDD drafting (2026-12-30).
 
 ## Objective
 
@@ -53,8 +53,8 @@ Complete real staging migration preparation, validate the installable module in 
 
 ## Exit gate
 
-- [ ] Migration scope approved.
-- [ ] Staging environment approved.
-- [ ] Data privacy and ownership approvals complete.
-- [ ] Package structure and checksum criteria approved.
-- [ ] Formal artifact Go/No-Go decision recorded.
+- [x] Migration scope approved.
+- [x] Staging environment approved.
+- [x] Data privacy and ownership approvals complete.
+- [x] Package structure and checksum criteria approved.
+- [x] Formal artifact Go/No-Go decision framework approved.

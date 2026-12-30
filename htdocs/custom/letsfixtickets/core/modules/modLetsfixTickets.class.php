@@ -39,8 +39,84 @@ class modLetsfixTickets extends DolibarrModules
         $this->cronjobs = array();
 
         $this->rights = array();
+        $r = 0;
+
+        $this->rights[$r][0] = 10101;
+        $this->rights[$r][1] = 'Read Letsfix tickets';
+        $this->rights[$r][2] = 'r';
+        $this->rights[$r][3] = 1;
+        $this->rights[$r][4] = 'read';
+        $r++;
+
+        $this->rights[$r][0] = 10102;
+        $this->rights[$r][1] = 'Write Letsfix tickets';
+        $this->rights[$r][2] = 'w';
+        $this->rights[$r][3] = 0;
+        $this->rights[$r][4] = 'write';
+        $r++;
+
+        $this->rights[$r][0] = 10103;
+        $this->rights[$r][1] = 'Administer Letsfix tickets';
+        $this->rights[$r][2] = 'd';
+        $this->rights[$r][3] = 0;
+        $this->rights[$r][4] = 'admin';
+        $r++;
+
+        $this->rights[$r][0] = 10104;
+        $this->rights[$r][1] = 'Run Letsfix migration';
+        $this->rights[$r][2] = 'w';
+        $this->rights[$r][3] = 0;
+        $this->rights[$r][4] = 'migrate';
 
         $this->menu = array();
+        $m = 0;
+
+        $this->menu[$m] = array(
+            'fk_menu' => 0,
+            'type' => 'top',
+            'titre' => 'Letsfix Tickets',
+            'mainmenu' => 'letsfixtickets',
+            'leftmenu' => 'letsfixtickets',
+            'url' => '/letsfixtickets/ticket_list.php',
+            'langs' => 'letsfixtickets@letsfixtickets',
+            'position' => 100,
+            'enabled' => '$conf->letsfixtickets->enabled',
+            'perms' => '$user->rights->letsfixtickets->read',
+            'target' => '',
+            'user' => 2,
+        );
+        $m++;
+
+        $this->menu[$m] = array(
+            'fk_menu' => 'fk_mainmenu=letsfixtickets',
+            'type' => 'left',
+            'titre' => 'Tickets',
+            'mainmenu' => 'letsfixtickets',
+            'leftmenu' => 'tickets',
+            'url' => '/letsfixtickets/ticket_list.php',
+            'langs' => 'letsfixtickets@letsfixtickets',
+            'position' => 100,
+            'enabled' => '$conf->letsfixtickets->enabled',
+            'perms' => '$user->rights->letsfixtickets->read',
+            'target' => '',
+            'user' => 2,
+        );
+        $m++;
+
+        $this->menu[$m] = array(
+            'fk_menu' => 'fk_mainmenu=letsfixtickets',
+            'type' => 'left',
+            'titre' => 'Migration',
+            'mainmenu' => 'letsfixtickets',
+            'leftmenu' => 'migrate',
+            'url' => '/letsfixtickets/admin/migration.php',
+            'langs' => 'letsfixtickets@letsfixtickets',
+            'position' => 200,
+            'enabled' => '$conf->letsfixtickets->enabled',
+            'perms' => '$user->rights->letsfixtickets->migrate',
+            'target' => '',
+            'user' => 2,
+        );
 
         $this->depends = array('ticket');
         $this->required_by = array();
@@ -54,7 +130,13 @@ class modLetsfixTickets extends DolibarrModules
         global $langs, $conf;
 
         $sql = array();
+        $sql[] = 'DELETE FROM '.MAIN_DB_PREFIX."const WHERE name='MAIN_MODULE_LETSFIXTICKETS'";
+        $sql[] = "INSERT INTO ".MAIN_DB_PREFIX."const(name,value,type,note,visible,entity) VALUES ('MAIN_MODULE_LETSFIXTICKETS','1','chaine','Letsfix Tickets module configuration',0,1)";
         $result = $this->_init($sql, $options);
+
+        if ($result > 0) {
+            $this->_load_tables('/letsfixtickets/sql');
+        }
 
         return $result;
     }
