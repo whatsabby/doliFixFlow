@@ -1,6 +1,6 @@
 # 01 — Verified Field and Identity Mapping Contracts
 
-> Status: Local implementation specification
+> Status: Green — local implementation complete (2026-12-30)
 > Scope: mapping catalogs, extrafields, source identities
 > Phase dependency: 7, 10
 
@@ -31,7 +31,7 @@ Implement and test mapping structures without live Dolibarr or SupportCandy acce
 - Mapping catalog fixtures.
 - Extrafield catalog fixtures.
 - Identity registry snapshots.
-- PHPUnit/JUnit evidence.
+- PHPUnit/JUnit evidence: `TDD/evidence/spec_01/phpunit.log`, `TDD/evidence/spec_01/phpunit.xml`.
 
 ## Staging dependency
 
