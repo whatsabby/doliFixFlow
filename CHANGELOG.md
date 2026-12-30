@@ -17,6 +17,7 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 - Phase 1 configuration resolver for profile, module slug, API prefix, and brand settings.
 - Brand and generic profile catalogs outside core source logic.
 - Phase 2 ticket status, transition, and role visibility domain rules.
+- Phase 3 idempotency ledger, API conflict contracts, and ticket payload filtering.
 
 ### Changed
 - _Pending_
