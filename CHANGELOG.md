@@ -14,6 +14,8 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 ### Added
 - Initial Composer/PHPUnit test harness for the Phase 0 environment-safety guard.
 - Fail-closed environment and native Ticket dependency preflight guards with focused tests.
+- Phase 1 configuration resolver for profile, module slug, API prefix, and brand settings.
+- Brand and generic profile catalogs outside core source logic.
 
 ### Changed
 - _Pending_
