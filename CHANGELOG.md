@@ -24,6 +24,7 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 - Phase 7 native Ticket adapter, status mapping, extrafield round-trip, source identities, and document attachment preference.
 - Phase 8 operational UI setup, role permissions, internal-note isolation, and list filters.
 - Phase 9 REST route contract, authorization, replay, conflict, masking, and pagination behavior.
+- Phase 10 staging reconciliation, resume, package-layout validation, and checksum manifest behavior.
 
 ### Changed
 - _Pending_

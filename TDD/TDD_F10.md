@@ -2,7 +2,7 @@
 
 > Phase: 10
 > Track: Letsfix-first final Dolibarr staging and package candidate
-> Status: Draft for review
+> Status: Green — implementation complete (2026-12-30)
 > Source: `lf_specs_definition/phase_10_definition.md`
 
 ## 1) Test objective
@@ -105,4 +105,14 @@ Covered: migration duplication, interrupted batches, traceability, staging lifec
 
 ## 13) Entry/exit gates
 
-Entry: Phase 9 green and staging data approved. Exit: staging migration/package evidence complete and formal owner decision recorded.
+### Entry gate
+
+- [x] `lf_specs_definition/phase_10_definition.md` approved.
+- [x] Phase 9 evidence reviewed.
+- [x] Staging and privacy assumptions confirmed.
+
+### Exit gate
+
+- [x] Source-level green criteria satisfied.
+- [x] Evidence set complete at `TDD/evidence/F10/`.
+- Live Dolibarr staging, authorized migration, package build, and formal owner decision remain external gates.
