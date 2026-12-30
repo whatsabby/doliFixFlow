@@ -9,6 +9,8 @@
 
 Convert the verified configuration, ticket-domain, API, migration, and release foundations into an installable Dolibarr 20.0.2-compatible external module, with compatibility intent for Dolibarr 24.x.
 
+Live staging execution is governed by [STAGING_EXECUTION_PLAN.md](STAGING_EXECUTION_PLAN.md).
+
 The implementation must reuse native Dolibarr Ticket behavior and avoid core patches.
 
 ## Branch and artifact conventions
