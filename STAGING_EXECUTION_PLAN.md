@@ -1,0 +1,245 @@
+# Dolibarr Staging Execution Plan
+
+> Scope: Letsfix-first Dolibarr staging, migration, validation, and package eligibility
+> Status: Draft for approval
+> Branch: `feat/staging-execution_plan`
+> Production cutover: explicitly excluded
+
+## Objective
+
+Provide an ordered, evidence-driven plan for converting the green local implementation into a validated Dolibarr module and, only after formal approval, a distributable package.
+
+This plan does not execute live staging, modify production, access SupportCandy, publish a release, or build a ZIP.
+
+## Preconditions
+
+Before execution begins, the following must be true:
+
+- [ ] Dolibarr 20.0.2 staging instance is available.
+- [ ] Native Dolibarr Ticket module is enabled in staging.
+- [ ] Staging database and document roots are isolated from production.
+- [ ] Administrative access and test user accounts are available.
+- [ ] Authorized, privacy-scrubbed SupportCandy exports are available.
+- [ ] External export and staging evidence are retained under `research/staging/`.
+- [ ] The final source branch is clean and all local specs 01–07 are green.
+- [ ] The release owner has granted staging and migration approval.
+
+## Execution phases
+
+### Stage A — Environment and baseline
+
+1. Record Dolibarr version, PHP, database, document root, and module state.
+2. Enable and inspect native Dolibarr Ticket behavior.
+3. Verify staging database/document isolation.
+4. Create test users for customer, technician, admin, and integration roles.
+5. Capture baseline evidence.
+
+Exit gate:
+
+- [ ] Baseline inventory complete.
+- [ ] Native Ticket enabled.
+- [ ] No production database/document coupling detected.
+
+Evidence:
+
+- `TDD/evidence/staging/environment/`
+- `TDD/evidence/staging/roles/`
+
+### Stage B — Module deployment and lifecycle
+
+1. Copy `htdocs/custom/letsfixtickets/` into the staging installation.
+2. Verify descriptor discovery.
+3. Activate with native Ticket enabled.
+4. Run setup-page validation.
+5. Disable, re-enable, and reinstall the module.
+6. Verify SQL mapping table creation and data preservation.
+
+Exit gate:
+
+- [ ] Descriptor activates and deactivates cleanly.
+- [ ] Missing native Ticket dependency blocks activation.
+- [ ] Reinstall is idempotent.
+- [ ] Setup page and permissions are reachable.
+
+Evidence:
+
+- `TDD/evidence/staging/lifecycle/`
+- Activation/deactivation/reinstall logs.
+- Schema snapshots.
+
+### Stage C — Native Ticket and field integration
+
+1. Validate native Ticket CRUD and assignment behavior.
+2. Create and verify approved extrafields.
+3. Map status, priority, and category values.
+4. Verify customer/third-party mappings.
+5. Verify agent/user mappings.
+6. Verify document/attachment storage.
+7. Document Dolibarr 20.0.2 and optional 24.x differences.
+
+Exit gate:
+
+- [ ] Native objects remain source of truth.
+- [ ] Extrafields round-trip successfully.
+- [ ] Source identities remain traceable.
+- [ ] No custom table duplicates native data.
+
+Evidence:
+
+- `TDD/evidence/staging/native_ticket/`
+- CRUD snapshots.
+- Extrafield catalog.
+- Mapping and relationship logs.
+
+### Stage D — Operational UI and permission validation
+
+1. Verify menus and setup page.
+2. Verify list filters and detail pages.
+3. Verify customer, technician, admin, and integration permissions.
+4. Verify direct URL access denial.
+5. Verify internal-note and restricted-field masking.
+6. Capture screenshots and HTML where necessary.
+
+Exit gate:
+
+- [ ] Authorized roles can complete approved actions.
+- [ ] Unauthorized roles receive explicit denial.
+- [ ] Customers cannot see internal notes.
+- [ ] UI behavior matches the phase contract.
+
+Evidence:
+
+- `TDD/evidence/staging/ui/`
+- Permission matrix report.
+- Screenshots and direct-access logs.
+
+### Stage E — REST/API live validation
+
+1. Register and discover the `letsfixtickets` routes.
+2. Verify authentication and role permissions.
+3. Exercise ticket and thread/status/attachment operations.
+4. Verify idempotency replay and conflict behavior.
+5. Verify pagination and error contracts.
+6. Verify internal-note masking in live responses.
+
+Exit gate:
+
+- [ ] Live routes authenticate and authorize.
+- [ ] Write replay is durable and duplicate-safe.
+- [ ] `400`, `403`, and `409` behavior is deterministic.
+- [ ] Customer payloads remain isolated.
+
+Evidence:
+
+- `TDD/evidence/staging/api/`
+- Request/response snapshots.
+- Replay and conflict logs.
+
+### Stage F — SupportCandy export and migration validation
+
+1. Obtain and inventory authorized staging exports.
+2. Validate catalog, customer, agent, ticket, thread, and attachment identities.
+3. Run migration dry-run without persistence.
+4. Reconcile detected/created/updated/skipped/fail counts.
+5. Resolve blocking mappings or reject the batch.
+6. Run a controlled staging migration.
+7. Re-import the same history and verify dedupe.
+8. Interrupt and resume a controlled batch.
+9. Verify successful and failed record reconciliation.
+
+Exit gate:
+
+- [ ] Dry-run performs zero writes.
+- [ ] Re-import creates no duplicates.
+- [ ] Resume is deterministic.
+- [ ] Parent/child relationships are complete.
+- [ ] Attachment security and mapping are approved.
+
+Evidence:
+
+- `TDD/evidence/staging/migration/dry-run/`
+- `TDD/evidence/staging/migration/reconciliation/`
+- `TDD/evidence/staging/migration/dedupe/`
+- `TDD/evidence/staging/migration/resume/`
+
+### Stage G — Security and regression
+
+1. Run internal-note leakage checks.
+2. Run unauthorized direct-access checks.
+3. Run attachment MIME/size/path checks.
+4. Run sensitive-field and migration-log scans.
+5. Run the complete local PHPUnit suite.
+6. Run live staging smoke/regression checks.
+7. Record residual risks.
+
+Exit gate:
+
+- [ ] No critical security findings remain.
+- [ ] Local suite is green.
+- [ ] Staging smoke/regression evidence is complete.
+- [ ] Residual risks are owner-assessed.
+
+Evidence:
+
+- `TDD/evidence/staging/security/`
+- `TDD/evidence/regression/`
+- Residual-risk record.
+
+### Stage H — Package eligibility and owner decision
+
+This stage does not start until Stages A–G are green.
+
+1. Freeze the source commit.
+2. Validate required package paths and forbidden paths.
+3. Build the ZIP only after explicit owner authorization.
+4. Generate the build manifest and SHA-256 checksum.
+5. Verify the ZIP layout and checksum.
+6. Install the ZIP in a clean staging instance.
+7. Run install/enable/disable/reinstall validation.
+8. Run final Go/No-Go evaluation.
+
+Exit gate:
+
+- [ ] Package layout valid.
+- [ ] SHA-256 matches the built ZIP.
+- [ ] Clean staging install succeeds.
+- [ ] Owner signs the Go/No-Go record.
+
+Evidence:
+
+- `TDD/evidence/staging/package/`
+- ZIP manifest.
+- SHA-256 checksum.
+- Install/reinstall logs.
+- Formal Go/No-Go record.
+
+## Branch strategy
+
+- Planning branch: `feat/staging-execution_plan`
+- Implementation branches: `feat/staging/<stage>-<name>`
+- Package branch: only after owner approval.
+- Production cutover: separate branch and explicit authorization.
+
+## Stop conditions
+
+Stop and return to the phase/TDD gate if:
+
+- Staging is not isolated from production.
+- Native Ticket behavior does not match the approved contract.
+- Authorized export or privacy approval is missing.
+- Mapping or migration identity is ambiguous.
+- Any dry-run produces persistence.
+- Re-import creates duplicates.
+- Internal notes or restricted fields leak.
+- Package layout or checksum is invalid.
+- Release owner has not approved the phase.
+
+## Package eligibility
+
+A ZIP may be created only after:
+
+- Stages A–G are green.
+- Stage H package validation is green.
+- Formal owner Go/No-Go approval exists.
+
+No production deployment or publication is included in this plan.
