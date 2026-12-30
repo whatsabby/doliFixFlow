@@ -1,6 +1,6 @@
 # 06 — API Route and Idempotency Contract
 
-> Status: Local implementation specification
+> Status: Green — local implementation complete (2026-12-30)
 > Scope: framework-neutral REST contract and replay logic
 > Staging required: no
 
@@ -32,7 +32,7 @@ Implement and test the route catalog, authorization hooks, response shapes, vali
 - Route catalog snapshot.
 - Request/response fixtures.
 - Replay/conflict test report.
-- JUnit/XML and console logs.
+- JUnit/XML and console logs: `TDD/evidence/spec_06/phpunit.log`, `TDD/evidence/spec_06/phpunit.xml`.
 
 ## External dependency
 
