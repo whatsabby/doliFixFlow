@@ -31,7 +31,8 @@ Verify the custom ticket list and detail entry point while preserving native Tic
 - [x] Native customer ticket list is scoped to Cliente 11 and shows only `TS2612-0001`.
 - [x] Matching native ticket card opens for the customer; the card itself omits the private-note body.
 - [x] Customer internal-note masking: PASS after 0.6.8 disable/re-enable. `/ticket/messaging.php?id=1` and `/ticket/agenda.php?id=1` redirected user 6 to `/ticket/card.php?id=1`; neither route retained or displayed the private marker.
-- [ ] Custom module list access: customer receives Dolibarr access denial; the effective custom read right needs administrator review.
+- [x] Customer effective read rights reviewed in Dolibarr: external user 6 has `ticket.read` and `letsfixtickets.read` enabled.
+- [ ] Custom module list access: re-authenticate user 6 and verify it now opens as expected; an administrator session alone is insufficient.
 - [ ] Cross-customer direct access: no second known ticket fixture was available; ID 2 did not render a ticket, so this is not counted as a pass.
 - [ ] Non-admin direct-access denial verified with a user missing each required read right.
 - [ ] Technician and integration role matrix verified with explicitly approved role fixtures.
@@ -40,4 +41,4 @@ The 0.6.8 code adds hooks for Dolibarr 20's `ticketmessaging` and `ticketagenda`
 
 ## Role fixture limitation
 
-User 5 is the approved administrator fixture with broad staging permissions. User 6 is the authenticated synthetic external customer linked to Cliente 11. Users 2–4 are internal accounts without approved technician/integration mapping. Do not infer roles from login names, repurpose internal accounts, or record passwords. The customer privacy gate is complete; technician/integration role fixtures and the custom module read-right assignment remain open.
+User 5 is the approved administrator fixture with broad staging permissions. User 6 is the authenticated synthetic external customer linked to Cliente 11 and has both `ticket.read` and `letsfixtickets.read` enabled. Users 2–4 are internal accounts without approved technician/integration mapping. Do not infer roles from login names, repurpose internal accounts, or record passwords. The customer privacy gate is complete; technician/integration role fixtures and customer re-authentication for custom-list access remain open.
