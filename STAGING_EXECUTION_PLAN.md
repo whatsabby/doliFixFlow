@@ -139,6 +139,8 @@ Evidence:
 
 ### Stage F — SupportCandy export and migration validation
 
+> Status: Prepared on `feat/execution_plan_phaseF`; blocked by missing Stage E live validation and authorized staging export.
+
 1. Obtain and inventory authorized staging exports.
 2. Validate catalog, customer, agent, ticket, thread, and attachment identities.
 3. Run migration dry-run without persistence.
