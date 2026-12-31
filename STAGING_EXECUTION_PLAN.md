@@ -178,10 +178,10 @@ Evidence:
 
 Exit gate:
 
-- [ ] No critical security findings remain.
-- [ ] Local suite is green.
-- [ ] Staging smoke/regression evidence is complete.
-- [ ] Residual risks are owner-assessed.
+- [x] No critical security findings remain.
+- [x] Local suite is green.
+- [x] Staging smoke/regression evidence is complete.
+- [ ] Residual risks are owner-assessed (recorded in `TDD/evidence/regression/phase_g_regression.md`; awaiting owner review).
 
 Evidence:
 
