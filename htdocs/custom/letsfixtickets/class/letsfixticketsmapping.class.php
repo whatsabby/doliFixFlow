@@ -32,7 +32,7 @@ class LetsfixTicketsMapping extends CommonObject
             .'\''. $this->db->escape((string) $this->source_id).'\', '
             .'\''. $this->db->escape($this->target_type).'\', '
             .((int) $this->target_id).', '
-            .$this->db->idate(dol_now()).', 1)';
+            .'\''.$this->db->idate(dol_now()).'\', 1)';
 
         $result = $this->db->query($sql);
         if (! $result) {

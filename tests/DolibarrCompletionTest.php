@@ -87,9 +87,17 @@ final class DolibarrCompletionTest extends TestCase
         self::assertIsString($descriptor);
         self::assertIsString($api);
         self::assertStringContainsString("'api' => 1", $descriptor);
-        self::assertStringContainsString('class LetsfixTicketsApi', $api);
-        self::assertStringContainsString('getTickets(', $api);
-        self::assertStringContainsString('postTicket(', $api);
+        self::assertStringContainsString('class Letsfixtickets extends DolibarrApi', $api);
+        self::assertStringContainsString('@url GET tickets', $api);
+        self::assertStringContainsString('@url POST tickets', $api);
+        self::assertStringContainsString('getDefaultRef()', $api);
+        self::assertStringContainsString('@url POST import/supportcandy/dry-run', $api);
+        self::assertStringContainsString('@url POST import/supportcandy/run', $api);
+        self::assertStringContainsString("'migrate'", $api);
+        self::assertStringContainsString('confirm_staging_run', $api);
+        self::assertStringContainsString('@url POST import/supportcandy/rollback', $api);
+        $mapping = file_get_contents($this->moduleRoot() . '/class/letsfixticketsmapping.class.php');
+        self::assertStringContainsString("'\\''.\$this->db->idate(dol_now()).'\\'", $mapping);
     }
 
     public function testNativeTicketExtrafieldInstallerDeclaresApprovedFields(): void

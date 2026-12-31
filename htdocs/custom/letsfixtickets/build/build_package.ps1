@@ -83,11 +83,26 @@ try {
     if (Test-Path -LiteralPath $zipPath) {
         Remove-Item -LiteralPath $zipPath -Force
     }
-    Compress-Archive -LiteralPath $packageRoot -DestinationPath $zipPath -CompressionLevel Optimal
-
+    # Compress-Archive in Windows PowerShell 5.1 writes backslash entry names, which Dolibarr on Linux rejects.
+    Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $zipStream = [System.IO.File]::Open($zipPath, [System.IO.FileMode]::Create)
+    $zipWriter = New-Object System.IO.Compression.ZipArchive($zipStream, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        Get-ChildItem -LiteralPath $packageRoot -File -Recurse | Sort-Object FullName | ForEach-Object {
+            $entryName = 'letsfixtickets/' + $_.FullName.Substring($packageRoot.Length + 1).Replace('\', '/')
+            [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zipWriter, $_.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal)
+        }
+    } finally {
+        $zipWriter.Dispose()
+        $zipStream.Dispose()
+    }
+
     $archive = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
     try {
+        if (@($archive.Entries | Where-Object { $_.FullName.Contains('\') }).Count -gt 0) {
+            throw 'Built ZIP contains backslash entry names.'
+        }
         $archivePaths = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/').TrimStart('/') })
         foreach ($required in @('letsfixtickets/core/modules/modLetsfixTickets.class.php', 'letsfixtickets/class/letsfixticketsextrafields.class.php', 'letsfixtickets/lib/letsfixtickets.lib.php', 'letsfixtickets/sql/llx_letsfixtickets_mapping.sql', 'letsfixtickets/sql/llx_letsfixtickets_mapping.key.sql')) {
             if ($archivePaths -notcontains $required) {
