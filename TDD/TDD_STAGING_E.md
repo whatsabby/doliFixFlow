@@ -23,15 +23,15 @@ Validate the live Letsfix REST/API surface against the Phase 9 unit contract wit
 
 - [x] Live route discovery — `/htdocs/api/index.php/letsfixtickets/tickets` registered with 0.6.12.
 - [x] Live authentication — unauthenticated call returns 401.
-- [ ] Live read authorization.
-- [ ] Live write replay.
-- [ ] Live conflict behavior.
-- [ ] Live pagination/error contracts.
-- [ ] Live customer payload masking.
+- [x] Live read authorization — admin 200; customer scoped to own tickets; customer writes 403.
+- [x] Live write replay — same key + payload returns identical stored response, no duplicate ticket.
+- [x] Live conflict behavior — same key with different payload or route returns 409.
+- [x] Live pagination/error contracts — 400 for limit=0, offset<0, bad filter, missing key, bad status, disallowed attachment.
+- [x] Live customer payload masking — internal thread and internal_notes absent for customer.
 
 ## Staging candidate
 
-- Candidate: `dist/staging/letsfixtickets-0.6.12.zip`
+- Candidate: `dist/staging/letsfixtickets-0.6.14.zip`
 - Candidate SHA-256: `ccf0f3085002df225838100792e7118b132403e5f7adfbe7f8845e7910e55614`
 - Change: API class renamed to `Letsfixtickets` and protected; package builder emits forward-slash ZIP entries.
 - Blocker: the API class is still a stub without native Ticket persistence, idempotency storage or masking.

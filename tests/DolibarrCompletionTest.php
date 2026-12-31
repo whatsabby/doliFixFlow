@@ -90,6 +90,7 @@ final class DolibarrCompletionTest extends TestCase
         self::assertStringContainsString('class Letsfixtickets extends DolibarrApi', $api);
         self::assertStringContainsString('@url GET tickets', $api);
         self::assertStringContainsString('@url POST tickets', $api);
+        self::assertStringContainsString('getDefaultRef()', $api);
     }
 
     public function testNativeTicketExtrafieldInstallerDeclaresApprovedFields(): void

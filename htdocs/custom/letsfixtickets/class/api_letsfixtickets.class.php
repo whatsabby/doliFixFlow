@@ -125,6 +125,7 @@ class Letsfixtickets extends DolibarrApi
                 $ticket->origin_email = isset($payload['origin_email']) ? (string) $payload['origin_email'] : '';
                 $ticket->fk_user_create = $user->id;
                 $ticket->fk_statut = Ticket::STATUS_NOT_READ;
+                $ticket->ref = $ticket->getDefaultRef();
 
                 $id = $ticket->create($user);
                 if ($id <= 0) {
