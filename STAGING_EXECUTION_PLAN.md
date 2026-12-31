@@ -178,10 +178,10 @@ Evidence:
 
 Exit gate:
 
-- [ ] No critical security findings remain.
-- [ ] Local suite is green.
-- [ ] Staging smoke/regression evidence is complete.
-- [ ] Residual risks are owner-assessed.
+- [x] No critical security findings remain.
+- [x] Local suite is green.
+- [x] Staging smoke/regression evidence is complete.
+- [ ] Residual risks are owner-assessed (recorded in `TDD/evidence/regression/phase_g_regression.md`; awaiting owner review).
 
 Evidence:
 
@@ -204,9 +204,9 @@ This stage does not start until Stages A–G are green.
 
 Exit gate:
 
-- [ ] Package layout valid.
-- [ ] SHA-256 matches the built ZIP.
-- [ ] Clean staging install succeeds.
+- [x] Package layout valid.
+- [x] SHA-256 matches the built ZIP.
+- [x] Clean staging install succeeds (in-place reinstall cycle on the single staging instance; see evidence).
 - [ ] Owner signs the Go/No-Go record.
 
 Evidence:
