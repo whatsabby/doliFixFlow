@@ -7,6 +7,7 @@ require_once DOL_DOCUMENT_ROOT.'/ticket/class/ticket.class.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/files.lib.php';
 require_once __DIR__.'/letsfixticketsapicore.class.php';
 require_once __DIR__.'/letsfixticketsidempotencystore.class.php';
+require_once __DIR__.'/letsfixticketsmigrationrunner.class.php';
 
 // Dolibarr resolves /api/index.php/letsfixtickets/* to ucwords('letsfixtickets'), so the class name must match exactly.
 /**
@@ -289,6 +290,94 @@ class Letsfixtickets extends DolibarrApi
 
             return array('items' => $this->dictionary('c_ticket_category'));
         });
+    }
+
+    /**
+     * SupportCandy import dry-run (no writes). Body: export, offset, limit.
+     *
+     * @url POST import/supportcandy/dry-run
+     *
+     * @param array $request_data export (SupportCandy JSON), offset, limit
+     * @return array
+     */
+    public function importDryRun($request_data = null)
+    {
+        return $this->guard(function () use ($request_data) {
+            $this->requireMigrator(false);
+            list($plan, $offset, $limit) = $this->importPlan($request_data);
+            $runner = new LetsfixTicketsMigrationRunner($this->db, $this->actor());
+
+            return array('mode' => 'dry-run', 'counts' => $plan['counts'], 'rejected' => $plan['rejected'], 'warnings' => $plan['warnings'], 'reconciliation' => $runner->dryRun($plan, $offset, $limit));
+        });
+    }
+
+    /**
+     * SupportCandy import run (staging only, requires confirm_staging_run=true). Idempotent through the mapping table.
+     *
+     * @url POST import/supportcandy/run
+     *
+     * @param array $request_data export, offset, limit, confirm_staging_run
+     * @return array
+     */
+    public function importRun($request_data = null)
+    {
+        return $this->guard(function () use ($request_data) {
+            $this->requireMigrator(true);
+            if (empty($request_data['confirm_staging_run']) || $request_data['confirm_staging_run'] !== true) {
+                throw new LetsfixTicketsApiException('confirm_staging_run=true is required', 400);
+            }
+            list($plan, $offset, $limit) = $this->importPlan($request_data);
+            $runner = new LetsfixTicketsMigrationRunner($this->db, $this->actor());
+
+            return array('mode' => 'run', 'counts' => $plan['counts'], 'rejected' => $plan['rejected'], 'result' => $runner->run($plan, $offset, $limit));
+        });
+    }
+
+    /**
+     * Roll back everything created by the SupportCandy import (staging only, requires confirm_staging_rollback=true).
+     *
+     * @url POST import/supportcandy/rollback
+     *
+     * @param array $request_data confirm_staging_rollback
+     * @return array
+     */
+    public function importRollback($request_data = null)
+    {
+        return $this->guard(function () use ($request_data) {
+            $this->requireMigrator(true);
+            if (empty($request_data['confirm_staging_rollback']) || $request_data['confirm_staging_rollback'] !== true) {
+                throw new LetsfixTicketsApiException('confirm_staging_rollback=true is required', 400);
+            }
+            $runner = new LetsfixTicketsMigrationRunner($this->db, $this->actor());
+
+            return array('mode' => 'rollback', 'result' => $runner->rollback());
+        });
+    }
+
+    private function requireMigrator($write)
+    {
+        $user = $this->actor();
+        if ((int) $user->socid > 0 || ! $user->hasRight('letsfixtickets', 'migrate')) {
+            throw new LetsfixTicketsApiException('Forbidden', 403);
+        }
+        if ($write && stripos(isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '', 'stg.') !== 0) {
+            throw new LetsfixTicketsApiException('Run mode is restricted to staging hosts', 403);
+        }
+    }
+
+    private function importPlan($data)
+    {
+        if (! is_array($data) || ! isset($data['export']) || ! is_array($data['export'])) {
+            throw new LetsfixTicketsApiException('export is required', 400);
+        }
+        $page = LetsfixTicketsApiCore::pagination(isset($data['limit']) ? $data['limit'] : 50, isset($data['offset']) ? $data['offset'] : 0);
+        try {
+            $plan = LetsfixTicketsMigrationPlanner::plan($data['export']);
+        } catch (InvalidArgumentException $e) {
+            throw new LetsfixTicketsApiException($e->getMessage(), 400);
+        }
+
+        return array($plan, $page['offset'], $page['limit']);
     }
 
     private function guard($callback)

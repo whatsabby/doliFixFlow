@@ -1,0 +1,89 @@
+{
+    "version":  "0.6.16",
+    "files":  {
+                  "sql/llx_letsfixtickets_mapping.key.sql":  {
+                                                                 "sha256":  "a9082dfe7670650300f4f5563af4d86014fc29349f2198c79c95f4c596dbf7c9",
+                                                                 "size":  253
+                                                             },
+                  "core/modules/modLetsfixTickets.class.php":  {
+                                                                   "sha256":  "9bc52bdbd1ee3bccc9be8f7857e8ced2d1162f0bd18564252b549d64d1dedf2c",
+                                                                   "size":  5711
+                                                               },
+                  "class/letsfixticketsmapping.class.php":  {
+                                                                "sha256":  "deffa550722b8a13763b317028b794b13ffc266db2ffda20fc2889d8d3c374bb",
+                                                                "size":  2360
+                                                            },
+                  "class/letsfixticketsidempotencystore.class.php":  {
+                                                                         "sha256":  "c8cca0c7fb7e35e2b2f1baa2c8a2b2e87bd84bfc585f75c9cc29297331da08bf",
+                                                                         "size":  2064
+                                                                     },
+                  "admin/setup.php":  {
+                                          "sha256":  "01a1ef2c076befc2a9ed132d9665cac97b3e5398b163c4973af3881f9ed51755",
+                                          "size":  636
+                                      },
+                  "ticket_list.php":  {
+                                          "sha256":  "d8e00bfd6009da53c9e9b7331d502d6beb2775d6788f0abf814370f6d1f054e3",
+                                          "size":  3648
+                                      },
+                  "langs/en_US/letsfixtickets.lang":  {
+                                                          "sha256":  "04659a2994b6cd850bee9a7100b76b9a479e30818014dd7f2e2eb0b54237c454",
+                                                          "size":  172
+                                                      },
+                  "class/actions_letsfixtickets.class.php":  {
+                                                                 "sha256":  "281ae69a03370bca11036cc86813bee27abcae3049870bc14d34d9d3997fc120",
+                                                                 "size":  355
+                                                             },
+                  "sql/llx_letsfixtickets_idempotency.sql":  {
+                                                                 "sha256":  "309e094ab5557ffb87a730f2de441f5ccc36c64b42035e08b058cde75e794d25",
+                                                                 "size":  338
+                                                             },
+                  "ticket_card.php":  {
+                                          "sha256":  "6ce3ad6b305cc290c6e6defa03a3d9372e972cc6ae9d0c5c7a7152bb1a29ab97",
+                                          "size":  916
+                                      },
+                  "sql/llx_letsfixtickets_idempotency.key.sql":  {
+                                                                     "sha256":  "7da3b959f6b60dfa261e1b4986eabd3ff13a114ecf3cfa7d49b213fa79ccc57f",
+                                                                     "size":  109
+                                                                 },
+                  "lib/letsfixtickets.lib.php":  {
+                                                     "sha256":  "900df691e8acd96753333e81eb59afa9460abac926ea65ead3d69b7a101627a7",
+                                                     "size":  223
+                                                 },
+                  "class/letsfixticketsmigrationplanner.class.php":  {
+                                                                         "sha256":  "58ff568054365fe9212f8003627bce8087d19f2cdcca0cf6063d5abd96787110",
+                                                                         "size":  11184
+                                                                     },
+                  "class/letsfixticketsextrafields.class.php":  {
+                                                                    "sha256":  "ea462952270dca8d98fc2113955bf7607cce8433b65944ee3f38679e969f312f",
+                                                                    "size":  1784
+                                                                },
+                  "class/letsfixticketsapicore.class.php":  {
+                                                                "sha256":  "9b36e6190dd5ab2e583433b1f6178fa20485ee31daf49c85c4bf1b24ffe14ad6",
+                                                                "size":  5777
+                                                            },
+                  "class/api_letsfixtickets.class.php":  {
+                                                             "sha256":  "0c751ec0662eb85ce02eef5162c3dac4b3ed783b69f25b75e0a733e3e82ed0a4",
+                                                             "size":  20607
+                                                         },
+                  "sql/llx_letsfixtickets_mapping.sql":  {
+                                                             "sha256":  "7bde6f0ffa6a66429ed6a8d4135e3cddb09dcf98a2357fe5fa3f8443da2e5d5e",
+                                                             "size":  449
+                                                         },
+                  "scripts/migrate_supportcandy.php":  {
+                                                           "sha256":  "f346d3559344197586e8829c2172305332139f5fb43fc3989ee8a37f232ef9bc",
+                                                           "size":  1211
+                                                       },
+                  "class/letsfixticketsmigrationrunner.class.php":  {
+                                                                        "sha256":  "866b82b36b8a16824e5b796faf5a9fed02ee8035359f3a0eec4bdff950dafd99",
+                                                                        "size":  8916
+                                                                    },
+                  "admin/migration.php":  {
+                                              "sha256":  "cc72af09933fb32f8085ef66d1abd2a80dfcfe2e1c9cbb216bda1eaa215033e8",
+                                              "size":  768
+                                          }
+              },
+    "zip_sha256":  "6f99ca4a953f826dd5000309808f78a1fcc3f6a6dc615ccddb3d6ee4dec2acd9",
+    "type":  "staging-candidate",
+    "package":  "letsfixtickets",
+    "zip":  "letsfixtickets-0.6.16.zip"
+}

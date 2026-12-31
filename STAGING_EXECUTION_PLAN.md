@@ -139,7 +139,7 @@ Evidence:
 
 ### Stage F — SupportCandy export and migration validation
 
-> Status: Prepared on `feat/execution_plan_phaseF`; Stage E live validation passed on 0.6.14 (see TDD/evidence/staging/api/phase_e_live_validation.md); blocked only by the authorized staging export.
+> Status: Prepared on `feat/execution_plan_phaseF`; Stage E live validation passed on 0.6.14 (see TDD/evidence/staging/api/phase_e_live_validation.md); Stage F passed on 0.6.17 with the authorized anonymized export (see TDD/evidence/staging/migration/phase_f_live_validation.md).
 
 1. Obtain and inventory authorized staging exports.
 2. Validate catalog, customer, agent, ticket, thread, and attachment identities.
@@ -153,11 +153,11 @@ Evidence:
 
 Exit gate:
 
-- [ ] Dry-run performs zero writes.
-- [ ] Re-import creates no duplicates.
-- [ ] Resume is deterministic.
-- [ ] Parent/child relationships are complete.
-- [ ] Attachment security and mapping are approved.
+- [x] Dry-run performs zero writes.
+- [x] Re-import creates no duplicates.
+- [x] Resume is deterministic.
+- [x] Parent/child relationships are complete.
+- [x] Attachment security and mapping are approved.
 
 Evidence:
 

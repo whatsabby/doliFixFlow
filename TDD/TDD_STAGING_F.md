@@ -2,7 +2,7 @@
 
 > Phase: Staging F
 > Branch: `feat/execution_plan_phaseF`
-> Status: Blocked - awaiting authorized staging export and owner approval
+> Status: Passed on staging 0.6.17 (see evidence/staging/migration/phase_f_live_validation.md)
 > Source: `lf_specs_definition/staging_stage_f_definition.md`
 
 ## Objective
@@ -21,12 +21,12 @@ Verify migration discovery, dry-run, reconciliation, dedupe, resume, relationshi
 
 ## Current evidence
 
-- [ ] Authorized staging export inventory.
-- [ ] Dry-run reconciliation.
-- [ ] Re-import dedupe.
-- [ ] Interrupt/resume.
-- [ ] Parent/child relationship reconciliation.
-- [ ] Attachment security approval.
+- [x] Authorized staging export inventory.
+- [x] Dry-run reconciliation.
+- [x] Re-import dedupe.
+- [x] Interrupt/resume.
+- [x] Parent/child relationship reconciliation.
+- [x] Attachment security approval.
 - [x] Unit migration/dry-run/dedupe/resume behavior is green.
 
 ## Stop conditions

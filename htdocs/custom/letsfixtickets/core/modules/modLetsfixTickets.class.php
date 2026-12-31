@@ -20,7 +20,7 @@ class modLetsfixTickets extends DolibarrModules
         $this->descriptionlong = 'Letsfix-first Dolibarr module with native Ticket integration and SupportCandy migration preparation.';
         $this->editor_name = 'Letsfix';
         $this->editor_url = '';
-        $this->version = '0.6.14';
+        $this->version = '0.6.17';
         $this->const_name = 'MAIN_MODULE_' . strtoupper($this->name);
         $this->picto = 'ticket';
 
