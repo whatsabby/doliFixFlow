@@ -87,7 +87,7 @@ final class DolibarrCompletionTest extends TestCase
         self::assertIsString($descriptor);
         self::assertIsString($api);
         self::assertStringContainsString("'api' => 1", $descriptor);
-        self::assertStringContainsString('class LetsfixTicketsApi', $api);
+        self::assertStringContainsString('class Letsfixtickets extends DolibarrApi', $api);
         self::assertStringContainsString('getTickets(', $api);
         self::assertStringContainsString('postTicket(', $api);
     }

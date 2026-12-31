@@ -1,12 +1,22 @@
 <?php
 
+use Luracast\Restler\RestException;
+
 require_once DOL_DOCUMENT_ROOT.'/api/class/api.class.php';
 
-class LetsfixTicketsApi extends DolibarrApi
+// Dolibarr resolves /api/index.php/letsfixtickets/* to ucwords('letsfixtickets'), so the class name must match exactly.
+/**
+ * Letsfix Tickets REST API.
+ *
+ * @access protected
+ * @class DolibarrApiAccess {@requires user,external}
+ */
+class Letsfixtickets extends DolibarrApi
 {
-    public function __construct($db)
+    public function __construct()
     {
-        parent::__construct($db);
+        global $db;
+
         $this->db = $db;
     }
 

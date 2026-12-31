@@ -21,8 +21,8 @@ Validate the live Letsfix REST/API surface against the Phase 9 unit contract wit
 
 ## Current evidence
 
-- [ ] Live route discovery — pre-deployment probe of `/api/index.php/letsfixtickets/tickets` returned Apache 404.
-- [ ] Live authentication.
+- [x] Live route discovery — `/htdocs/api/index.php/letsfixtickets/tickets` registered with 0.6.12.
+- [x] Live authentication — unauthenticated call returns 401.
 - [ ] Live read authorization.
 - [ ] Live write replay.
 - [ ] Live conflict behavior.
@@ -31,10 +31,10 @@ Validate the live Letsfix REST/API surface against the Phase 9 unit contract wit
 
 ## Staging candidate
 
-- Candidate: `dist/staging/letsfixtickets-0.6.9.zip`
-- Candidate SHA-256: `de15e41b5b1b231ee1ff810e7d655e8f12f7be51b45ff3ce0d8866622976bd53`
-- Change: descriptor declares custom REST API support and module version is `0.6.9`.
-- Live redeployment and route re-probe remain required.
+- Candidate: `dist/staging/letsfixtickets-0.6.12.zip`
+- Candidate SHA-256: `ccf0f3085002df225838100792e7118b132403e5f7adfbe7f8845e7910e55614`
+- Change: API class renamed to `Letsfixtickets` and protected; package builder emits forward-slash ZIP entries.
+- Blocker: the API class is still a stub without native Ticket persistence, idempotency storage or masking.
 
 ## Stop conditions
 
