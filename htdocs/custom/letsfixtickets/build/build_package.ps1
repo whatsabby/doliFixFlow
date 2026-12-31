@@ -88,13 +88,13 @@ try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archive = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
     try {
-        $archivePaths = @($archive.Entries | ForEach-Object { $_.FullName })
+        $archivePaths = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/').TrimStart('/') })
         foreach ($required in @('letsfixtickets/core/modules/modLetsfixTickets.class.php', 'letsfixtickets/class/letsfixticketsextrafields.class.php', 'letsfixtickets/lib/letsfixtickets.lib.php', 'letsfixtickets/sql/llx_letsfixtickets_mapping.sql', 'letsfixtickets/sql/llx_letsfixtickets_mapping.key.sql')) {
             if ($archivePaths -notcontains $required) {
                 throw "Built ZIP is missing required entry: $required"
             }
         }
-        if (@($archive.Entries | Where-Object { $_.FullName -notmatch '^letsfixtickets/' }).Count -gt 0) {
+        if (@($archive.Entries | Where-Object { $_.FullName.Replace('\', '/').TrimStart('/') -notmatch '^letsfixtickets/' }).Count -gt 0) {
             throw 'Built ZIP contains entries outside the letsfixtickets/ root.'
         }
     } finally {

@@ -12,6 +12,7 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 ## [Unreleased]
 
 ### Added
+- Phase E staging REST/API route registration and live validation evidence.
 - Initial Composer/PHPUnit test harness for the Phase 0 environment-safety guard.
 - Fail-closed environment and native Ticket dependency preflight guards with focused tests.
 - Phase 1 configuration resolver for profile, module slug, API prefix, and brand settings.
@@ -34,6 +35,7 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 
 ### Fixed
 - Redirect external users from Dolibarr's unfiltered native ticket messaging and agenda timelines to the authorized ticket card.
+- Normalize staging package ZIP entry verification and declare custom REST API module support.
 
 ## [0.0.0] - 2026-10-04
 

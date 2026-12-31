@@ -79,6 +79,19 @@ final class DolibarrCompletionTest extends TestCase
         self::assertStringContainsString("_load_tables('/letsfixtickets/sql/')", $descriptor);
     }
 
+    public function testDescriptorRegistersTheCustomRestApi(): void
+    {
+        $descriptor = file_get_contents($this->moduleRoot() . '/core/modules/modLetsfixTickets.class.php');
+        $api = file_get_contents($this->moduleRoot() . '/class/api_letsfixtickets.class.php');
+
+        self::assertIsString($descriptor);
+        self::assertIsString($api);
+        self::assertStringContainsString("'api' => 1", $descriptor);
+        self::assertStringContainsString('class LetsfixTicketsApi', $api);
+        self::assertStringContainsString('getTickets(', $api);
+        self::assertStringContainsString('postTicket(', $api);
+    }
+
     public function testNativeTicketExtrafieldInstallerDeclaresApprovedFields(): void
     {
         $installerPath = $this->moduleRoot() . '/class/letsfixticketsextrafields.class.php';
