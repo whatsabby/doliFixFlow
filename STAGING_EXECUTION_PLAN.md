@@ -204,9 +204,9 @@ This stage does not start until Stages A–G are green.
 
 Exit gate:
 
-- [ ] Package layout valid.
-- [ ] SHA-256 matches the built ZIP.
-- [ ] Clean staging install succeeds.
+- [x] Package layout valid.
+- [x] SHA-256 matches the built ZIP.
+- [x] Clean staging install succeeds (in-place reinstall cycle on the single staging instance; see evidence).
 - [ ] Owner signs the Go/No-Go record.
 
 Evidence:
