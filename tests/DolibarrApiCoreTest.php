@@ -19,6 +19,18 @@ final class MemoryStore
     {
         $this->rows[$key] = $entry;
     }
+    public function tryClaim(string $key, array $entry): bool
+    {
+        if (isset($this->rows[$key])) {
+            return false;
+        }
+        $this->rows[$key] = $entry;
+        return true;
+    }
+    public function releaseClaim(string $key): void
+    {
+        unset($this->rows[$key]);
+    }
 }
 
 final class DolibarrApiCoreTest extends TestCase
@@ -86,6 +98,63 @@ final class DolibarrApiCoreTest extends TestCase
             }
         }
         self::assertSame(1, $calls);
+    }
+
+    public function testConcurrentReplayIsBlockedWhileClaimIsInProgress(): void
+    {
+        $store = new MemoryStore();
+        self::assertTrue($store->tryClaim('k-race', [
+            'operation' => 'POST tickets',
+            'payload_hash' => 'hash',
+            'response' => null,
+        ]));
+
+        try {
+            \LetsfixTicketsApiCore::executeWrite(
+                $store,
+                'POST',
+                'tickets',
+                'technician',
+                'k-race',
+                ['subject' => 'Race'],
+                static fn (): array => ['id' => 99]
+            );
+            self::fail('expected 409');
+        } catch (\LetsfixTicketsApiException $e) {
+            self::assertSame(409, $e->getHttpCode());
+        }
+    }
+
+    public function testFailedWriteReleasesClaimForRetry(): void
+    {
+        $store = new MemoryStore();
+        try {
+            \LetsfixTicketsApiCore::executeWrite(
+                $store,
+                'POST',
+                'tickets',
+                'technician',
+                'k-retry',
+                ['subject' => 'Retry'],
+                static function (): array {
+                    throw new \RuntimeException('write failed');
+                }
+            );
+            self::fail('expected operation failure');
+        } catch (\RuntimeException $e) {
+            self::assertSame('write failed', $e->getMessage());
+        }
+
+        $retry = \LetsfixTicketsApiCore::executeWrite(
+            $store,
+            'POST',
+            'tickets',
+            'technician',
+            'k-retry',
+            ['subject' => 'Retry'],
+            static fn (): array => ['id' => 100]
+        );
+        self::assertSame(['id' => 100], $retry);
     }
 
     public function testCustomerMaskingStripsInternalData(): void

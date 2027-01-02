@@ -97,6 +97,9 @@ class LetsfixTicketsApiCore
         $hash = hash('sha256', json_encode(self::sortRecursive($payload)));
         $entry = $store->find($key);
         if ($entry !== null) {
+            if (empty($entry['response'])) {
+                throw new LetsfixTicketsApiException('Idempotency operation in progress', 409);
+            }
             if ($entry['operation'] !== $opKey) {
                 throw new LetsfixTicketsApiException('Idempotency key reused across routes', 409);
             }
@@ -106,7 +109,25 @@ class LetsfixTicketsApiCore
             return $entry['response'];
         }
 
-        $response = call_user_func($operation);
+        if (method_exists($store, 'tryClaim')) {
+            $claimed = $store->tryClaim($key, array(
+                'operation' => $opKey,
+                'payload_hash' => $hash,
+                'response' => null,
+            ));
+            if (! $claimed) {
+                throw new LetsfixTicketsApiException('Idempotency operation in progress', 409);
+            }
+        }
+
+        try {
+            $response = call_user_func($operation);
+        } catch (Throwable $e) {
+            if (method_exists($store, 'releaseClaim')) {
+                $store->releaseClaim($key);
+            }
+            throw $e;
+        }
         $store->save($key, array('operation' => $opKey, 'payload_hash' => $hash, 'response' => $response));
         return $response;
     }

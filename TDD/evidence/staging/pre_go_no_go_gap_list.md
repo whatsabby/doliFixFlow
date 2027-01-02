@@ -24,6 +24,8 @@ These items changed on 2027-01-02:
 - **[IMPLEMENTED] [R]** Migration run guard accepts exact hostnames from the Dolibarr setting `LETSFIXTICKETS_STAGING_HOSTS`; the legacy `stg.` fallback remains only when no allowlist is configured.
 - **[IMPLEMENTED] [R]** Setup page now saves and displays the staging-host allowlist through Dolibarr constants and CSRF-token validation. It is no longer a scaffold.
 - **[IMPLEMENTED] [R]** Rollback now counts matching mapping rows before deletion and reports `mappings_deleted` accurately.
+- **[IMPLEMENTED] [R]** Rollback now removes mapped synthetic agent/user accounts, customer contacts/users, and migration-created category rows; category rows remain protected while in use.
+- **[IMPLEMENTED] [R]** API idempotency now claims keys atomically before execution, blocks in-progress replay, persists completion, and releases claims after failed writes.
 - **[IMPLEMENTED] [R]** Migration planner now exposes synthetic agent identities and native category definitions; the runner creates synthetic Dolibarr agent users and assigns the first agent as ticket assignee.
 - **[IMPLEMENTED] [R]** Dry-run recognizes approved category definitions that run mode creates.
 - **[IMPLEMENTED] [D]** [STAGING_EXECUTION_PLAN.md](/f:/repos/doliFixFlow/STAGING_EXECUTION_PLAN.md) status and branch fields were refreshed.
@@ -31,8 +33,8 @@ These items changed on 2027-01-02:
 
 Validation:
 - Syntax checks passed for all changed PHP entry points.
-- Focused tests: 27 tests / 149 assertions passed.
-- Full PHPUnit suite: 163 tests / 438 assertions passed.
+- Focused remediation tests passed.
+- Full PHPUnit suite: 170 tests / 469 assertions passed.
 
 ## 1. Plan checkboxes and stale status — [D]
 

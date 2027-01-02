@@ -60,6 +60,58 @@ class LetsfixTicketsMigrationRunner
         return $report;
     }
 
+    private function rollbackEntityMappings($sourceEntity, $targetType, $counter, $deleteCallback, array &$report)
+    {
+        $sql = 'SELECT target_id FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping"
+            ." WHERE source_system = '".self::SYSTEM."'"
+            ." AND source_entity = '".$this->db->escape($sourceEntity)."'"
+            ." AND target_type = '".$this->db->escape($targetType)."'"
+            .' AND entity = '.((int) $GLOBALS['conf']->entity);
+        $resql = $this->db->query($sql);
+        $rows = array();
+        while ($resql && ($obj = $this->db->fetch_object($resql))) {
+            $rows[] = (int) $obj->target_id;
+        }
+        foreach (array_unique($rows) as $targetId) {
+            if (! call_user_func($deleteCallback, $targetId)) {
+                $report['failures'][] = array('entity' => $sourceEntity, 'target_id' => $targetId, 'error' => 'delete_failed');
+                continue;
+            }
+            $report[$counter]++;
+        }
+    }
+
+    private function rollbackCategoryMappings(array &$report)
+    {
+        $sql = 'SELECT target_id FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping"
+            ." WHERE source_system = '".self::SYSTEM."'"
+            ." AND source_entity = 'dolibarr_category'"
+            .' AND entity = '.((int) $GLOBALS['conf']->entity);
+        $resql = $this->db->query($sql);
+        $rows = array();
+        while ($resql && ($obj = $this->db->fetch_object($resql))) {
+            $rows[] = (int) $obj->target_id;
+        }
+        foreach (array_unique($rows) as $categoryId) {
+            $category = $this->db->query('SELECT code FROM '.MAIN_DB_PREFIX.'c_ticket_category WHERE rowid = '.((int) $categoryId));
+            $categoryRow = $category ? $this->db->fetch_object($category) : null;
+            if (! $categoryRow) {
+                continue;
+            }
+            $code = $this->db->escape($categoryRow->code);
+            $inUse = $this->db->query('SELECT rowid FROM '.MAIN_DB_PREFIX."ticket WHERE category_code = '".$code."' LIMIT 1");
+            if ($inUse && $this->db->fetch_object($inUse)) {
+                $report['failures'][] = array('entity' => 'dolibarr_category', 'target_id' => $categoryId, 'error' => 'category_in_use');
+                continue;
+            }
+            if (! $this->db->query('DELETE FROM '.MAIN_DB_PREFIX.'c_ticket_category WHERE rowid = '.((int) $categoryId))) {
+                $report['failures'][] = array('entity' => 'dolibarr_category', 'target_id' => $categoryId, 'error' => $this->db->lasterror());
+                continue;
+            }
+            $report['categories_deleted']++;
+        }
+    }
+
     public function run(array $plan, $offset, $limit)
     {
         $window = LetsfixTicketsMigrationPlanner::window($plan, $offset, $limit);
@@ -107,7 +159,11 @@ class LetsfixTicketsMigrationRunner
      */
     public function rollback()
     {
-        $report = array('tickets_deleted' => 0, 'customers_deleted' => 0, 'mappings_deleted' => 0, 'failures' => array());
+        $report = array(
+            'tickets_deleted' => 0, 'customers_deleted' => 0, 'customer_contacts_deleted' => 0,
+            'customer_users_deleted' => 0, 'agent_users_deleted' => 0, 'categories_deleted' => 0,
+            'mappings_deleted' => 0, 'failures' => array(),
+        );
         foreach (array('ticket' => 'tickets_deleted', 'customer' => 'customers_deleted') as $entity => $counter) {
             $resql = $this->db->query('SELECT rowid, target_id FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping WHERE source_system = '".self::SYSTEM."' AND source_entity = '".$entity."' AND entity = ".((int) $GLOBALS['conf']->entity));
             $rows = array();
@@ -129,6 +185,28 @@ class LetsfixTicketsMigrationRunner
                 }
             }
         }
+        $this->rollbackEntityMappings('agent', 'dolibarr_user', 'agent_users_deleted', function ($targetId) {
+            $object = new User($this->db);
+            if ($object->fetch($targetId) <= 0) {
+                return true;
+            }
+            return $object->delete($this->user) > 0;
+        }, $report);
+        $this->rollbackEntityMappings('customer_user', 'dolibarr_user', 'customer_users_deleted', function ($targetId) {
+            $object = new User($this->db);
+            if ($object->fetch($targetId) <= 0) {
+                return true;
+            }
+            return $object->delete($this->user) > 0;
+        }, $report);
+        $this->rollbackEntityMappings('customer_contact', 'contact', 'customer_contacts_deleted', function ($targetId) {
+            $object = new Contact($this->db);
+            if ($object->fetch($targetId) <= 0) {
+                return true;
+            }
+            return $object->delete($this->user) > 0;
+        }, $report);
+        $this->rollbackCategoryMappings($report);
         if (empty($report['failures'])) {
             $countSql = 'SELECT COUNT(*) as nb FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping WHERE source_system = '".self::SYSTEM."' AND entity = ".((int) $GLOBALS['conf']->entity);
             $countResult = $this->db->query($countSql);
@@ -212,6 +290,10 @@ class LetsfixTicketsMigrationRunner
                 .$this->db->escape($code)."', '".$this->db->escape($label)."', 1)";
             if (! $this->db->query($sql)) {
                 throw new Exception('category_create_failed: '.$this->db->lasterror());
+            }
+            $categoryId = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'c_ticket_category');
+            if ($categoryId > 0) {
+                $this->map('dolibarr_category', $code, 'dolibarr_category', $categoryId);
             }
             $created++;
         }

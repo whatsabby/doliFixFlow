@@ -39,6 +39,8 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 - Align API and migration attachment allowlists and report rollback mapping deletions accurately.
 - Add synthetic SupportCandy agent account/mapping and native ticket category creation to staging migration planning.
 - Add synthetic customer third-party, contact, and external-user creation with source identity mappings.
+- Make migration rollback clean synthetic users, contacts, and migration-created categories.
+- Add atomic idempotency claims for concurrent API writes, replay protection, and failed-write claim release.
 
 ## [0.0.0] - 2026-10-04
 

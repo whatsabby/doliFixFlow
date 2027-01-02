@@ -145,6 +145,20 @@ final class DolibarrCompletionTest extends TestCase
         self::assertStringContainsString('$user->socid', $runner);
     }
 
+    public function testRollbackAndIdempotencyRemediationContracts(): void
+    {
+        $runner = file_get_contents($this->moduleRoot() . '/class/letsfixticketsmigrationrunner.class.php');
+        $store = file_get_contents($this->moduleRoot() . '/class/letsfixticketsidempotencystore.class.php');
+
+        self::assertIsString($runner);
+        self::assertIsString($store);
+        self::assertStringContainsString('customer_user', $runner);
+        self::assertStringContainsString('customer_contact', $runner);
+        self::assertStringContainsString('dolibarr_category', $runner);
+        self::assertStringContainsString('tryClaim', $store);
+        self::assertStringContainsString('ON DUPLICATE KEY UPDATE', $store);
+    }
+
     public function testNativeTicketExtrafieldInstallerDeclaresApprovedFields(): void
     {
         $installerPath = $this->moduleRoot() . '/class/letsfixticketsextrafields.class.php';
