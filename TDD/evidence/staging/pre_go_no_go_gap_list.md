@@ -87,7 +87,7 @@ Validation:
 - **[IMPLEMENTED] [R]** Exact staging host allowlisting is implemented; legacy `stg.` behavior remains as fallback.
 - **[PENDING-LIVE] [R]** Validate a separate authorized production-like run path and the volume/timing behavior of a full export.
 - **[PARTIAL] [R]** One anonymized 35-ticket export passed live; large-volume and additional malformed-export cases remain.
-- **[OWNER-DECISION — ACCEPTED: THIRD PARTIES, CONTACTS, AND EXTERNAL USERS] [R]** SupportCandy customers must create Dolibarr third parties, contacts, and external users. Synthetic/anonymized identities will be used for staging; customer identity/privacy review and implementation are pending.
+- **[IMPLEMENTED + OWNER-DECISION — ACCEPTED: THIRD PARTIES, CONTACTS, AND EXTERNAL USERS] [R]** Synthetic customer third parties, contacts, and external users are implemented and unit-covered. Synthetic/anonymized identities are used for staging; live creation and identity/privacy review remain pending.
 - **[OWNER-DECISION — ACCEPTED: KEEP ALL] [D]** Keep the 35 imported staging tickets and fixture ticket 73 with its fixture data before final install testing. Recorded on 2027-01-02.
 
 ## 7. Stage G security and residual risk

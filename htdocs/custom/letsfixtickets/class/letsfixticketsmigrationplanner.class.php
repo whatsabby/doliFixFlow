@@ -203,6 +203,21 @@ class LetsfixTicketsMigrationPlanner
             return strcmp($a['source_id'], $b['source_id']);
         });
 
+        $customerRows = array();
+        foreach (array_intersect_key($customers, $customersUsed) as $sourceId => $customer) {
+            $customerRows[] = array(
+                'source_id' => (string) $sourceId,
+                'name' => isset($customer['name']) ? (string) $customer['name'] : 'Customer '.$sourceId,
+                'email' => isset($customer['email']) ? (string) $customer['email'] : 'customer'.$sourceId.'@example.invalid',
+                'login' => 'sc_customer_'.$sourceId,
+                'firstname' => 'Customer',
+                'lastname' => str_pad((string) $sourceId, 3, '0', STR_PAD_LEFT),
+            );
+        }
+        usort($customerRows, function ($a, $b) {
+            return strcmp($a['source_id'], $b['source_id']);
+        });
+
         $categoryRows = array_values($categoryDefinitions);
         usort($categoryRows, function ($a, $b) {
             return strcmp($a['code'], $b['code']);
@@ -211,7 +226,7 @@ class LetsfixTicketsMigrationPlanner
         return array(
             'counts' => $counts,
             'tickets' => array_values($tickets),
-            'customers' => array_values(array_intersect_key($customers, $customersUsed)),
+            'customers' => $customerRows,
             'agents' => $agentRows,
             'category_definitions' => $categoryRows,
             'rejected' => $rejected,

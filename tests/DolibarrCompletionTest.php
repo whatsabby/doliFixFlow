@@ -134,6 +134,17 @@ final class DolibarrCompletionTest extends TestCase
         self::assertStringContainsString('SUPPORTCANDY_CATEGORY_', $runner);
     }
 
+    public function testMigrationRunnerCreatesCustomerContactsAndExternalUsers(): void
+    {
+        $runner = file_get_contents($this->moduleRoot() . '/class/letsfixticketsmigrationrunner.class.php');
+
+        self::assertIsString($runner);
+        self::assertStringContainsString('ensureCustomerAccounts', $runner);
+        self::assertStringContainsString("map('customer_contact'", $runner);
+        self::assertStringContainsString("map('customer_user'", $runner);
+        self::assertStringContainsString('$user->socid', $runner);
+    }
+
     public function testNativeTicketExtrafieldInstallerDeclaresApprovedFields(): void
     {
         $installerPath = $this->moduleRoot() . '/class/letsfixticketsextrafields.class.php';

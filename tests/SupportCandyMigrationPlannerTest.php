@@ -123,4 +123,16 @@ final class SupportCandyMigrationPlannerTest extends TestCase
         self::assertSame('SUPPORTCANDY_CATEGORY_2', $plan['tickets'][0]['category_code']);
         self::assertSame('SUPPORTCANDY_CATEGORY_3', $plan['tickets'][1]['category_code']);
     }
+
+    public function testReturnsSyntheticCustomerContactAndExternalUserData(): void
+    {
+        $export = $this->export();
+        $export['tickets'] = [$export['tickets'][0]];
+        $plan = \LetsfixTicketsMigrationPlanner::plan($export);
+
+        self::assertSame('Customer 005', $plan['customers'][0]['name']);
+        self::assertSame('sc_customer_5', $plan['customers'][0]['login']);
+        self::assertSame('Customer', $plan['customers'][0]['firstname']);
+        self::assertSame('005', $plan['customers'][0]['lastname']);
+    }
 }
