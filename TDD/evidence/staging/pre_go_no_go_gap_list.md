@@ -73,11 +73,11 @@ Validation:
 
 ## 5. Stage C and E API checks
 
-- **[PENDING-LIVE] [R]** Complete attachment binary upload/download round trips and verify disk presence, permissions, and customer isolation.
-- **[PENDING-LIVE] [R]** Test simultaneous replay with the same idempotency key and confirm no duplicate write.
-- **[PENDING-LIVE] [R]** Assess rate limiting and brute-force behavior for invalid API keys.
+- **[OWNER-DECISION] [B]** Attachment upload/download round trip passed live, but customer isolation failed: an external user can download another ticket's file through Dolibarr core's documents API. See [security/live_checks_group_b_0.7.1.md](./security/live_checks_group_b_0.7.1.md).
+- **[CLOSED] [R]** Simultaneous replay with the same idempotency key created one thread only.
+- **[PARTIAL] [R]** Invalid API keys are rejected with 401; no rate limiting or lockout was observed in 30 attempts.
 - **[PENDING-LIVE] [R]** Exercise technician write-only and integration key paths live.
-- **[PARTIAL] [D]** Pagination/filter unit coverage exists; live edge cases such as huge limit and offset beyond the total remain incomplete.
+- **[CLOSED] [D]** Live pagination/filter edge cases passed.
 
 ## 6. Stage F migration
 
@@ -101,7 +101,8 @@ Validation:
 - **[CLOSED] [R]** Composer audit, `php -l`, and PHPStan run; no advisories or security findings.
 - **[PENDING] [R]** Module descriptor uses property names Dolibarr ignores (`language_files`, `required_by`, `conflict_with`).
 - **[CLOSED] [R]** CSRF on the setup page and SQL injection on list filters passed live.
-- **[PENDING-LIVE] [R]** Test XSS in rendered thread content.
+- **[CLOSED] [R]** XSS probe in thread content did not execute on the module or native ticket pages.
+- **[PENDING-LIVE] [R]** Confirm with a test user whether internal read-only users can see tickets that have no customer.
 - **[OWNER-DECISION — ACCEPTED: CURRENT RESTRICTED SET] [R]** Keep the current restricted-field set visible to staff, including `ip_address`; customer masking remains unchanged. Recorded on 2027-01-02.
 - **[PARTIAL] [R]** Privacy scan passed for emails, phones, DNI/NIE, IBAN, IPs, and tokens; personal names still need a manual review.
 

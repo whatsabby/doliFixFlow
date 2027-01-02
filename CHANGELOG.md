@@ -14,10 +14,13 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 ### Verified
 - Live on staging with 0.7.1: staging-host allowlist saves, CSRF rejection on the setup page, SQL injection probes on list filters, screenshots; plus `composer audit`, PHP lint, PHPStan and an evidence privacy scan.
 
+- Live API checks on 0.7.1: customer list/detail isolation and blocked writes, pagination edges, simultaneous idempotent replay, attachment round trip and rejected file types, XSS probe.
+
 ### Security
 - Replaced the staging API keys of users 5 and 6, which were still set although earlier evidence recorded them as cleared.
 
 ### Known issues
+- An external user with the ticket read right can download another ticket's attachment through Dolibarr 20.0.2 core's documents API, given the ticket ref and file name.
 - The module descriptor uses property names Dolibarr ignores (`language_files`, `required_by`, `conflict_with`).
 
 ## [0.7.1] - 2027-01-02
