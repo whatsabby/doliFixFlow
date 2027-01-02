@@ -11,6 +11,12 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 
 ## [Unreleased]
 
+## [0.7.1] - 2027-01-02
+
+### Fixed
+- Pressing Save on the setup page no longer stops with a blank page: it called the nonexistent `dol_set_const()` instead of Dolibarr's `dolibarr_set_const()`.
+- The migration page no longer answers "Access denied" to administrators and to users holding the migration permission.
+
 ## [0.7.0] - 2027-01-02
 
 ### Fixed

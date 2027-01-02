@@ -106,7 +106,7 @@ final class DolibarrCompletionTest extends TestCase
 
         self::assertIsString($setup);
         self::assertStringContainsString('LETSFIXTICKETS_STAGING_HOSTS', $setup);
-        self::assertStringContainsString('dol_set_const', $setup);
+        self::assertStringContainsString('dolibarr_set_const', $setup);
         self::assertStringNotContainsString('module setup scaffold', strtolower($setup));
     }
 
@@ -114,11 +114,64 @@ final class DolibarrCompletionTest extends TestCase
     {
         $setup = file_get_contents($this->moduleRoot() . '/admin/setup.php');
 
-        // verifyToken() does not exist in Dolibarr (CSRF is checked by main.inc.php); dol_set_const() needs admin.lib.php.
+        // verifyToken() does not exist in Dolibarr (CSRF is checked by main.inc.php); dolibarr_set_const() needs admin.lib.php.
         self::assertStringNotContainsString('verifyToken', $setup);
         self::assertStringContainsString("/core/lib/admin.lib.php", $setup);
         self::assertStringContainsString("hasRight('letsfixtickets', 'admin')", $setup);
         self::assertStringContainsString('accessforbidden()', $setup);
+    }
+
+    public function testSetupPageSaveRequestRunsWithRealDolibarrFunctionNames(): void
+    {
+        $output = $this->runAdminPage('setup.php', '$user = new LftUser(1, []);', [
+            'action' => 'save_staging_hosts',
+            'LETSFIXTICKETS_STAGING_HOSTS' => 'stg.example.test',
+        ]);
+
+        self::assertStringContainsString('SAVED LETSFIXTICKETS_STAGING_HOSTS=stg.example.test;', $output);
+        self::assertStringContainsString('FOOTER', $output);
+    }
+
+    public function testMigrationPageOpensForAdministratorsAndMigrationRightOnly(): void
+    {
+        self::assertStringContainsString('FOOTER', $this->runAdminPage('migration.php', '$user = new LftUser(1, []);'));
+        self::assertStringContainsString('FOOTER', $this->runAdminPage('migration.php', '$user = new LftUser(0, ["migrate"]);'));
+        self::assertStringContainsString('DENIED', $this->runAdminPage('migration.php', '$user = new LftUser(0, ["read"]);'));
+    }
+
+    private function runAdminPage(string $page, string $userCode, array $post = []): string
+    {
+        $root = sys_get_temp_dir() . '/lft_page_' . uniqid();
+        mkdir($root . '/core/lib', 0777, true);
+        file_put_contents($root . '/core/lib/admin.lib.php', '<?php
+            function dolibarr_set_const($db, $name, $value) { echo "SAVED $name=$value;"; return 1; }');
+        file_put_contents($root . '/main.inc.php', '<?php
+            define("DOL_DOCUMENT_ROOT", __DIR__);
+            class LftUser {
+                public function __construct(public int $admin, private array $granted) {}
+                public function hasRight($module, $right) { return in_array($right, $this->granted, true); }
+            }
+            ' . $userCode . '
+            $conf = (object) ["entity" => 1, "global" => new stdClass()];
+            $db = new class { public function escape($v) { return $v; } };
+            function accessforbidden() { echo "DENIED"; exit; } function restrictedArea() { accessforbidden(); }
+            function llxHeader() {} function llxFooter() { echo "FOOTER"; }
+            function setEventMessages() {} function newToken() { return "t"; }
+            function dol_escape_htmltag($v) { return htmlspecialchars($v); }');
+        file_put_contents($root . '/run.php', '<?php
+            $_SERVER["CONTEXT_DOCUMENT_ROOT"] = __DIR__;
+            $_SERVER["PHP_SELF"] = "' . $page . '";
+            $_POST = ' . var_export($post, true) . ';
+            require ' . var_export($this->moduleRoot() . '/admin/' . $page, true) . ';');
+
+        exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($root . '/run.php') . ' 2>&1', $output, $exitCode);
+        array_map('unlink', [$root . '/core/lib/admin.lib.php', $root . '/main.inc.php', $root . '/run.php']);
+        array_map('rmdir', [$root . '/core/lib', $root . '/core', $root]);
+        $output = implode("\n", $output);
+
+        self::assertSame(0, $exitCode, $output);
+
+        return $output;
     }
 
     public function testRollbackReportsMappingRowsDeletedAndMigrationGuardIsConfigured(): void

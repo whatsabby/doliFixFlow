@@ -26,7 +26,7 @@ $action = isset($_POST['action']) ? $_POST['action'] : '';
 if ($action === 'save_staging_hosts' && method_exists($db, 'escape')) {
     // The CSRF token of this POST is already checked by main.inc.php.
     $hosts = isset($_POST['LETSFIXTICKETS_STAGING_HOSTS']) ? trim((string) $_POST['LETSFIXTICKETS_STAGING_HOSTS']) : '';
-    if (dol_set_const($db, 'LETSFIXTICKETS_STAGING_HOSTS', $hosts, 'chaine', 0, '', $conf->entity) > 0) {
+    if (dolibarr_set_const($db, 'LETSFIXTICKETS_STAGING_HOSTS', $hosts, 'chaine', 0, '', $conf->entity) > 0) {
         setEventMessages('Staging host allowlist saved.', null, 'mesgs');
     } else {
         $errors = 'Unable to save the staging host allowlist.';
