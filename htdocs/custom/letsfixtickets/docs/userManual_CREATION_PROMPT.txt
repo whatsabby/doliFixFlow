@@ -8,6 +8,7 @@ Purpose:
 - Be interesting and visually engaging, not a traditional black-and-white book.
 - Keep it short and effective rather than heavy.
 - Use no external assets or runtime dependencies.
+- Keep the HTML compatible with GitHub Pages and direct static hosting.
 - Include print and search-friendly behavior.
 
 Design:
@@ -19,6 +20,7 @@ Design:
 - Keep the manual easy to scan and avoid dense paragraphs.
 
 Content inventory:
+- Module package installation prerequisites and activation workflow.
 - Native Dolibarr Ticket storage and native Ticket/detail behavior.
 - Ticket list filters: All, Unresolved, Unassigned, Mine, and Closed.
 - Ticket creation.
@@ -52,6 +54,6 @@ Reference:
 
 Output:
 - Create `htdocs/custom/letsfixtickets/docs/USER_MANUAL.html`.
-- Create this prompt at `htdocs/custom/letsfixtickets/docs/CREATION_PROMPT.txt`.
+- Create this prompt at `htdocs/custom/letsfixtickets/docs/userManual_CREATION_PROMPT.txt`.
 - Link both files from the module documentation index and project README.
 - Add the creation and release documentation to `CHANGELOG.md`.

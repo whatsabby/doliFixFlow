@@ -55,6 +55,7 @@ Governance rule: **for every new version, `CHANGELOG.md` must be updated and the
 - [Staging operations guide](./htdocs/custom/letsfixtickets/docs/OPERATIONS.md)
 - [Diátaxis documentation index](./htdocs/custom/letsfixtickets/docs/DIATAXIS.md)
 - [Visual customer and operator manual](./htdocs/custom/letsfixtickets/docs/USER_MANUAL.html)
-- [Visual manual creation prompt](./htdocs/custom/letsfixtickets/docs/CREATION_PROMPT.txt)
+- [Visual manual creation prompt](./htdocs/custom/letsfixtickets/docs/userManual_CREATION_PROMPT.txt)
+- [GitHub Pages entry point](./htdocs/custom/letsfixtickets/docs/index.html)
 - [Staging execution plan](./STAGING_EXECUTION_PLAN.md)
 

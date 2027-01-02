@@ -163,6 +163,7 @@
       </div>
       <div class="nav-title">Start</div>
       <a href="#overview" class="active">Overview</a>
+      <a href="#installation">Install the module</a>
       <a href="#roles">Roles & permissions</a>
       <div class="nav-title">Daily actions</div>
       <a href="#tickets">Tickets</a>
@@ -199,6 +200,25 @@
 
       <div class="content">
         <input class="search" id="manualSearch" type="search" placeholder="Search actions: migration, attachments, customer, replay..." aria-label="Search this manual">
+
+        <section id="installation" data-search>
+          <div class="section-head">
+            <div><div class="kicker">Getting started</div><h2>Install the module</h2><p>Use this checklist before activation and first use.</p></div>
+          </div>
+          <div class="grid cards-2">
+            <article class="card searchable"><div class="icon blue">1</div><h3>Check prerequisites</h3><p>Use Dolibarr 20.0.2 or a compatible release, PHP 7.1 or newer, and a MariaDB/MySQL database. Enable the native Dolibarr Ticket module first.</p></article>
+            <article class="card searchable"><div class="icon teal">2</div><h3>Upload the package</h3><p>Sign in as an administrator, open the Dolibarr module deployment area, and upload the provided ZIP package.</p></article>
+            <article class="card searchable"><div class="icon amber">3</div><h3>Enable the module</h3><p>Confirm the module is discovered in the module list and enable it. A missing native Ticket dependency blocks activation.</p></article>
+            <article class="card searchable"><div class="icon red">4</div><h3>Open setup</h3><p>Open the module setup page and configure the approved staging host allowlist before any migration run or rollback.</p></article>
+          </div>
+          <div class="steps">
+            <div class="step searchable"><div><h3>Back up before installation</h3><p>Create a database backup and confirm that staging or test data is isolated from production systems.</p></div></div>
+            <div class="step searchable"><div><h3>Grant module rights</h3><p>Assign Read, Write, Admin, and Migration rights according to the least privilege each role requires.</p></div></div>
+            <div class="step searchable"><div><h3>Verify activation</h3><p>Open the setup page, ticket list, and a native Ticket card. Confirm no PHP errors or missing permissions appear.</p></div></div>
+            <div class="step searchable"><div><h3>Run a safe first test</h3><p>Use a synthetic ticket or staging fixture. Verify filtering, detail access, customer masking, and attachment validation before live use.</p></div></div>
+          </div>
+          <div class="notice notice-care"><strong>Staging boundary:</strong><span>Keep migration run and rollback restricted to approved staging hostnames. Production cutover requires separate authorization.</span></div>
+        </section>
 
         <section id="roles" data-search>
           <div class="section-head">

@@ -8,7 +8,8 @@ Learning-oriented introductions for operators and developers using the module fo
 
 - [Deploy the module in staging](./tutorials/deploy-in-staging.md)
 - [Visual user manual](./USER_MANUAL.html)
-- [Visual manual creation prompt](./CREATION_PROMPT.txt)
+- [Visual manual creation prompt](./userManual_CREATION_PROMPT.txt)
+- [GitHub Pages entry point](./index.html)
 
 ## How-to guides
 

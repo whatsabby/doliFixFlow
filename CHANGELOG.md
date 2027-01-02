@@ -12,6 +12,8 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 ## [Unreleased]
 
 ### Added
+- Installation checklist to the visual HTML user manual.
+- GitHub Pages deployment workflow and static index entry point for the visual user manual.
 - Visual self-contained HTML user manual and its creation prompt.
 - Diátaxis documentation index plus tutorial, how-to, reference, and explanation pages.
 - Operator, REST API, migration, and staging operations documentation for Letsfix Tickets.
