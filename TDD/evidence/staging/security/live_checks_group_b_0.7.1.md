@@ -38,13 +38,30 @@ Staging `stg.core.letsfix.es`, Dolibarr 20.0.2. Requests were sent from the brow
 | Attachments `.exe`, `.php`, `../a.txt` | 400 |
 | XSS probe on ticket 73: module card, native card, native messaging | Pages returned 200, script did not run |
 
+## Role matrix (module API)
+
+Synthetic users created for this run, with random passwords and API keys that were not recorded: 7 `lft_test_cust2` (external, third party 86, contact 9), 8 `lft_test_ro`, 9 `lft_test_tech`, 10 `lft_test_none`. Ticket 75 was created for third party 86. Staging now holds 40 tickets.
+
+| User (rights) | List | Ticket 73 / 74 / 75 | Create | Thread, status, attachment on 75 | Import dry-run |
+|---|---|---|---|---|---|
+| 6, external customer (read) | 3 | 200 / 404 / 404 | 403 (earlier run) | 403 (earlier run, on 73) | 403 |
+| 7, external customer (read) | 1 | 404 / 404 / 200 | 403 | 403 | 403 |
+| 8, internal read-only | 0 | 404 / **200** / 404 | 403 | 403 | 403 |
+| 9, internal read and write | 40 | 200 / 200 / 200 | not run | 200 | 403 |
+| 10, no ticket or module rights | 403 | 403 | 403 | 403 | 403 |
+
+The technician run added a private thread and `role-tech.txt` to ticket 75 and set its status to in progress. User 9 also covers an integration that uses an API key. The module has no separate migrate right; import needs the admin right.
+
+## Finding: list and detail disagree for internal read-only users (open, low)
+
+User 8 gets an empty list but can open ticket 74, which has no customer, by id. The list filters on `t.fk_soc = 0`, which misses an empty (NULL) customer, while the detail check casts it to 0. External customers are not affected. The owner needs to decide whether internal read-only users should see all tickets or none.
+
 ## Observed, not closed
 
 - 30 invalid API keys all returned 401 in about 138 seconds. No 429 or lockout was seen. The cause of the slowness was not determined, so rate limiting is not verified.
-- In code, an internal read-only user resolves to role `customer` with no third party, which allows every ticket without a customer. Not tested live; needs a test user.
 
 ## Not run
 
-- Second customer through the UI, users missing individual rights, technician and integration roles.
+- The same role checks through the UI, which need a sign-in as each test user.
 - Activation with the native Ticket module disabled.
 - Live migration run and rollback.

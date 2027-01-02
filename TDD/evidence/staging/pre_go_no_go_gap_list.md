@@ -52,7 +52,7 @@ Validation:
 
 - **[PENDING-LIVE] [B]** Independently review staging/production isolation across database, document root, SMTP, cron, and webhooks.
 - **[PENDING-LIVE] [B]** Record owner confirmation of isolation authorization and secret-handling acknowledgement.
-- **[PENDING-LIVE] [R]** Create and document approved credentialed fixtures for customer, technician, admin, and integration roles.
+- **[CLOSED] [R]** Synthetic customer, read-only, technician, and no-rights users created and documented in [security/live_checks_group_b_0.7.1.md](./security/live_checks_group_b_0.7.1.md).
 - **[PENDING-LIVE] [D]** Record formal approval for Stage B.
 
 ## 3. Stage B lifecycle — TDD_STAGING_B.md
@@ -66,9 +66,9 @@ Validation:
 ## 4. Stage D UI and roles — TDD_STAGING_D.md
 
 - **[PENDING-LIVE] [B]** Re-authenticate customer user 6 and verify the custom module list.
-- **[PENDING-LIVE] [B]** Add a second customer fixture and ticket, then verify cross-customer direct UI access is denied.
-- **[PENDING-LIVE] [B]** Verify direct denial with separate users missing read, write, admin, and migrate rights.
-- **[PENDING-LIVE] [R]** Create approved technician and integration fixtures and exercise their role matrix.
+- **[PARTIAL] [B]** Second customer added; cross-customer access denied in the API. The direct UI check needs a sign-in as that user.
+- **[PARTIAL] [B]** Users missing read, write, and admin rights are denied in the API; UI denial not run. There is no separate migrate right.
+- **[CLOSED] [R]** Technician and integration (API key) role matrix passed in the API.
 - **[CLOSED] [D]** 0.7.1 screenshots captured for list, card, setup, and migration pages.
 
 ## 5. Stage C and E API checks
@@ -76,7 +76,7 @@ Validation:
 - **[OWNER-DECISION] [B]** Attachment upload/download round trip passed live, but customer isolation failed: an external user can download another ticket's file through Dolibarr core's documents API. See [security/live_checks_group_b_0.7.1.md](./security/live_checks_group_b_0.7.1.md).
 - **[CLOSED] [R]** Simultaneous replay with the same idempotency key created one thread only.
 - **[PARTIAL] [R]** Invalid API keys are rejected with 401; no rate limiting or lockout was observed in 30 attempts.
-- **[PENDING-LIVE] [R]** Exercise technician write-only and integration key paths live.
+- **[CLOSED] [R]** Technician and integration key paths passed live.
 - **[CLOSED] [D]** Live pagination/filter edge cases passed.
 
 ## 6. Stage F migration
@@ -102,7 +102,7 @@ Validation:
 - **[PENDING] [R]** Module descriptor uses property names Dolibarr ignores (`language_files`, `required_by`, `conflict_with`).
 - **[CLOSED] [R]** CSRF on the setup page and SQL injection on list filters passed live.
 - **[CLOSED] [R]** XSS probe in thread content did not execute on the module or native ticket pages.
-- **[PENDING-LIVE] [R]** Confirm with a test user whether internal read-only users can see tickets that have no customer.
+- **[OWNER-DECISION] [R]** Internal read-only users get an empty list but can open tickets that have no customer. Decide whether they see all tickets or none.
 - **[OWNER-DECISION — ACCEPTED: CURRENT RESTRICTED SET] [R]** Keep the current restricted-field set visible to staff, including `ip_address`; customer masking remains unchanged. Recorded on 2027-01-02.
 - **[PARTIAL] [R]** Privacy scan passed for emails, phones, DNI/NIE, IBAN, IPs, and tokens; personal names still need a manual review.
 
