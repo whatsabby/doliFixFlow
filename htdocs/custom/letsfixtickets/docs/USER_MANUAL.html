@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticketing Module - Visual User Guide</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #68738a;
+      --paper: #f6f8fc;
+      --card: #ffffff;
+      --blue: #3157d5;
+      --blue-soft: #eef2ff;
+      --teal: #0e918c;
+      --teal-soft: #e8f7f5;
+      --amber: #b86d09;
+      --amber-soft: #fff4df;
+      --red: #b53b45;
+      --red-soft: #fdecef;
+      --line: #dde3ee;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      background: #11182b;
+      color: white;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .brand-mark {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 14px; background: linear-gradient(135deg, #6d83ff, #36c2ba);
+      font-weight: 800; font-size: 20px;
+    }
+    nav h1 { font-size: 16px; margin: 0; }
+    nav p { margin: 2px 0 0; color: #adb6d1; font-size: 12px; }
+    nav a {
+      display: block; color: #dbe1f4; text-decoration: none;
+      padding: 9px 10px; border-radius: 9px; font-size: 14px;
+    }
+    nav a:hover, nav a.active { background: rgba(255,255,255,.09); color: white; }
+    nav .nav-title { margin: 18px 10px 5px; color: #7f8aaa; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+    main { min-width: 0; }
+    .hero {
+      min-height: 260px; display: grid; align-content: center;
+      padding: 48px 6vw; color: white;
+      background: linear-gradient(125deg, #263da7 0%, #3157d5 55%, #17999a 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: center; }
+    .hero h2 { margin: 0 0 10px; font-size: clamp(34px, 5vw, 62px); line-height: 1; }
+    .hero p { max-width: 680px; font-size: 18px; color: #edf1ff; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pill { padding: 7px 11px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; }
+    .flow-card {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 20px; padding: 20px;
+    }
+    .flow { display: grid; gap: 10px; }
+    .flow-step { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center; }
+    .flow-step span {
+      width: 32px; height: 32px; display: grid; place-items: center;
+      border-radius: 50%; background: white; color: var(--blue); font-weight: 800;
+    }
+    .content { max-width: 1180px; margin: 0 auto; padding: 42px 5vw 72px; }
+    section { scroll-margin-top: 24px; margin-bottom: 46px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+    .section-head h2 { margin: 0; font-size: 28px; }
+    .section-head p { margin: 4px 0 0; color: var(--muted); }
+    .kicker { color: var(--blue); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .cards-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px; box-shadow: 0 8px 22px rgba(27,40,79,.05);
+    }
+    .card h3 { margin: 8px 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .icon {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 11px; font-weight: 900;
+    }
+    .blue { background: var(--blue-soft); color: var(--blue); }
+    .teal { background: var(--teal-soft); color: var(--teal); }
+    .amber { background: var(--amber-soft); color: var(--amber); }
+    .red { background: var(--red-soft); color: var(--red); }
+    .steps { counter-reset: step; display: grid; gap: 10px; }
+    .step {
+      counter-increment: step; display: grid; grid-template-columns: 42px 1fr;
+      gap: 12px; align-items: start; background: white; border: 1px solid var(--line);
+      border-radius: 14px; padding: 14px;
+    }
+    .step::before {
+      content: counter(step); width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 12px; background: var(--ink); color: white; font-weight: 800;
+    }
+    .step h3 { margin: 0 0 3px; font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .notice { display: flex; gap: 12px; padding: 14px 16px; border-radius: 13px; margin: 12px 0; font-size: 14px; }
+    .notice strong { white-space: nowrap; }
+    .notice-safe { background: var(--teal-soft); border-left: 4px solid var(--teal); }
+    .notice-care { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+    .notice-block { background: var(--red-soft); border-left: 4px solid var(--red); }
+    .table-wrap { overflow-x: auto; background: white; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: #f8faff; }
+    tr:last-child td { border-bottom: 0; }
+    .status { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .status-ok { background: var(--teal-soft); color: #08736f; }
+    .status-watch { background: var(--amber-soft); color: #9a5a05; }
+    .status-stop { background: var(--red-soft); color: #9d3039; }
+    .search {
+      width: 100%; border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 14px; font: inherit; margin-bottom: 14px;
+      background: white;
+    }
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .checklist li { display: flex; gap: 9px; align-items: flex-start; }
+    .checklist li::before { content: "✓"; width: 20px; height: 20px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--teal-soft); color: var(--teal); font-weight: 900; }
+    footer { border-top: 1px solid var(--line); padding: 22px 5vw; color: var(--muted); font-size: 13px; }
+    [data-filtered="false"] { display: none !important; }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      nav { position: relative; height: auto; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .flow-card { display: none; }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .grid, .cards-2 { grid-template-columns: 1fr; }
+      .hero { padding: 38px 24px; }
+      .content { padding: 34px 20px 60px; }
+      .section-head { align-items: start; }
+    }
+    @media print {
+      nav { display: none; }
+      .shell { display: block; }
+      .hero { min-height: 180px; print-color-adjust: exact; }
+      .search { display: none; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <div><h1>Ticketing Module</h1><p>Visual user guide</p></div>
+      </div>
+      <div class="nav-title">Start</div>
+      <a href="#overview" class="active">Overview</a>
+      <a href="#roles">Roles & permissions</a>
+      <div class="nav-title">Daily actions</div>
+      <a href="#tickets">Tickets</a>
+      <a href="#threads">Threads & attachments</a>
+      <a href="#migration">Migration</a>
+      <div class="nav-title">Operate safely</div>
+      <a href="#setup">Setup & configuration</a>
+      <a href="#idempotency">Idempotency</a>
+      <a href="#checklists">Checklists</a>
+    </nav>
+    <main>
+      <header class="hero" id="overview">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker" style="color:#cbd4ff">User guide</div>
+            <h2>Tickets, under control.</h2>
+            <p>A visual guide to viewing, resolving, communicating on, and migrating tickets without duplicate records or cross-customer data exposure.</p>
+            <div class="hero-actions">
+              <span class="pill">Native ticket storage</span>
+              <span class="pill">Customer privacy</span>
+              <span class="pill">Repeat-safe actions</span>
+            </div>
+          </div>
+          <div class="flow-card">
+            <div class="flow">
+              <div class="flow-step"><span>1</span><b>Open the queue</b></div>
+              <div class="flow-step"><span>2</span><b>Filter or find a ticket</b></div>
+              <div class="flow-step"><span>3</span><b>Reply, change, attach</b></div>
+              <div class="flow-step"><span>4</span><b>Close or monitor</b></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <input class="search" id="manualSearch" type="search" placeholder="Search actions: migration, attachments, customer, replay..." aria-label="Search this manual">
+
+        <section id="roles" data-search>
+          <div class="section-head">
+            <div><div class="kicker">Access</div><h2>Roles & permissions</h2><p>Each role sees only the actions it is allowed to perform.</p></div>
+          </div>
+          <div class="grid">
+            <article class="card searchable"><div class="icon blue">C</div><h3>Customer</h3><p>Views its own third-party tickets and public threads. Internal notes and restricted fields are hidden.</p></article>
+            <article class="card searchable"><div class="icon teal">T</div><h3>Technician</h3><p>Reads permitted queues and replies, changes statuses, and adds approved attachments.</p></article>
+            <article class="card searchable"><div class="icon amber">A</div><h3>Administrator</h3><p>Uses full ticket operations, setup, role review, migration actions, and native Dolibarr administration.</p></article>
+          </div>
+          <div class="notice notice-block"><strong>Denied:</strong><span>Unauthorized users receive an explicit denial or cannot see another customer's ticket.</span></div>
+        </section>
+
+        <section id="tickets" data-search>
+          <div class="section-head">
+            <div><div class="kicker">Daily work</div><h2>Tickets</h2><p>Native Dolibarr tickets remain the source of truth.</p></div>
+          </div>
+          <div class="grid cards-2">
+            <article class="card searchable"><div class="icon blue">F</div><h3>Filter the queue</h3><p>Choose All, Unresolved, Unassigned, Mine, or Closed. Customers see only tickets linked to their own third party.</p></article>
+            <article class="card searchable"><div class="icon teal">O</div><h3>Open a ticket</h3><p>The ticket detail page validates access and opens the native Dolibarr Ticket card.</p></article>
+            <article class="card searchable"><div class="icon amber">N</div><h3>Create a ticket</h3><p>Submit subject and message with optional status, category, priority, customer, and source identity.</p></article>
+            <article class="card searchable"><div class="icon red">S</div><h3>Change status</h3><p>Move a ticket through New, Read, Assigned, In progress, Waiting, Closed, or Canceled states.</p></article>
+          </div>
+          <div class="notice notice-safe"><strong>Repeat safe:</strong><span>The same idempotency key and payload replay the original result instead of creating another ticket or status change.</span></div>
+        </section>
+
+        <section id="threads" data-search>
+          <div class="section-head">
+            <div><div class="kicker">Communication</div><h2>Threads & attachments</h2><p>Keep public conversations clear and private work protected.</p></div>
+          </div>
+          <div class="grid cards-2">
+            <article class="card searchable"><div class="icon teal">R</div><h3>Add a reply</h3><p>Add a public thread to the ticket timeline. Staff and customers receive only threads they are authorized to view.</p></article>
+            <article class="card searchable"><div class="icon red">I</div><h3>Write an internal note</h3><p>Mark a staff thread as internal. Internal notes are excluded from customer detail responses.</p></article>
+            <article class="card searchable"><div class="icon amber">A</div><h3>Add an attachment</h3><p>Upload base64 content with a filename and a retry-safe idempotency key.</p></article>
+            <article class="card searchable"><div class="icon blue">V</div><h3>Review attachment policy</h3><p>Allowed files include PDF, images, text, Office formats, ZIP, MP4, and MOV, up to 10 MB.</p></article>
+          </div>
+        </section>
+
+        <section id="migration" data-search>
+          <div class="section-head">
+            <div><div class="kicker">Controlled import</div><h2>SupportCandy migration</h2><p>Preview before writing; run and roll back only when staging rules allow it.</p></div>
+          </div>
+          <div class="steps">
+            <div class="step searchable"><div><h3>Inventory the export</h3><p>Review tickets, threads, attachments, customers, agents, categories, and source identities.</p></div></div>
+            <div class="step searchable"><div><h3>Dry-run</h3><p>Produce detected, planned, rejected, duplicate, and reconciliation counts. Dry-run performs no writes.</p></div></div>
+            <div class="step searchable"><div><h3>Resolve blockers</h3><p>Unknown statuses, orphan threads, unsafe filenames, disallowed types, oversized files, and unresolved identities are classified.</p></div></div>
+            <div class="step searchable"><div><h3>Run in staging</h3><p>The migration right and explicit staging confirmation are required. Re-import skips existing source mappings.</p></div></div>
+            <div class="step searchable"><div><h3>Rollback if required</h3><p>Remove migration-created tickets, threads, third parties, contacts, users, in-use-safe categories, and mappings.</p></div></div>
+          </div>
+          <div class="notice notice-care"><strong>Current policy:</strong><span>Attachment binaries are metadata-only. Agents and customers can be represented by synthetic staging identities; category and customer mappings require live verification.</span></div>
+        </section>
+
+        <section id="setup" data-search>
+          <div class="section-head">
+            <div><div class="kicker">Administration</div><h2>Setup & configuration</h2><p>Control staging boundaries and module rights.</p></div>
+          </div>
+          <div class="grid cards-2">
+            <article class="card searchable"><div class="icon blue">H</div><h3>Staging host allowlist</h3><p>Enter exact approved hostnames separated by commas. Migration run and rollback are denied outside that boundary.</p></article>
+            <article class="card searchable"><div class="icon teal">R</div><h3>Module rights</h3><p>Grant Read, Write, Admin, and Migration rights according to the least privilege required.</p></article>
+            <article class="card searchable"><div class="icon amber">N</div><h3>Native dependencies</h3><p>Keep the native Ticket module enabled. Native tickets, statuses, fields, and documents remain active.</p></article>
+            <article class="card searchable"><div class="icon red">P</div><h3>Production boundary</h3><p>Staging approval does not publish or deploy to production. Production cutover is a separate authorization.</p></article>
+          </div>
+        </section>
+
+        <section id="idempotency" data-search>
+          <div class="section-head">
+            <div><div class="kicker">Repeat-safe behavior</div><h2>Idempotency</h2><p>Repeating an operation should not repeat its result.</p></div>
+          </div>
+          <div class="table-wrap searchable">
+            <table>
+              <thead><tr><th>Situation</th><th>Result</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>New key and payload</td><td><span class="status status-ok">Create once</span></td><td>The operation is claimed and executed.</td></tr>
+                <tr><td>Same key and same payload</td><td><span class="status status-ok">Replay</span></td><td>The original response is returned.</td></tr>
+                <tr><td>Same key, different payload</td><td><span class="status status-stop">Conflict 409</span></td><td>The key is not reused for different work.</td></tr>
+                <tr><td>Key used on another route</td><td><span class="status status-stop">Conflict 409</span></td><td>The key remains tied to its original route.</td></tr>
+                <tr><td>Operation currently claimed</td><td><span class="status status-watch">In progress 409</span></td><td>Wait, then retry when appropriate.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="checklists" data-search>
+          <div class="section-head">
+            <div><div class="kicker">Fast checks</div><h2>Before you finish</h2><p>A compact close-out view for operators.</p></div>
+          </div>
+          <div class="grid cards-2">
+            <article class="card searchable">
+              <div class="icon teal">✓</div><h3>Ticket check</h3>
+              <ul class="checklist"><li>Only permitted tickets appear</li><li>Customer sees no internal threads</li><li>Status and assignee are correct</li><li>Attachments open and meet policy</li></ul>
+            </article>
+            <article class="card searchable">
+              <div class="icon amber">!</div><h3>Migration check</h3>
+              <ul class="checklist"><li>Dry-run reports no writes</li><li>Rejected and orphan records are reviewed</li><li>Rerun creates no duplicates</li><li>Rollback and evidence are recorded</li></ul>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <footer>Visual user guide · Ticket operations · Staging-safe migration · Print this page for a customer runbook</footer>
+
+  <script>
+    const links = [...document.querySelectorAll('nav a')];
+    const sections = [...document.querySelectorAll('main section')];
+    const search = document.getElementById('manualSearch');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(section => observer.observe(section));
+
+    search.addEventListener('input', () => {
+      const term = search.value.trim().toLowerCase();
+      document.querySelectorAll('[data-search]').forEach(section => {
+        section.dataset.filtered = term === '' || section.textContent.toLowerCase().includes(term) ? 'true' : 'false';
+      });
+    });
+  </script>
+</body>
+</html>

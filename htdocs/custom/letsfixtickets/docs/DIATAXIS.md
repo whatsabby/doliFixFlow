@@ -7,6 +7,8 @@ This documentation follows the Diátaxis framework. Choose a section based on th
 Learning-oriented introductions for operators and developers using the module for the first time.
 
 - [Deploy the module in staging](./tutorials/deploy-in-staging.md)
+- [Visual user manual](./USER_MANUAL.html)
+- [Visual manual creation prompt](./CREATION_PROMPT.txt)
 
 ## How-to guides
 

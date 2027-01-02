@@ -1,0 +1,57 @@
+Create a compact, visual, self-contained HTML user manual for a Dolibarr ticketing module.
+
+Purpose:
+- The HTML must be usable by a customer or operator after installing the module.
+- It must reflect each possible action in the module.
+- It must use the module capabilities, not an assumed or copied feature set.
+- Do not mention Letsfix or Letsflix anywhere in the manual.
+- Be interesting and visually engaging, not a traditional black-and-white book.
+- Keep it short and effective rather than heavy.
+- Use no external assets or runtime dependencies.
+- Include print and search-friendly behavior.
+
+Design:
+- Use a modern dark navigation column and a colorful header.
+- Use cards, status pills, compact tables, a visual workflow, and short action lists.
+- Use clear headings and one-page navigation.
+- Use responsive CSS for desktop and mobile.
+- Use a light print stylesheet.
+- Keep the manual easy to scan and avoid dense paragraphs.
+
+Content inventory:
+- Native Dolibarr Ticket storage and native Ticket/detail behavior.
+- Ticket list filters: All, Unresolved, Unassigned, Mine, and Closed.
+- Ticket creation.
+- Ticket status changes.
+- Public replies.
+- Internal staff notes.
+- Attachments and attachment filename/type/size policy.
+- Customer, technician, and administrator roles.
+- Customer third-party ticket isolation and direct-access denial.
+- Internal-note and restricted-field masking.
+- REST API authentication and read/write scope.
+- Pagination and filters.
+- Idempotency: replay, conflict, key conflict, key route conflict, and in-progress claim behavior.
+- SupportCandy migration: export inventory, dry-run, run confirmation, staging-only guard, re-import dedupe, and rollback.
+- Synthetic staging agents and customers.
+- Native categories and source identities.
+- Staging host allowlist and module rights.
+- Native Ticket dependency and production cutover boundary.
+- Pre-operation ticket and migration checklists.
+
+Safety language:
+- State repeat-safe behavior clearly.
+- State that metadata-only attachment migration is the approved policy.
+- State that production cutover requires separate approval.
+- Do not claim live checks that have not been evidenced.
+- Do not include credentials, secrets, API keys, personal names, emails, or exported data.
+
+Reference:
+- Use the existing repository source for implemented behavior.
+- Use SupportCandy documentation as functional inspiration for source concepts, but document only capabilities implemented or explicitly approved in this module.
+
+Output:
+- Create `htdocs/custom/letsfixtickets/docs/USER_MANUAL.html`.
+- Create this prompt at `htdocs/custom/letsfixtickets/docs/CREATION_PROMPT.txt`.
+- Link both files from the module documentation index and project README.
+- Add the creation and release documentation to `CHANGELOG.md`.
