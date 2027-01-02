@@ -1,7 +1,7 @@
 # Dolibarr Staging Execution Plan
 
 > Scope: Letsfix-first Dolibarr staging, migration, validation, and package eligibility
-> Status: Stages F and G passed on 0.6.17; Stage H candidate 0.7.1 passed the staging upgrade and disable/enable run; owner Go/No-Go pending
+> Status: Stage F validation passed on 0.6.17; Stages A–E and G have partial/deferred gates. Stage H candidate 0.7.1 passed an in-place upgrade and disable/enable run; clean install and owner Go/No-Go remain open.
 > Branch: `feat/execution_plan_phaseH`
 > Production cutover: explicitly excluded
 
@@ -22,14 +22,16 @@ Operator documentation:
 
 Before execution begins, the following must be true:
 
-- [ ] Dolibarr 20.0.2 staging instance is available.
-- [ ] Native Dolibarr Ticket module is enabled in staging.
-- [ ] Staging database and document roots are isolated from production.
-- [ ] Administrative access and test user accounts are available.
-- [ ] Authorized, privacy-scrubbed SupportCandy exports are available.
-- [ ] External export and staging evidence are retained under `research/staging/`.
-- [ ] The final source branch is clean and all local specs 01–07 are green.
-- [ ] The release owner has granted staging and migration approval.
+Status: `[x]` complete; `[~]` partial or deferred (not a pass); `[ ]` not assessed or not started.
+
+- [x] Dolibarr 20.0.2 staging instance is available.
+- [x] Native Dolibarr Ticket module is enabled in staging.
+- [~] Staging database and document roots are isolated from production (independent review and owner confirmation remain).
+- [x] Administrative access and test user accounts are available.
+- [x] Authorized, privacy-scrubbed SupportCandy exports are available.
+- [~] External export and staging evidence are retained under `research/staging/` (some evidence exists; completeness/location review remains).
+- [~] The final source branch is clean and all local specs 01–07 are green (clean worktree and test evidence exist; final branch/CI review remains).
+- [~] The release owner has granted staging and migration approval (formal phase approvals remain to be recorded).
 
 ## Execution phases
 
@@ -43,9 +45,9 @@ Before execution begins, the following must be true:
 
 Exit gate:
 
-- [ ] Baseline inventory complete.
-- [ ] Native Ticket enabled.
-- [ ] No production database/document coupling detected.
+- [~] Baseline inventory exists; independent isolation review remains.
+- [x] Native Ticket enabled.
+- [~] No production database/document coupling detected (not independently verified).
 
 Evidence:
 
@@ -64,8 +66,8 @@ Evidence:
 Exit gate:
 
 - [x] Descriptor activates and deactivates cleanly.
-- [ ] Missing native Ticket dependency blocks activation.
-- [ ] Reinstall is idempotent.
+- [~] Missing native Ticket dependency blocking activation is not yet tested.
+- [~] Reinstall idempotency is not yet tested on a blank or second database.
 - [x] Setup page and admin permissions are reachable.
 
 Stage B has verified activation/deactivation/reactivation and setup reachability with candidate 0.6.3. The missing-Ticket negative case and full remove/reinstall remain open.
@@ -111,10 +113,10 @@ Evidence:
 
 Exit gate:
 
-- [ ] Authorized roles can complete approved actions.
-- [ ] Unauthorized roles receive explicit denial.
-- [ ] Customers cannot see internal notes.
-- [ ] UI behavior matches the phase contract.
+- [~] API role checks passed; UI checks for the authorized roles remain deferred.
+- [~] API denials passed for tested unauthorized roles; direct UI denial checks remain deferred.
+- [~] Customer API responses do not expose internal notes; UI verification remains deferred.
+- [~] API behavior is evidenced; full UI behavior against the phase contract remains unverified.
 
 Evidence:
 
@@ -133,10 +135,10 @@ Evidence:
 
 Exit gate:
 
-- [ ] Live routes authenticate and authorize.
-- [ ] Write replay is durable and duplicate-safe.
-- [ ] `400`, `403`, and `409` behavior is deterministic.
-- [ ] Customer payloads remain isolated.
+- [x] Live routes authenticate and authorize for tested roles.
+- [x] Write replay is duplicate-safe under simultaneous replay.
+- [x] Tested `400`, `403`, and `409` behavior is deterministic.
+- [~] Ticket API payloads are isolated; Dolibarr's native documents API permits cross-customer ticket-file downloads.
 
 Evidence:
 
@@ -185,10 +187,10 @@ Evidence:
 
 Exit gate:
 
-- [x] No critical security findings remain.
+- [~] Security validation is partial; a cross-customer attachment-download issue remains open.
 - [x] Local suite is green.
-- [x] Staging smoke/regression evidence is complete.
-- [ ] Residual risks are owner-assessed (recorded in `TDD/evidence/regression/phase_g_regression.md`; awaiting owner review).
+- [~] Staging smoke/regression evidence exists; UI role checks and follow-up validation remain.
+- [~] Residual risks are recorded but not yet owner-assessed (`TDD/evidence/regression/phase_g_regression.md`).
 
 Evidence:
 

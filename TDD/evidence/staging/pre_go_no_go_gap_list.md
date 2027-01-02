@@ -9,8 +9,8 @@
 
 - **[IMPLEMENTED]** — code and focused tests added in the current worktree.
 - **[CLOSED]** — already evidenced and no further implementation work is identified.
-- **[PARTIAL]** — some evidence exists, but the item is not fully closed.
-- **[PENDING-LIVE]** — requires signed staging access or execution against Dolibarr.
+- **[PARTIAL]** — partly evidenced or deferred; remaining work is still open and this status is not a pass.
+- **[PENDING-LIVE]** — not started; requires signed staging access or execution against Dolibarr.
 - **[OWNER-DECISION]** — implementation can be completed only after an explicit owner choice.
 - **[PENDING-DOC]** — evidence or documentation update remains.
 - **[B]** — recommended blocking item.
@@ -50,22 +50,22 @@ Validation:
 
 ## 2. Stage A environment and role setup — TDD_STAGING_A.md
 
-- **[PENDING-LIVE] [B]** Independently review staging/production isolation across database, document root, SMTP, cron, and webhooks.
-- **[PENDING-LIVE] [B]** Record owner confirmation of isolation authorization and secret-handling acknowledgement.
+- **[PARTIAL] [B]** (Deferred) Independently review staging/production isolation across database, document root, SMTP, cron, and webhooks.
+- **[PARTIAL] [B]** (Deferred) Record owner confirmation of isolation authorization and secret-handling acknowledgement.
 - **[CLOSED] [R]** Synthetic customer, read-only, technician, and no-rights users created and documented in [security/live_checks_group_b_0.7.1.md](./security/live_checks_group_b_0.7.1.md).
-- **[PENDING-LIVE] [D]** Record formal approval for Stage B.
+- **[PARTIAL] [D]** (Deferred) Record formal approval for Stage B.
 
 ## 3. Stage B lifecycle — TDD_STAGING_B.md
 
-- **[PENDING-LIVE] [B]** Disable the native Ticket module and verify activation is blocked with a clear dependency error.
-- **[PENDING-LIVE] [B]** Perform install/enable/disable/reinstall against a blank or second staging database.
-- **[PENDING-LIVE] [R]** Capture representative mapping and idempotency row counts across disable/re-enable and upgrade cycles.
+- **[PARTIAL] [B]** (Deferred) Disable the native Ticket module and verify activation is blocked with a clear dependency error.
+- **[PARTIAL] [B]** (Deferred) Perform install/enable/disable/reinstall against a blank or second staging database.
+- **[PARTIAL] [R]** (Deferred) Capture representative mapping and idempotency row counts across disable/re-enable and upgrade cycles.
 - **[CLOSED] [R]** `LETSFIXTICKETS_STAGING_HOSTS` saved and persisted live on 0.7.1.
-- **[PENDING-LIVE] [R]** Test uninstall/remove behavior and document whether custom mapping tables are retained or removed.
+- **[PARTIAL] [R]** (Deferred) Test uninstall/remove behavior and document whether custom mapping tables are retained or removed.
 
 ## 4. Stage D UI and roles — TDD_STAGING_D.md
 
-- **[PENDING-LIVE] [B]** Re-authenticate customer user 6 and verify the custom module list.
+- **[PARTIAL] [B]** (Deferred) Re-authenticate customer user 6 and verify the custom module list.
 - **[PARTIAL] [B]** Second customer added; cross-customer access denied in the API. The direct UI check needs a sign-in as that user.
 - **[PARTIAL] [B]** Users missing read, write, and admin rights are denied in the API; UI denial not run. There is no separate migrate right.
 - **[CLOSED] [R]** Technician and integration (API key) role matrix passed in the API.
@@ -88,7 +88,7 @@ Validation:
 - **[IMPLEMENTED] [R]** Rollback mapping count reporting is fixed in code and covered locally; live revalidation remains desirable.
 - **[IMPLEMENTED] [R]** Migration and API attachment allowlists are aligned.
 - **[IMPLEMENTED] [R]** Exact staging host allowlisting is implemented; legacy `stg.` behavior remains as fallback.
-- **[PENDING-LIVE] [R]** Validate a separate authorized production-like run path and the volume/timing behavior of a full export.
+- **[PARTIAL] [R]** (Deferred) Validate a separate authorized production-like run path and the volume/timing behavior of a full export.
 - **[PARTIAL] [R]** One anonymized 35-ticket export passed live; large-volume and additional malformed-export cases remain.
 - **[IMPLEMENTED + OWNER-DECISION — ACCEPTED: THIRD PARTIES, CONTACTS, AND EXTERNAL USERS] [R]** Synthetic customer third parties, contacts, and external users are implemented and unit-covered. Synthetic/anonymized identities are used for staging; live creation and identity/privacy review remain pending.
 - **[OWNER-DECISION — ACCEPTED: KEEP ALL] [D]** Keep the 35 imported staging tickets and fixture ticket 73 with its fixture data before final install testing. Recorded on 2027-01-02.
