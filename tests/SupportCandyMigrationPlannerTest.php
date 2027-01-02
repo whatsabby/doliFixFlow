@@ -103,4 +103,24 @@ final class SupportCandyMigrationPlannerTest extends TestCase
         self::assertSame([1], array_column(\LetsfixTicketsMigrationPlanner::window($plan, 0, 1), 'source_id'));
         self::assertSame([4], array_column(\LetsfixTicketsMigrationPlanner::window($plan, 1, 5), 'source_id'));
     }
+
+    public function testReturnsSyntheticAgentAndNativeCategoryRemediationData(): void
+    {
+        $export = $this->export();
+        $export['agents'] = [
+            ['source_id' => 1, 'name' => 'Agent 001', 'email' => 'agent001@example.invalid', 'role' => 'administrator'],
+            ['source_id' => 2, 'name' => 'Agent 002', 'email' => 'agent002@example.invalid', 'role' => 'administrator'],
+        ];
+        $export['tickets'][0]['category'] = ['source_id' => 2, 'label' => 'Reparación'];
+        $export['tickets'][1]['category'] = ['source_id' => 3, 'label' => 'Diagnóstico'];
+
+        $plan = \LetsfixTicketsMigrationPlanner::plan($export);
+
+        self::assertSame('Agent 001', $plan['agents'][0]['name']);
+        self::assertSame('sc_agent_1', $plan['agents'][0]['login']);
+        self::assertSame('SUPPORTCANDY_CATEGORY_2', $plan['category_definitions'][0]['code']);
+        self::assertSame('Reparación', $plan['category_definitions'][0]['label']);
+        self::assertSame('SUPPORTCANDY_CATEGORY_2', $plan['tickets'][0]['category_code']);
+        self::assertSame('SUPPORTCANDY_CATEGORY_3', $plan['tickets'][1]['category_code']);
+    }
 }

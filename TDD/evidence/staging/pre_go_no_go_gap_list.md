@@ -1,0 +1,119 @@
+# Pre Go/No-Go gap and closure list (module 0.6.17)
+
+> Review date: 2027-01-02
+> Source commit at original review: `8ea211d`
+> This file distinguishes implemented changes, evidenced/closed items, live-manual checks, and owner decisions.
+
+## Status legend
+
+- **[IMPLEMENTED]** — code and focused tests added in the current worktree.
+- **[CLOSED]** — already evidenced and no further implementation work is identified.
+- **[PARTIAL]** — some evidence exists, but the item is not fully closed.
+- **[PENDING-LIVE]** — requires signed staging access or execution against Dolibarr.
+- **[OWNER-DECISION]** — implementation can be completed only after an explicit owner choice.
+- **[PENDING-DOC]** — evidence or documentation update remains.
+- **[B]** — recommended blocking item.
+- **[R]** — residual risk requiring owner assessment or a later implementation.
+- **[D]** — documentation/bookkeeping only.
+
+## Implemented in the current worktree
+
+These items changed on 2027-01-02:
+
+- **[IMPLEMENTED] [R]** Migration attachment allowlist is aligned with the API allowlist: `mp4` and `mov` are accepted by both.
+- **[IMPLEMENTED] [R]** Migration run guard accepts exact hostnames from the Dolibarr setting `LETSFIXTICKETS_STAGING_HOSTS`; the legacy `stg.` fallback remains only when no allowlist is configured.
+- **[IMPLEMENTED] [R]** Setup page now saves and displays the staging-host allowlist through Dolibarr constants and CSRF-token validation. It is no longer a scaffold.
+- **[IMPLEMENTED] [R]** Rollback now counts matching mapping rows before deletion and reports `mappings_deleted` accurately.
+- **[IMPLEMENTED] [R]** Migration planner now exposes synthetic agent identities and native category definitions; the runner creates synthetic Dolibarr agent users and assigns the first agent as ticket assignee.
+- **[IMPLEMENTED] [R]** Dry-run recognizes approved category definitions that run mode creates.
+- **[IMPLEMENTED] [D]** [STAGING_EXECUTION_PLAN.md](/f:/repos/doliFixFlow/STAGING_EXECUTION_PLAN.md) status and branch fields were refreshed.
+- **[IMPLEMENTED] [D]** [CHANGELOG.md](/f:/repos/doliFixFlow/CHANGELOG.md) records the allowlist and rollback fixes.
+
+Validation:
+- Syntax checks passed for all changed PHP entry points.
+- Focused tests: 27 tests / 149 assertions passed.
+- Full PHPUnit suite: 163 tests / 438 assertions passed.
+
+## 1. Plan checkboxes and stale status — [D]
+
+- **[CLOSED]** `STAGING_EXECUTION_PLAN.md` status line now says Stage F/G passed and Stage H is pending owner approval.
+- **[CLOSED]** Stage F and G evidence is present and 0.6.17 package evidence is present.
+- **[PARTIAL]** Preconditions remain to be ticked in the plan even though staging availability, native Ticket, isolation, export, and evidence are described elsewhere.
+- **[PARTIAL]** Stage A exit gate is evidenced but has not been normalized to checked boxes.
+- **[PARTIAL]** Stage C/D exit gate is partially evidenced; remaining role checks are listed in section 4.
+- **[CLOSED]** Stage E exit gate evidence exists in `TDD/evidence/staging/api/phase_e_live_validation.md`.
+- **[PARTIAL]** Stage B exit gate remains open for missing-Ticket and clean-reinstall checks.
+- **[PENDING-DOC]** Re-run the PHPUnit suite after ticking plan boxes and retain a fresh evidence log for specs 01-07.
+
+## 2. Stage A environment and role setup — TDD_STAGING_A.md
+
+- **[PENDING-LIVE] [B]** Independently review staging/production isolation across database, document root, SMTP, cron, and webhooks.
+- **[PENDING-LIVE] [B]** Record owner confirmation of isolation authorization and secret-handling acknowledgement.
+- **[PENDING-LIVE] [R]** Create and document approved credentialed fixtures for customer, technician, admin, and integration roles.
+- **[PENDING-LIVE] [D]** Record formal approval for Stage B.
+
+## 3. Stage B lifecycle — TDD_STAGING_B.md
+
+- **[PENDING-LIVE] [B]** Disable the native Ticket module and verify activation is blocked with a clear dependency error.
+- **[PENDING-LIVE] [B]** Perform install/enable/disable/reinstall against a blank or second staging database.
+- **[PENDING-LIVE] [R]** Capture representative mapping and idempotency row counts across disable/re-enable and upgrade cycles.
+- **[PARTIAL] [R]** Setup page is implemented and unit-covered; live saving of `LETSFIXTICKETS_STAGING_HOSTS` still needs staging evidence.
+- **[PENDING-LIVE] [R]** Test uninstall/remove behavior and document whether custom mapping tables are retained or removed.
+
+## 4. Stage D UI and roles — TDD_STAGING_D.md
+
+- **[PENDING-LIVE] [B]** Re-authenticate customer user 6 and verify the custom module list.
+- **[PENDING-LIVE] [B]** Add a second customer fixture and ticket, then verify cross-customer direct UI access is denied.
+- **[PENDING-LIVE] [B]** Verify direct denial with separate users missing read, write, admin, and migrate rights.
+- **[PENDING-LIVE] [R]** Create approved technician and integration fixtures and exercise their role matrix.
+- **[PENDING-DOC] [D]** Capture final 0.6.17 screenshots for list, card/detail, setup, and migration pages.
+
+## 5. Stage C and E API checks
+
+- **[PENDING-LIVE] [R]** Complete attachment binary upload/download round trips and verify disk presence, permissions, and customer isolation.
+- **[PENDING-LIVE] [R]** Test simultaneous replay with the same idempotency key and confirm no duplicate write.
+- **[PENDING-LIVE] [R]** Assess rate limiting and brute-force behavior for invalid API keys.
+- **[PENDING-LIVE] [R]** Exercise technician write-only and integration key paths live.
+- **[PARTIAL] [D]** Pagination/filter unit coverage exists; live edge cases such as huge limit and offset beyond the total remain incomplete.
+
+## 6. Stage F migration
+
+- **[CLOSED]** Dry-run, resume, dedupe, relationships, rejection cases, and staging migration evidence passed.
+- **[OWNER-DECISION — ACCEPTED: METADATA ONLY] [B]** Attachment binaries are absent from the export. The owner accepted metadata-only migration on 2027-01-02; binary content is not required for Go/No-Go.
+- **[IMPLEMENTED + OWNER-DECISION — ACCEPTED: CREATE AND MAP ACCOUNTS] [B]** Synthetic Dolibarr agent account creation and source-agent mapping are implemented and unit-covered. Synthetic staging accounts `Agent 001`–`Agent 005` will be used; live staging execution remains pending.
+- **[IMPLEMENTED + OWNER-DECISION — ACCEPTED: CREATE NATIVE CATEGORIES] [R]** Native Dolibarr category creation is implemented from SupportCandy values for staging and production. Export inventory: `Consulta general`, `Reparación`, and `Diagnóstico`. Live creation is pending.
+- **[IMPLEMENTED] [R]** Rollback mapping count reporting is fixed in code and covered locally; live revalidation remains desirable.
+- **[IMPLEMENTED] [R]** Migration and API attachment allowlists are aligned.
+- **[IMPLEMENTED] [R]** Exact staging host allowlisting is implemented; legacy `stg.` behavior remains as fallback.
+- **[PENDING-LIVE] [R]** Validate a separate authorized production-like run path and the volume/timing behavior of a full export.
+- **[PARTIAL] [R]** One anonymized 35-ticket export passed live; large-volume and additional malformed-export cases remain.
+- **[OWNER-DECISION — ACCEPTED: THIRD PARTIES, CONTACTS, AND EXTERNAL USERS] [R]** SupportCandy customers must create Dolibarr third parties, contacts, and external users. Synthetic/anonymized identities will be used for staging; customer identity/privacy review and implementation are pending.
+- **[OWNER-DECISION — ACCEPTED: KEEP ALL] [D]** Keep the 35 imported staging tickets and fixture ticket 73 with its fixture data before final install testing. Recorded on 2027-01-02.
+
+## 7. Stage G security and residual risk
+
+- **[CLOSED]** Internal-note leakage, attachment validation, sensitive-field scans, local suite, and staging smoke evidence passed.
+- **[OWNER-DECISION — ACCEPTED: REQUIRE REMEDIATION] [R]** Residual risks are not accepted for staging or release; remaining blocking risks must be remediated and revalidated before Go/No-Go. Decision recorded on 2027-01-02.
+- **[PENDING-LIVE] [R]** Re-open user 5 and user 6 cards and confirm temporary API keys are empty.
+- **[PENDING-LIVE] [R]** Run dependency/vulnerability and static-analysis tools such as Composer audit, PHPStan, or PHPCS.
+- **[PENDING-LIVE] [R]** Test CSRF on admin pages, XSS in rendered thread content, and SQL injection against UI list filters.
+- **[OWNER-DECISION — ACCEPTED: CURRENT RESTRICTED SET] [R]** Keep the current restricted-field set visible to staff, including `ip_address`; customer masking remains unchanged. Recorded on 2027-01-02.
+- **[PENDING-DOC] [R]** Extend the evidence/export privacy scan beyond API-key patterns to emails, phones, names, and personal identifiers.
+
+## 8. Stage H package and release
+
+- **[PARTIAL] [B]** Package layout, checksum, and in-place staging reinstall evidence pass. Owner signature is held pending required remediation due to the 2027-01-02 residual-risk decision.
+- **[PENDING-LIVE] [B]** Install the final rebuilt ZIP on a blank or second staging instance and capture install/enable/disable/reinstall logs.
+- **[PENDING-DOC] [R]** Tag the frozen commit and rebuild the manifest/ZIP from that commit for a reproducible checksum.
+- **[PARTIAL] [R]** CHANGELOG and package behavior exist; release notes, upgrade/rollback procedure, and version policy need a final review.
+- **[PENDING-DOC] [R]** Refresh non-academic documentation for API routes, import routes, roles, limits, and setup settings.
+- **[PENDING-LIVE] [R]** Merge or review the Stage F branch and record CI/test results.
+- **[OWNER-DECISION — ACCEPTED: PRODUCTION SEPARATE] [D]** Production cutover remains a separate, explicitly authorized approval outside staging package eligibility. Recorded on 2027-01-02.
+
+## Suggested closure order
+
+1. Complete and check off the stale plan/documentation items.
+2. Complete live role/UI fixtures and clean-second-instance lifecycle validation.
+3. Record owner decisions for attachments, agents, categories, customer mapping, residual risks, and staging cleanup.
+4. Run final dependency/security scans and retain the evidence.
+5. Rebuild the final tagged package and close the Go/No-Go record.

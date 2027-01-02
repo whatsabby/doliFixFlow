@@ -15,7 +15,7 @@ class LetsfixTicketsApiCore
 {
     const MAX_LIMIT = 1000;
     const MAX_ATTACHMENT_BYTES = 10485760;
-    const ATTACHMENT_EXTENSIONS = array('pdf', 'png', 'jpg', 'jpeg', 'gif', 'txt', 'csv', 'doc', 'docx', 'xls', 'xlsx', 'zip');
+    const ATTACHMENT_EXTENSIONS = array('pdf', 'png', 'jpg', 'jpeg', 'gif', 'txt', 'csv', 'doc', 'docx', 'xls', 'xlsx', 'zip', 'mp4', 'mov');
     const STATUSES = array(
         'new' => 0,
         'read' => 1,
@@ -59,6 +59,28 @@ class LetsfixTicketsApiCore
             throw new LetsfixTicketsApiException('Invalid pagination values', 400);
         }
         return array('limit' => $limit, 'offset' => $offset);
+    }
+
+    public static function isStagingHost($host, $configuredHosts)
+    {
+        $host = strtolower(trim((string) $host));
+        $host = preg_replace('/:\\d+$/', '', $host);
+        if ($host === '') {
+            return false;
+        }
+
+        $configured = array();
+        foreach (explode(',', (string) $configuredHosts) as $entry) {
+            $entry = strtolower(trim($entry));
+            if ($entry !== '') {
+                $configured[] = $entry;
+            }
+        }
+        if (in_array($host, $configured, true)) {
+            return true;
+        }
+
+        return empty($configured) && stripos($host, 'stg.') === 0;
     }
 
     public static function executeWrite($store, $method, $route, $role, $key, array $payload, $operation)

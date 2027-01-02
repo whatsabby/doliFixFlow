@@ -66,6 +66,7 @@ class LetsfixTicketsMigrationPlanner
         $tickets = array();
         $seen = array();
         $customersUsed = array();
+        $categoryDefinitions = array();
 
         foreach ($rawTickets as $raw) {
             $id = isset($raw['source_id']) ? $raw['source_id'] : null;
@@ -98,14 +99,18 @@ class LetsfixTicketsMigrationPlanner
             }
             $priorityId = isset($raw['priority']['source_id']) ? (int) $raw['priority']['source_id'] : 0;
             $categoryId = isset($raw['category']['source_id']) ? (int) $raw['category']['source_id'] : 0;
-
+            $categoryLabel = isset($raw['category']['label']) ? trim((string) $raw['category']['label']) : '';
+            $categoryCode = $categoryId > 0 ? 'SUPPORTCANDY_CATEGORY_'.$categoryId : 'OTHER';
+            if ($categoryId > 0 && $categoryLabel !== '' && ! isset($categoryDefinitions[$categoryCode])) {
+                $categoryDefinitions[$categoryCode] = array('code' => $categoryCode, 'label' => $categoryLabel);
+            }
             $tickets[(string) $id] = array(
                 'source_id' => $id,
                 'subject' => isset($raw['subject']) ? (string) $raw['subject'] : '',
                 'message' => '',
                 'status' => self::STATUS_MAP[$statusId],
                 'severity_code' => isset(self::PRIORITY_MAP[$priorityId]) ? self::PRIORITY_MAP[$priorityId] : 'NORMAL',
-                'category_code' => isset(self::CATEGORY_MAP[$categoryId]) ? self::CATEGORY_MAP[$categoryId] : 'OTHER',
+                'category_code' => $categoryCode,
                 'customer_source_id' => $customerId,
                 'agent_source_ids' => isset($raw['assigned_agent_source_ids']) ? array_values($raw['assigned_agent_source_ids']) : array(),
                 'created_at' => ! empty($raw['created_at']) ? $raw['created_at'] : null,
@@ -184,10 +189,31 @@ class LetsfixTicketsMigrationPlanner
         $counts['rejected'] = count($rejected);
         $counts['customers_planned'] = count($customersUsed);
 
+        $agentRows = array();
+        foreach ($agents as $sourceId => $agent) {
+            $agentRows[] = array(
+                'source_id' => (string) $sourceId,
+                'name' => isset($agent['name']) ? (string) $agent['name'] : 'Agent '.str_pad((string) $sourceId, 3, '0', STR_PAD_LEFT),
+                'email' => isset($agent['email']) ? (string) $agent['email'] : 'agent'.$sourceId.'@example.invalid',
+                'role' => isset($agent['role']) ? (string) $agent['role'] : '',
+                'login' => 'sc_agent_'.$sourceId,
+            );
+        }
+        usort($agentRows, function ($a, $b) {
+            return strcmp($a['source_id'], $b['source_id']);
+        });
+
+        $categoryRows = array_values($categoryDefinitions);
+        usort($categoryRows, function ($a, $b) {
+            return strcmp($a['code'], $b['code']);
+        });
+
         return array(
             'counts' => $counts,
             'tickets' => array_values($tickets),
             'customers' => array_values(array_intersect_key($customers, $customersUsed)),
+            'agents' => $agentRows,
+            'category_definitions' => $categoryRows,
             'rejected' => $rejected,
             'warnings' => $warnings,
         );

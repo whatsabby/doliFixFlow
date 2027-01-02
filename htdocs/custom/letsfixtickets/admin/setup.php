@@ -17,7 +17,37 @@ if (! $res) {
 restrictedArea($user, 'letsfixtickets', 0, '');
 
 llxHeader('', 'Letsfix Tickets Setup');
+
+$action = isset($_POST['action']) ? $_POST['action'] : '';
+if ($action === 'save_staging_hosts' && method_exists($db, 'escape')) {
+    if (! isset($_POST['token']) || ! verifyToken($_POST['token'])) {
+        $errors = 'Security token validation failed.';
+    } else {
+        $hosts = isset($_POST['LETSFIXTICKETS_STAGING_HOSTS']) ? trim((string) $_POST['LETSFIXTICKETS_STAGING_HOSTS']) : '';
+        if (dol_set_const($db, 'LETSFIXTICKETS_STAGING_HOSTS', $hosts, 'chaine', 0, '', $conf->entity) > 0) {
+            setEventMessages('Staging host allowlist saved.', null, 'mesgs');
+        } else {
+            $errors = 'Unable to save the staging host allowlist.';
+        }
+    }
+}
+
+$configuredHosts = isset($conf->global->LETSFIXTICKETS_STAGING_HOSTS) ? $conf->global->LETSFIXTICKETS_STAGING_HOSTS : '';
 print '<div class="fichecenter">';
-print '<p>Letsfix Tickets module setup scaffold.</p>';
+if (! empty($errors)) {
+    print '<div class="error">'.$errors.'</div>';
+}
+print '<form method="POST" action="'.$_SERVER['PHP_SELF'].'">';
+print '<input type="hidden" name="token" value="'.newToken().'">';
+print '<input type="hidden" name="action" value="save_staging_hosts">';
+print '<table class="noborder centpercent">';
+print '<tr class="liste_titre"><td colspan="2">Migration staging guard</td></tr>';
+print '<tr><td class="titlefield">Approved staging hostnames</td><td>';
+print '<input type="text" name="LETSFIXTICKETS_STAGING_HOSTS" class="minwidth500" value="'.dol_escape_htmltag((string) $configuredHosts).'">';
+print '<div class="opacitymedium">Comma-separated hostnames, for example: stg.core.example.test, staging.example.test</div>';
+print '</td></tr>';
+print '</table>';
+print '<div class="center"><input type="submit" class="button" value="'.dol_escape_htmltag('Save').'"></div>';
+print '</form>';
 print '</div>';
 llxFooter();

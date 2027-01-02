@@ -131,6 +131,8 @@ final class DolibarrApiCoreTest extends TestCase
     public function testAttachmentValidation(): void
     {
         \LetsfixTicketsApiCore::validateAttachment('a.pdf', 100);
+        \LetsfixTicketsApiCore::validateAttachment('a.mp4', 100);
+        \LetsfixTicketsApiCore::validateAttachment('a.mov', 100);
         foreach ([['a.exe', 100], ['../a.pdf', 100], ['a.pdf', 0], ['a.pdf', 20 * 1024 * 1024]] as [$n, $s]) {
             try {
                 \LetsfixTicketsApiCore::validateAttachment($n, $s);
@@ -139,5 +141,12 @@ final class DolibarrApiCoreTest extends TestCase
                 self::assertSame(400, $e->getHttpCode());
             }
         }
+    }
+
+    public function testStagingHostGuardAcceptsConfiguredHostAndRejectsProduction(): void
+    {
+        self::assertTrue(\LetsfixTicketsApiCore::isStagingHost('stg.core.letsfix.es', ''));
+        self::assertTrue(\LetsfixTicketsApiCore::isStagingHost('staging.example.test', 'staging.example.test,other.example.test'));
+        self::assertFalse(\LetsfixTicketsApiCore::isStagingHost('core.letsfix.es', ''));
     }
 }

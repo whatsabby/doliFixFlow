@@ -356,11 +356,15 @@ class Letsfixtickets extends DolibarrApi
 
     private function requireMigrator($write)
     {
+        global $conf;
+
         $user = $this->actor();
         if ((int) $user->socid > 0 || ! $user->hasRight('letsfixtickets', 'migrate')) {
             throw new LetsfixTicketsApiException('Forbidden', 403);
         }
-        if ($write && stripos(isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '', 'stg.') !== 0) {
+        $configuredHosts = isset($conf->global->LETSFIXTICKETS_STAGING_HOSTS) ? $conf->global->LETSFIXTICKETS_STAGING_HOSTS : '';
+        $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
+        if ($write && ! LetsfixTicketsApiCore::isStagingHost($host, $configuredHosts)) {
             throw new LetsfixTicketsApiException('Run mode is restricted to staging hosts', 403);
         }
     }

@@ -36,6 +36,8 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 ### Fixed
 - Redirect external users from Dolibarr's unfiltered native ticket messaging and agenda timelines to the authorized ticket card.
 - Normalize staging package ZIP entry verification and declare custom REST API module support.
+- Align API and migration attachment allowlists and report rollback mapping deletions accurately.
+- Add synthetic SupportCandy agent account/mapping and native ticket category creation to staging migration planning.
 
 ## [0.0.0] - 2026-10-04
 
