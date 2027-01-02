@@ -47,3 +47,12 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 
 Governance rule: **for every new version, `CHANGELOG.md` must be updated and the version must be reflected in affected documents**.
 
+## Module operator documentation
+
+- [Module overview](./htdocs/custom/letsfixtickets/docs/README.md)
+- [REST API contract](./htdocs/custom/letsfixtickets/docs/API.md)
+- [SupportCandy migration guide](./htdocs/custom/letsfixtickets/docs/MIGRATION.md)
+- [Staging operations guide](./htdocs/custom/letsfixtickets/docs/OPERATIONS.md)
+- [Diátaxis documentation index](./htdocs/custom/letsfixtickets/docs/DIATAXIS.md)
+- [Staging execution plan](./STAGING_EXECUTION_PLAN.md)
+

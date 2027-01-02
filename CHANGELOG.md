@@ -12,6 +12,8 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 ## [Unreleased]
 
 ### Added
+- Diátaxis documentation index plus tutorial, how-to, reference, and explanation pages.
+- Operator, REST API, migration, and staging operations documentation for Letsfix Tickets.
 - Phase E staging REST/API route registration and live validation evidence.
 - Initial Composer/PHPUnit test harness for the Phase 0 environment-safety guard.
 - Fail-closed environment and native Ticket dependency preflight guards with focused tests.

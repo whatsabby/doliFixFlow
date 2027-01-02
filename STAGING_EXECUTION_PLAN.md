@@ -11,6 +11,13 @@ Provide an ordered, evidence-driven plan for converting the green local implemen
 
 Execution is authorized in staging only. Production access/cutover, SupportCandy export access, release publication, and distributable ZIP creation remain excluded until their later gates.
 
+Operator documentation:
+
+- [Module overview](htdocs/custom/letsfixtickets/docs/README.md)
+- [REST API](htdocs/custom/letsfixtickets/docs/API.md)
+- [SupportCandy migration](htdocs/custom/letsfixtickets/docs/MIGRATION.md)
+- [Staging operations](htdocs/custom/letsfixtickets/docs/OPERATIONS.md)
+
 ## Preconditions
 
 Before execution begins, the following must be true:

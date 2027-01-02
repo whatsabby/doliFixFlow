@@ -108,7 +108,7 @@ Validation:
 - **[PENDING-LIVE] [B]** Install the final rebuilt ZIP on a blank or second staging instance and capture install/enable/disable/reinstall logs.
 - **[PENDING-DOC] [R]** Tag the frozen commit and rebuild the manifest/ZIP from that commit for a reproducible checksum.
 - **[PARTIAL] [R]** CHANGELOG and package behavior exist; release notes, upgrade/rollback procedure, and version policy need a final review.
-- **[PENDING-DOC] [R]** Refresh non-academic documentation for API routes, import routes, roles, limits, and setup settings.
+- **[IMPLEMENTED] [R]** Non-academic module documentation now covers the overview, REST API, migration, roles, limits, setup, upgrade, rollback, and staging operations.
 - **[PENDING-LIVE] [R]** Merge or review the Stage F branch and record CI/test results.
 - **[OWNER-DECISION — ACCEPTED: PRODUCTION SEPARATE] [D]** Production cutover remains a separate, explicitly authorized approval outside staging package eligibility. Recorded on 2027-01-02.
 
