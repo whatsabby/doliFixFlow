@@ -1,0 +1,141 @@
+{
+  "zip_sha256": "7e1851541449c5a3fe20c2d61c940e34411be9f635c88d39c5ade3b1d6c0f02e",
+  "files": {
+    "docs/README.md": {
+      "sha256": "ea7457e68b46d23dd602d356019d312f03377dc90860ad74d99d3d4f33f26169",
+      "size": 2195
+    },
+    "docs/reference/runtime-options.md": {
+      "sha256": "e321eb9f99950439a9da5a05ff5e7c55583c4fe5445c7c49c8013c7c8920b5b5",
+      "size": 1325
+    },
+    "ticket_list.php": {
+      "sha256": "d8e00bfd6009da53c9e9b7331d502d6beb2775d6788f0abf814370f6d1f054e3",
+      "size": 3648
+    },
+    "docs/USER_MANUAL.html": {
+      "sha256": "57fa62c5214785bd4ee12ceec825abd5d1c9e5ba0333770ac5fdb6ec315b9d68",
+      "size": 23547
+    },
+    "docs/OPERATIONS.md": {
+      "sha256": "83a679c761cdc250ae4503fdabfa0eeb7f9e7222e94f92fd8b5bba33d25815e5",
+      "size": 2869
+    },
+    "sql/llx_letsfixtickets_mapping.key.sql": {
+      "sha256": "a9082dfe7670650300f4f5563af4d86014fc29349f2198c79c95f4c596dbf7c9",
+      "size": 253
+    },
+    "class/api_letsfixtickets.class.php": {
+      "sha256": "a112ec476847c20b7c93dc744d301e1a663df4b827ee55a6d78d12a76839fcbd",
+      "size": 21710
+    },
+    "docs/index.html": {
+      "sha256": "092e25b1a3eaed4935817cf2f1da6e0ffe27f4b62d896703ba8a7457b5dcfc59",
+      "size": 578
+    },
+    "docs/userManual_CREATION_PROMPT.txt": {
+      "sha256": "0e7894224cd245f77d99f6adb198a34ab5f4f0691f9d59551f37930372d8e679",
+      "size": 2513
+    },
+    "class/letsfixticketsapicore.class.php": {
+      "sha256": "35e3dde8a34cc38ab649aa02714f68c3c1b32639d4515b040cd244b8000a4dc1",
+      "size": 7217
+    },
+    "class/actions_letsfixtickets.class.php": {
+      "sha256": "281ae69a03370bca11036cc86813bee27abcae3049870bc14d34d9d3997fc120",
+      "size": 355
+    },
+    "docs/MIGRATION.md": {
+      "sha256": "29fbd26cf08472bac9d6c420fac3361fe1681965d8456f6c625ba94b1a5d55e8",
+      "size": 2828
+    },
+    "sql/llx_letsfixtickets_mapping.sql": {
+      "sha256": "7bde6f0ffa6a66429ed6a8d4135e3cddb09dcf98a2357fe5fa3f8443da2e5d5e",
+      "size": 449
+    },
+    "admin/migration.php": {
+      "sha256": "cc72af09933fb32f8085ef66d1abd2a80dfcfe2e1c9cbb216bda1eaa215033e8",
+      "size": 768
+    },
+    "langs/en_US/letsfixtickets.lang": {
+      "sha256": "04659a2994b6cd850bee9a7100b76b9a479e30818014dd7f2e2eb0b54237c454",
+      "size": 172
+    },
+    "sql/llx_letsfixtickets_idempotency.sql": {
+      "sha256": "309e094ab5557ffb87a730f2de441f5ccc36c64b42035e08b058cde75e794d25",
+      "size": 338
+    },
+    "lib/letsfixtickets.lib.php": {
+      "sha256": "900df691e8acd96753333e81eb59afa9460abac926ea65ead3d69b7a101627a7",
+      "size": 223
+    },
+    "docs/API.md": {
+      "sha256": "4630d6e071a59e3532893db5dceb5a23376f3920ea6bfdfba0bdb6beda74a0cc",
+      "size": 4334
+    },
+    "class/letsfixticketsmapping.class.php": {
+      "sha256": "deffa550722b8a13763b317028b794b13ffc266db2ffda20fc2889d8d3c374bb",
+      "size": 2360
+    },
+    "docs/DIATAXIS.md": {
+      "sha256": "4ef80d6514d44308f82344c4b65f7dd03d2808304c7868060416bb9e5f810c56",
+      "size": 1166
+    },
+    "sql/llx_letsfixtickets_idempotency.key.sql": {
+      "sha256": "7da3b959f6b60dfa261e1b4986eabd3ff13a114ecf3cfa7d49b213fa79ccc57f",
+      "size": 109
+    },
+    "class/letsfixticketsmigrationrunner.class.php": {
+      "sha256": "5cdf9efbbb88946db317734521585ed029a16c1739b84463cd6b3c4ca8d4d553",
+      "size": 24977
+    },
+    "ticket_card.php": {
+      "sha256": "6ce3ad6b305cc290c6e6defa03a3d9372e972cc6ae9d0c5c7a7152bb1a29ab97",
+      "size": 916
+    },
+    "scripts/migrate_supportcandy.php": {
+      "sha256": "f346d3559344197586e8829c2172305332139f5fb43fc3989ee8a37f232ef9bc",
+      "size": 1211
+    },
+    "admin/setup.php": {
+      "sha256": "f22ab172d76682a7d6479b280eb8a65717ce2142308babb9349dfd6a0e57e473",
+      "size": 2350
+    },
+    "docs/how-to/run-supportcandy-migration.md": {
+      "sha256": "2c1804abc0e50bc55138e67114ca4896940371091ee7050b194caece582c5d13",
+      "size": 1889
+    },
+    "class/letsfixticketsidempotencystore.class.php": {
+      "sha256": "2eab81e8283a2cdabe02434993ba69cf76f3425729245f5a75f8c29fa9feeaec",
+      "size": 3067
+    },
+    "docs/tutorials/deploy-in-staging.md": {
+      "sha256": "bff3055680eaddc03b066f936b53103ca115bab2084c0c127b3b09f04ee79e31",
+      "size": 1572
+    },
+    "docs/explanation/native-ticket-model.md": {
+      "sha256": "abb6478c186ada68c672801ed7920d570a3fb429cd03216c0e73b21dd2ed28ad",
+      "size": 1935
+    },
+    "docs/.nojekyll": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "class/letsfixticketsextrafields.class.php": {
+      "sha256": "ea462952270dca8d98fc2113955bf7607cce8433b65944ee3f38679e969f312f",
+      "size": 1784
+    },
+    "core/modules/modLetsfixTickets.class.php": {
+      "sha256": "fefdf48f70783a40fd62741101ad18873489c1dbb9fd2f56ee03ea27bed0f2fa",
+      "size": 5710
+    },
+    "class/letsfixticketsmigrationplanner.class.php": {
+      "sha256": "176bd7987835d4206928a5724b218c26a7b85ef147a312d5462905e96d3b566d",
+      "size": 13314
+    }
+  },
+  "version": "0.7.0",
+  "package": "letsfixtickets",
+  "type": "staging-candidate",
+  "zip": "letsfixtickets-0.7.0.zip"
+}
