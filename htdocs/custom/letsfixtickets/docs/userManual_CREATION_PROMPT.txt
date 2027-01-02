@@ -19,38 +19,25 @@ Design:
 - Use a light print stylesheet.
 - Keep the manual easy to scan and avoid dense paragraphs.
 
+Format:
+- A how-to manual for someone who downloaded the module and uses it in their own Dolibarr.
+- Follow the order: install, configure, use each section.
+- Include only what a user needs to use the module.
+- Never mention data migration, import, SupportCandy, or any other source system.
+- Do not include project, staging, or release process information.
+
 Content inventory:
-- Module package installation prerequisites and activation workflow.
-- Native Dolibarr Ticket storage and native Ticket/detail behavior.
-- Ticket list filters: All, Unresolved, Unassigned, Mine, and Closed.
-- Ticket creation.
-- Ticket status changes.
-- Public replies.
-- Internal staff notes.
-- Attachments and attachment filename/type/size policy.
-- Customer, technician, and administrator roles.
-- Customer third-party ticket isolation and direct-access denial.
-- Internal-note and restricted-field masking.
-- REST API authentication and read/write scope.
-- Pagination and filters.
-- Idempotency: replay, conflict, key conflict, key route conflict, and in-progress claim behavior.
-- SupportCandy migration: export inventory, dry-run, run confirmation, staging-only guard, re-import dedupe, and rollback.
-- Synthetic staging agents and customers.
-- Native categories and source identities.
-- Staging host allowlist and module rights.
-- Native Ticket dependency and production cutover boundary.
-- Pre-operation ticket and migration checklists.
+- Installation by ZIP upload or file copy, and activation with the native Tickets module.
+- Configuration: module and native permissions, ticket dictionaries, and added extra fields.
+- Ticket list screen, its filters, and its 100-ticket limit.
+- Create, assign, change status, reply, private note, attach, and edit device details on the native ticket card.
+- REST API: enabling, API key, actions, status values, API attachment policy, examples, idempotency, and error codes.
+- Customer, technician, and administrator access rules.
+- Troubleshooting and disabling the module.
 
-Safety language:
-- State repeat-safe behavior clearly.
-- State that metadata-only attachment migration is the approved policy.
-- State that production cutover requires separate approval.
-- Do not claim live checks that have not been evidenced.
+Rules:
+- Use the existing repository source for implemented behavior; do not describe unimplemented features.
 - Do not include credentials, secrets, API keys, personal names, emails, or exported data.
-
-Reference:
-- Use the existing repository source for implemented behavior.
-- Use SupportCandy documentation as functional inspiration for source concepts, but document only capabilities implemented or explicitly approved in this module.
 
 Output:
 - Create `htdocs/custom/letsfixtickets/docs/USER_MANUAL.html`.

@@ -11,6 +11,9 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 
 ## [Unreleased]
 
+### Changed
+- Rewrote the HTML user manual as a usage how-to (install, configure, ticket list, ticket card, REST API, access, troubleshooting), removing migration content and correcting which actions use native Ticket screens.
+
 ### Added
 - Installation checklist to the visual HTML user manual.
 - GitHub Pages deployment workflow and static index entry point for the visual user manual.
