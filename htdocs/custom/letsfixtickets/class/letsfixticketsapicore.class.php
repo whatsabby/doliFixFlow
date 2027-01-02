@@ -15,7 +15,7 @@ class LetsfixTicketsApiCore
 {
     const MAX_LIMIT = 1000;
     const MAX_ATTACHMENT_BYTES = 10485760;
-    const ATTACHMENT_EXTENSIONS = array('pdf', 'png', 'jpg', 'jpeg', 'gif', 'txt', 'csv', 'doc', 'docx', 'xls', 'xlsx', 'zip');
+    const ATTACHMENT_EXTENSIONS = array('pdf', 'png', 'jpg', 'jpeg', 'gif', 'txt', 'csv', 'doc', 'docx', 'xls', 'xlsx', 'zip', 'mp4', 'mov');
     const STATUSES = array(
         'new' => 0,
         'read' => 1,
@@ -61,6 +61,28 @@ class LetsfixTicketsApiCore
         return array('limit' => $limit, 'offset' => $offset);
     }
 
+    public static function isStagingHost($host, $configuredHosts)
+    {
+        $host = strtolower(trim((string) $host));
+        $host = preg_replace('/:\\d+$/', '', $host);
+        if ($host === '') {
+            return false;
+        }
+
+        $configured = array();
+        foreach (explode(',', (string) $configuredHosts) as $entry) {
+            $entry = strtolower(trim($entry));
+            if ($entry !== '') {
+                $configured[] = $entry;
+            }
+        }
+        if (in_array($host, $configured, true)) {
+            return true;
+        }
+
+        return empty($configured) && stripos($host, 'stg.') === 0;
+    }
+
     public static function executeWrite($store, $method, $route, $role, $key, array $payload, $operation)
     {
         $key = trim((string) $key);
@@ -75,6 +97,9 @@ class LetsfixTicketsApiCore
         $hash = hash('sha256', json_encode(self::sortRecursive($payload)));
         $entry = $store->find($key);
         if ($entry !== null) {
+            if (empty($entry['response'])) {
+                throw new LetsfixTicketsApiException('Idempotency operation in progress', 409);
+            }
             if ($entry['operation'] !== $opKey) {
                 throw new LetsfixTicketsApiException('Idempotency key reused across routes', 409);
             }
@@ -84,7 +109,25 @@ class LetsfixTicketsApiCore
             return $entry['response'];
         }
 
-        $response = call_user_func($operation);
+        if (method_exists($store, 'tryClaim')) {
+            $claimed = $store->tryClaim($key, array(
+                'operation' => $opKey,
+                'payload_hash' => $hash,
+                'response' => null,
+            ));
+            if (! $claimed) {
+                throw new LetsfixTicketsApiException('Idempotency operation in progress', 409);
+            }
+        }
+
+        try {
+            $response = call_user_func($operation);
+        } catch (Throwable $e) {
+            if (method_exists($store, 'releaseClaim')) {
+                $store->releaseClaim($key);
+            }
+            throw $e;
+        }
         $store->save($key, array('operation' => $opKey, 'payload_hash' => $hash, 'response' => $response));
         return $response;
     }

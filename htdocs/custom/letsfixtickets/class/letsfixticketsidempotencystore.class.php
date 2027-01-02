@@ -42,16 +42,37 @@ class LetsfixTicketsIdempotencyStore
     {
         global $conf;
 
-        // Expired rows with the same key must not block the unique index.
-        $this->db->query('DELETE FROM '.MAIN_DB_PREFIX.'letsfixtickets_idempotency WHERE entity = '.((int) $conf->entity)
-            ." AND idem_key = '".$this->db->escape($key)."'");
-
         $sql = 'INSERT INTO '.MAIN_DB_PREFIX.'letsfixtickets_idempotency (entity, idem_key, operation, payload_hash, response, date_created) VALUES ('
             .((int) $conf->entity).", '".$this->db->escape($key)."', '".$this->db->escape($entry['operation'])."', '"
             .$this->db->escape($entry['payload_hash'])."', '".$this->db->escape(json_encode($entry['response']))."', '"
-            .$this->db->idate(dol_now())."')";
+            .$this->db->idate(dol_now())."') ON DUPLICATE KEY UPDATE "
+            ."operation = VALUES(operation), payload_hash = VALUES(payload_hash), response = VALUES(response), date_created = VALUES(date_created)";
         if (! $this->db->query($sql)) {
             throw new LetsfixTicketsApiException('Idempotency store unavailable', 500);
         }
+    }
+
+    public function tryClaim($key, array $entry)
+    {
+        global $conf;
+
+        $this->db->query('DELETE FROM '.MAIN_DB_PREFIX.'letsfixtickets_idempotency WHERE entity = '.((int) $conf->entity)
+            ." AND idem_key = '".$this->db->escape($key)."'"
+            ." AND date_created < '".$this->db->idate(dol_now() - self::TTL_SECONDS)."'");
+
+        $sql = 'INSERT INTO '.MAIN_DB_PREFIX.'letsfixtickets_idempotency (entity, idem_key, operation, payload_hash, response, date_created) VALUES ('
+            .((int) $conf->entity).", '".$this->db->escape($key)."', '".$this->db->escape($entry['operation'])."', '"
+            .$this->db->escape($entry['payload_hash'])."', '', '".$this->db->idate(dol_now())."')";
+
+        return (bool) $this->db->query($sql);
+    }
+
+    public function releaseClaim($key)
+    {
+        global $conf;
+
+        $this->db->query('DELETE FROM '.MAIN_DB_PREFIX.'letsfixtickets_idempotency WHERE entity = '.((int) $conf->entity)
+            ." AND idem_key = '".$this->db->escape($key)."'"
+            ." AND response = ''");
     }
 }

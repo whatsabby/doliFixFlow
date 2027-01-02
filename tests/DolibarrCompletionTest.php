@@ -100,6 +100,65 @@ final class DolibarrCompletionTest extends TestCase
         self::assertStringContainsString("'\\''.\$this->db->idate(dol_now()).'\\'", $mapping);
     }
 
+    public function testSetupPageIsNotAScaffoldAndUsesApprovedStagingHostSetting(): void
+    {
+        $setup = file_get_contents($this->moduleRoot() . '/admin/setup.php');
+
+        self::assertIsString($setup);
+        self::assertStringContainsString('LETSFIXTICKETS_STAGING_HOSTS', $setup);
+        self::assertStringContainsString('dol_set_const', $setup);
+        self::assertStringNotContainsString('module setup scaffold', strtolower($setup));
+    }
+
+    public function testRollbackReportsMappingRowsDeletedAndMigrationGuardIsConfigured(): void
+    {
+        $runner = file_get_contents($this->moduleRoot() . '/class/letsfixticketsmigrationrunner.class.php');
+        $api = file_get_contents($this->moduleRoot() . '/class/api_letsfixtickets.class.php');
+
+        self::assertIsString($runner);
+        self::assertIsString($api);
+        self::assertStringContainsString('SELECT COUNT(*) as nb', $runner);
+        self::assertStringContainsString("mappings_deleted'", $runner);
+        self::assertStringContainsString('isStagingHost', $api);
+        self::assertStringContainsString('LETSFIXTICKETS_STAGING_HOSTS', $api);
+    }
+
+    public function testMigrationRunnerCreatesSyntheticAgentsAndNativeCategoryDefinitions(): void
+    {
+        $runner = file_get_contents($this->moduleRoot() . '/class/letsfixticketsmigrationrunner.class.php');
+
+        self::assertIsString($runner);
+        self::assertStringContainsString('ensureAgentAccounts', $runner);
+        self::assertStringContainsString('ensureCategoryDefinitions', $runner);
+        self::assertStringContainsString("map('agent'", $runner);
+        self::assertStringContainsString('SUPPORTCANDY_CATEGORY_', $runner);
+    }
+
+    public function testMigrationRunnerCreatesCustomerContactsAndExternalUsers(): void
+    {
+        $runner = file_get_contents($this->moduleRoot() . '/class/letsfixticketsmigrationrunner.class.php');
+
+        self::assertIsString($runner);
+        self::assertStringContainsString('ensureCustomerAccounts', $runner);
+        self::assertStringContainsString("map('customer_contact'", $runner);
+        self::assertStringContainsString("map('customer_user'", $runner);
+        self::assertStringContainsString('$user->socid', $runner);
+    }
+
+    public function testRollbackAndIdempotencyRemediationContracts(): void
+    {
+        $runner = file_get_contents($this->moduleRoot() . '/class/letsfixticketsmigrationrunner.class.php');
+        $store = file_get_contents($this->moduleRoot() . '/class/letsfixticketsidempotencystore.class.php');
+
+        self::assertIsString($runner);
+        self::assertIsString($store);
+        self::assertStringContainsString('customer_user', $runner);
+        self::assertStringContainsString('customer_contact', $runner);
+        self::assertStringContainsString('dolibarr_category', $runner);
+        self::assertStringContainsString('tryClaim', $store);
+        self::assertStringContainsString('ON DUPLICATE KEY UPDATE', $store);
+    }
+
     public function testNativeTicketExtrafieldInstallerDeclaresApprovedFields(): void
     {
         $installerPath = $this->moduleRoot() . '/class/letsfixticketsextrafields.class.php';

@@ -2,6 +2,8 @@
 
 require_once DOL_DOCUMENT_ROOT.'/ticket/class/ticket.class.php';
 require_once DOL_DOCUMENT_ROOT.'/societe/class/societe.class.php';
+require_once DOL_DOCUMENT_ROOT.'/contact/class/contact.class.php';
+require_once DOL_DOCUMENT_ROOT.'/user/class/user.class.php';
 require_once __DIR__.'/letsfixticketsapicore.class.php';
 require_once __DIR__.'/letsfixticketsmapping.class.php';
 require_once __DIR__.'/letsfixticketsmigrationplanner.class.php';
@@ -13,6 +15,7 @@ require_once __DIR__.'/letsfixticketsmigrationplanner.class.php';
 class LetsfixTicketsMigrationRunner
 {
     const SYSTEM = 'supportcandy';
+    const CATEGORY_CODE_PREFIX = 'SUPPORTCANDY_CATEGORY_';
 
     private $db;
     private $user;
@@ -34,6 +37,12 @@ class LetsfixTicketsMigrationRunner
             'severity_code' => $this->codes('c_ticket_severity'),
             'category_code' => $this->codes('c_ticket_category'),
         );
+        foreach (isset($plan['category_definitions']) ? $plan['category_definitions'] : array() as $category) {
+            $code = (string) $category['code'];
+            if (! in_array($code, $dictionaries['category_code'], true)) {
+                $dictionaries['category_code'][] = $code;
+            }
+        }
         foreach ($window as $ticket) {
             foreach ($dictionaries as $field => $codes) {
                 if (! in_array($ticket[$field], $codes, true)) {
@@ -51,14 +60,72 @@ class LetsfixTicketsMigrationRunner
         return $report;
     }
 
+    private function rollbackEntityMappings($sourceEntity, $targetType, $counter, $deleteCallback, array &$report)
+    {
+        $sql = 'SELECT target_id FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping"
+            ." WHERE source_system = '".self::SYSTEM."'"
+            ." AND source_entity = '".$this->db->escape($sourceEntity)."'"
+            ." AND target_type = '".$this->db->escape($targetType)."'"
+            .' AND entity = '.((int) $GLOBALS['conf']->entity);
+        $resql = $this->db->query($sql);
+        $rows = array();
+        while ($resql && ($obj = $this->db->fetch_object($resql))) {
+            $rows[] = (int) $obj->target_id;
+        }
+        foreach (array_unique($rows) as $targetId) {
+            if (! call_user_func($deleteCallback, $targetId)) {
+                $report['failures'][] = array('entity' => $sourceEntity, 'target_id' => $targetId, 'error' => 'delete_failed');
+                continue;
+            }
+            $report[$counter]++;
+        }
+    }
+
+    private function rollbackCategoryMappings(array &$report)
+    {
+        $sql = 'SELECT target_id FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping"
+            ." WHERE source_system = '".self::SYSTEM."'"
+            ." AND source_entity = 'dolibarr_category'"
+            .' AND entity = '.((int) $GLOBALS['conf']->entity);
+        $resql = $this->db->query($sql);
+        $rows = array();
+        while ($resql && ($obj = $this->db->fetch_object($resql))) {
+            $rows[] = (int) $obj->target_id;
+        }
+        foreach (array_unique($rows) as $categoryId) {
+            $category = $this->db->query('SELECT code FROM '.MAIN_DB_PREFIX.'c_ticket_category WHERE rowid = '.((int) $categoryId));
+            $categoryRow = $category ? $this->db->fetch_object($category) : null;
+            if (! $categoryRow) {
+                continue;
+            }
+            $code = $this->db->escape($categoryRow->code);
+            $inUse = $this->db->query('SELECT rowid FROM '.MAIN_DB_PREFIX."ticket WHERE category_code = '".$code."' LIMIT 1");
+            if ($inUse && $this->db->fetch_object($inUse)) {
+                $report['failures'][] = array('entity' => 'dolibarr_category', 'target_id' => $categoryId, 'error' => 'category_in_use');
+                continue;
+            }
+            if (! $this->db->query('DELETE FROM '.MAIN_DB_PREFIX.'c_ticket_category WHERE rowid = '.((int) $categoryId))) {
+                $report['failures'][] = array('entity' => 'dolibarr_category', 'target_id' => $categoryId, 'error' => $this->db->lasterror());
+                continue;
+            }
+            $report['categories_deleted']++;
+        }
+    }
+
     public function run(array $plan, $offset, $limit)
     {
         $window = LetsfixTicketsMigrationPlanner::window($plan, $offset, $limit);
         $report = array(
             'created' => 0, 'skipped_existing' => 0, 'failed' => 0, 'threads_created' => 0, 'customers_created' => 0,
-            'attachments_mapped' => 0, 'failures' => array(),
+            'attachments_mapped' => 0, 'agents_created' => 0, 'categories_created' => 0,
+            'customer_contacts_created' => 0, 'customer_users_created' => 0, 'failures' => array(),
             'window' => array('offset' => (int) $offset, 'limit' => (int) $limit, 'tickets' => count($window)),
         );
+        $report['agents_created'] = $this->ensureAgentAccounts($plan);
+        $report['categories_created'] = $this->ensureCategoryDefinitions($plan);
+        $customerCreated = $this->ensureCustomerAccounts($plan);
+        $report['customer_contacts_created'] = $customerCreated['contacts'];
+        $report['customer_users_created'] = $customerCreated['users'];
         $customers = array();
         foreach ($plan['customers'] as $customer) {
             $customers[(string) $customer['source_id']] = $customer;
@@ -92,7 +159,11 @@ class LetsfixTicketsMigrationRunner
      */
     public function rollback()
     {
-        $report = array('tickets_deleted' => 0, 'customers_deleted' => 0, 'mappings_deleted' => 0, 'failures' => array());
+        $report = array(
+            'tickets_deleted' => 0, 'customers_deleted' => 0, 'customer_contacts_deleted' => 0,
+            'customer_users_deleted' => 0, 'agent_users_deleted' => 0, 'categories_deleted' => 0,
+            'mappings_deleted' => 0, 'failures' => array(),
+        );
         foreach (array('ticket' => 'tickets_deleted', 'customer' => 'customers_deleted') as $entity => $counter) {
             $resql = $this->db->query('SELECT rowid, target_id FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping WHERE source_system = '".self::SYSTEM."' AND source_entity = '".$entity."' AND entity = ".((int) $GLOBALS['conf']->entity));
             $rows = array();
@@ -114,9 +185,39 @@ class LetsfixTicketsMigrationRunner
                 }
             }
         }
+        $this->rollbackEntityMappings('agent', 'dolibarr_user', 'agent_users_deleted', function ($targetId) {
+            $object = new User($this->db);
+            if ($object->fetch($targetId) <= 0) {
+                return true;
+            }
+            return $object->delete($this->user) > 0;
+        }, $report);
+        $this->rollbackEntityMappings('customer_user', 'dolibarr_user', 'customer_users_deleted', function ($targetId) {
+            $object = new User($this->db);
+            if ($object->fetch($targetId) <= 0) {
+                return true;
+            }
+            return $object->delete($this->user) > 0;
+        }, $report);
+        $this->rollbackEntityMappings('customer_contact', 'contact', 'customer_contacts_deleted', function ($targetId) {
+            $object = new Contact($this->db);
+            if ($object->fetch($targetId) <= 0) {
+                return true;
+            }
+            return $object->delete($this->user) > 0;
+        }, $report);
+        $this->rollbackCategoryMappings($report);
         if (empty($report['failures'])) {
-            $this->db->query('DELETE FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping WHERE source_system = '".self::SYSTEM."' AND entity = ".((int) $GLOBALS['conf']->entity));
-            $report['mappings_deleted'] = (int) $this->db->affected_rows($this->db->query('SELECT 1'));
+            $countSql = 'SELECT COUNT(*) as nb FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping WHERE source_system = '".self::SYSTEM."' AND entity = ".((int) $GLOBALS['conf']->entity);
+            $countResult = $this->db->query($countSql);
+            $countRow = $countResult ? $this->db->fetch_object($countResult) : null;
+            $mappingCount = $countRow ? (int) $countRow->nb : 0;
+            $deleteResult = $this->db->query('DELETE FROM '.MAIN_DB_PREFIX."letsfixtickets_mapping WHERE source_system = '".self::SYSTEM."' AND entity = ".((int) $GLOBALS['conf']->entity));
+            if (! $deleteResult) {
+                $report['failures'][] = array('entity' => 'mapping', 'target_id' => 0, 'error' => $this->db->lasterror());
+            } else {
+                $report['mappings_deleted'] = $mappingCount;
+            }
         }
 
         return $report;
@@ -128,6 +229,184 @@ class LetsfixTicketsMigrationRunner
         $obj = $resql ? $this->db->fetch_object($resql) : null;
 
         return $obj ? (int) $obj->mid : 0;
+    }
+
+    private function ensureAgentAccounts(array $plan)
+    {
+        $created = 0;
+        foreach (isset($plan['agents']) ? $plan['agents'] : array() as $agent) {
+            $sourceId = (string) $agent['source_id'];
+            $existing = $this->mapped('agent', $sourceId);
+            if ($existing > 0) {
+                continue;
+            }
+
+            $login = isset($agent['login']) ? (string) $agent['login'] : 'sc_agent_'.$sourceId;
+            $resql = $this->db->query('SELECT rowid FROM '.MAIN_DB_PREFIX."user WHERE login = '".$this->db->escape($login)."'");
+            $obj = $resql ? $this->db->fetch_object($resql) : null;
+            if ($obj) {
+                $targetId = (int) $obj->rowid;
+            } else {
+                $user = new User($this->db);
+                $user->login = $login;
+                $user->lastname = isset($agent['name']) ? (string) $agent['name'] : 'Agent '.$sourceId;
+                $user->firstname = 'Synthetic';
+                $user->email = isset($agent['email']) ? (string) $agent['email'] : '';
+                $user->admin = 0;
+                $user->statut = 1;
+                $user->entity = (int) $GLOBALS['conf']->entity;
+                $password = 'SC-'.$sourceId.'-'.bin2hex(random_bytes(12)).'!';
+                if (method_exists($user, 'setPassword')) {
+                    $user->setPassword($this->user, $password);
+                } else {
+                    $user->pass = $password;
+                    $user->pass_encoding = 'clear';
+                }
+                $targetId = $user->create($this->user);
+                if ($targetId <= 0) {
+                    throw new Exception('agent_user_create_failed: '.$user->error);
+                }
+                $created++;
+            }
+
+            $this->map('agent', $sourceId, 'dolibarr_user', $targetId);
+        }
+
+        return $created;
+    }
+
+    private function ensureCategoryDefinitions(array $plan)
+    {
+        $created = 0;
+        foreach (isset($plan['category_definitions']) ? $plan['category_definitions'] : array() as $category) {
+            $code = (string) $category['code'];
+            $label = (string) $category['label'];
+            $resql = $this->db->query('SELECT rowid FROM '.MAIN_DB_PREFIX."c_ticket_category WHERE code = '".$this->db->escape($code)."'");
+            $obj = $resql ? $this->db->fetch_object($resql) : null;
+            if ($obj) {
+                continue;
+            }
+            $sql = 'INSERT INTO '.MAIN_DB_PREFIX."c_ticket_category (code, label, active) VALUES ('"
+                .$this->db->escape($code)."', '".$this->db->escape($label)."', 1)";
+            if (! $this->db->query($sql)) {
+                throw new Exception('category_create_failed: '.$this->db->lasterror());
+            }
+            $categoryId = (int) $this->db->last_insert_id(MAIN_DB_PREFIX.'c_ticket_category');
+            if ($categoryId > 0) {
+                $this->map('dolibarr_category', $code, 'dolibarr_category', $categoryId);
+            }
+            $created++;
+        }
+
+        return $created;
+    }
+
+    private function ensureCustomerAccounts(array $plan)
+    {
+        $created = array('thirdparties' => 0, 'contacts' => 0, 'users' => 0);
+        foreach (isset($plan['customers']) ? $plan['customers'] : array() as $customer) {
+            $sourceId = (string) $customer['source_id'];
+            $thirdpartyId = $this->mapped('customer', $sourceId);
+            if ($thirdpartyId <= 0) {
+                $thirdpartyId = $this->createThirdparty($customer);
+                if ($thirdpartyId > 0) {
+                    $created['thirdparties']++;
+                }
+            }
+            if ($thirdpartyId <= 0) {
+                continue;
+            }
+
+            $contactId = $this->mapped('customer_contact', $sourceId);
+            if ($contactId <= 0) {
+                $contactId = $this->createCustomerContact($customer, $thirdpartyId);
+                if ($contactId > 0) {
+                    $this->map('customer_contact', $sourceId, 'contact', $contactId);
+                    $created['contacts']++;
+                }
+            }
+
+            $userId = $this->mapped('customer_user', $sourceId);
+            if ($userId <= 0) {
+                $userId = $this->createCustomerUser($customer, $thirdpartyId);
+                if ($userId > 0) {
+                    $this->map('customer_user', $sourceId, 'dolibarr_user', $userId);
+                    $created['users']++;
+                }
+            }
+        }
+
+        return array('thirdparties' => $created['thirdparties'], 'contacts' => $created['contacts'], 'users' => $created['users']);
+    }
+
+    private function createThirdparty(array $customer)
+    {
+        $sourceId = (string) $customer['source_id'];
+        $soc = new Societe($this->db);
+        $soc->name = isset($customer['name']) ? (string) $customer['name'] : 'SupportCandy customer '.$sourceId;
+        $soc->email = isset($customer['email']) ? (string) $customer['email'] : '';
+        $soc->client = 1;
+        $soc->code_client = -1;
+        $soc->entity = (int) $GLOBALS['conf']->entity;
+        $id = $soc->create($this->user);
+        if ($id <= 0) {
+            throw new Exception('thirdparty_create_failed: '.$soc->error);
+        }
+        $this->map('customer', $sourceId, 'thirdparty', $id);
+
+        return (int) $id;
+    }
+
+    private function createCustomerContact(array $customer, $thirdpartyId)
+    {
+        $sourceId = (string) $customer['source_id'];
+        $contact = new Contact($this->db);
+        $contact->lastname = isset($customer['lastname']) ? (string) $customer['lastname'] : 'Customer';
+        $contact->firstname = isset($customer['firstname']) ? (string) $customer['firstname'] : (string) $customer['name'];
+        $contact->email = isset($customer['email']) ? (string) $customer['email'] : '';
+        $contact->socid = (int) $thirdpartyId;
+        $contact->statut = 1;
+        $contact->entity = (int) $GLOBALS['conf']->entity;
+        $id = $contact->create($this->user);
+        if ($id <= 0) {
+            throw new Exception('customer_contact_create_failed: '.$contact->error);
+        }
+
+        return (int) $id;
+    }
+
+    private function createCustomerUser(array $customer, $thirdpartyId)
+    {
+        $sourceId = (string) $customer['source_id'];
+        $login = isset($customer['login']) ? (string) $customer['login'] : 'sc_customer_'.$sourceId;
+        $resql = $this->db->query('SELECT rowid FROM '.MAIN_DB_PREFIX."user WHERE login = '".$this->db->escape($login)."'");
+        $obj = $resql ? $this->db->fetch_object($resql) : null;
+        if ($obj) {
+            return (int) $obj->rowid;
+        }
+
+        $user = new User($this->db);
+        $user->login = $login;
+        $user->lastname = isset($customer['lastname']) ? (string) $customer['lastname'] : 'Customer';
+        $user->firstname = isset($customer['firstname']) ? (string) $customer['firstname'] : 'Synthetic';
+        $user->email = isset($customer['email']) ? (string) $customer['email'] : '';
+        $user->socid = (int) $thirdpartyId;
+        $user->admin = 0;
+        $user->statut = 1;
+        $user->entity = (int) $GLOBALS['conf']->entity;
+        $password = 'SC-'.$sourceId.'-'.bin2hex(random_bytes(12)).'!';
+        if (method_exists($user, 'setPassword')) {
+            $user->setPassword($this->user, $password);
+        } else {
+            $user->pass = $password;
+            $user->pass_encoding = 'clear';
+        }
+        $id = $user->create($this->user);
+        if ($id <= 0) {
+            throw new Exception('customer_user_create_failed: '.$user->error);
+        }
+
+        return (int) $id;
     }
 
     private function importTicket(array $plan, array $customers)
@@ -146,6 +425,12 @@ class LetsfixTicketsMigrationRunner
         $ticket->severity_code = $plan['severity_code'];
         $ticket->fk_soc = $socid;
         $ticket->fk_user_create = $this->user->id;
+        if (! empty($plan['agent_source_ids'])) {
+            $assigneeId = $this->mapped('agent', (string) $plan['agent_source_ids'][0]);
+            if ($assigneeId > 0) {
+                $ticket->fk_user_assign = $assigneeId;
+            }
+        }
         $ticket->fk_statut = Ticket::STATUS_NOT_READ;
         $ticket->ref = $ticket->getDefaultRef();
         $ticket->array_options = array(
