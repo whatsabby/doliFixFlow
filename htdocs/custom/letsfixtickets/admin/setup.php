@@ -14,21 +14,22 @@ if (! $res) {
     die('Include of main.inc.php fails');
 }
 
-restrictedArea($user, 'letsfixtickets', 0, '');
+require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
+
+if (empty($user->admin) && ! $user->hasRight('letsfixtickets', 'admin')) {
+    accessforbidden();
+}
 
 llxHeader('', 'Letsfix Tickets Setup');
 
 $action = isset($_POST['action']) ? $_POST['action'] : '';
 if ($action === 'save_staging_hosts' && method_exists($db, 'escape')) {
-    if (! isset($_POST['token']) || ! verifyToken($_POST['token'])) {
-        $errors = 'Security token validation failed.';
+    // The CSRF token of this POST is already checked by main.inc.php.
+    $hosts = isset($_POST['LETSFIXTICKETS_STAGING_HOSTS']) ? trim((string) $_POST['LETSFIXTICKETS_STAGING_HOSTS']) : '';
+    if (dol_set_const($db, 'LETSFIXTICKETS_STAGING_HOSTS', $hosts, 'chaine', 0, '', $conf->entity) > 0) {
+        setEventMessages('Staging host allowlist saved.', null, 'mesgs');
     } else {
-        $hosts = isset($_POST['LETSFIXTICKETS_STAGING_HOSTS']) ? trim((string) $_POST['LETSFIXTICKETS_STAGING_HOSTS']) : '';
-        if (dol_set_const($db, 'LETSFIXTICKETS_STAGING_HOSTS', $hosts, 'chaine', 0, '', $conf->entity) > 0) {
-            setEventMessages('Staging host allowlist saved.', null, 'mesgs');
-        } else {
-            $errors = 'Unable to save the staging host allowlist.';
-        }
+        $errors = 'Unable to save the staging host allowlist.';
     }
 }
 

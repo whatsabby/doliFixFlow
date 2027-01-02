@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$OutputDirectory = "dist/staging",
-    [string]$Version = "0.6.8",
+    [string]$Version = "0.7.0",
     [switch]$StagingCandidate,
     [switch]$OwnerAuthorized
 )

@@ -11,6 +11,11 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 
 ## [Unreleased]
 
+## [0.7.0] - 2027-01-02
+
+### Fixed
+- Saving the setup page no longer calls the nonexistent `verifyToken()` function or relies on `admin.lib.php` being preloaded, and the page is now restricted to administrators.
+
 ### Changed
 - Rewrote the HTML user manual as a usage how-to (install, configure, ticket list, ticket card, REST API, access, troubleshooting), removing migration content and correcting which actions use native Ticket screens.
 

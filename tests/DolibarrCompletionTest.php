@@ -110,6 +110,17 @@ final class DolibarrCompletionTest extends TestCase
         self::assertStringNotContainsString('module setup scaffold', strtolower($setup));
     }
 
+    public function testSetupPageCanSaveAndIsRestrictedToAdministrators(): void
+    {
+        $setup = file_get_contents($this->moduleRoot() . '/admin/setup.php');
+
+        // verifyToken() does not exist in Dolibarr (CSRF is checked by main.inc.php); dol_set_const() needs admin.lib.php.
+        self::assertStringNotContainsString('verifyToken', $setup);
+        self::assertStringContainsString("/core/lib/admin.lib.php", $setup);
+        self::assertStringContainsString("hasRight('letsfixtickets', 'admin')", $setup);
+        self::assertStringContainsString('accessforbidden()', $setup);
+    }
+
     public function testRollbackReportsMappingRowsDeletedAndMigrationGuardIsConfigured(): void
     {
         $runner = file_get_contents($this->moduleRoot() . '/class/letsfixticketsmigrationrunner.class.php');
