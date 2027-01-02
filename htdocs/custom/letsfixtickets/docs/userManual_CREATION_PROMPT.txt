@@ -20,6 +20,7 @@ Design:
 - Keep the manual easy to scan and avoid dense paragraphs.
 
 Content inventory:
+- Module package installation prerequisites and activation workflow.
 - Native Dolibarr Ticket storage and native Ticket/detail behavior.
 - Ticket list filters: All, Unresolved, Unassigned, Mine, and Closed.
 - Ticket creation.
