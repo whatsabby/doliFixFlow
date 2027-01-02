@@ -9,7 +9,7 @@
 - UI pages return 200 with no PHP fatal/parse/warning text: `ticket_list.php`, `admin/migration.php`, `admin/setup.php`, native `ticket/index.php`.
 
 ## Cleanup
-Temporary API keys on users 5 and 6 cleared; browser session storage emptied. Test ticket id 73 (and its thread/attachment) remains on staging as fixture data.
+Temporary API keys on users 5 and 6 cleared (correction 2027-01-02: they were not, see `../staging/security/live_checks_0.7.1.md`); browser session storage emptied. Test ticket id 73 (and its thread/attachment) remains on staging as fixture data.
 
 # Residual risks (for owner assessment)
 

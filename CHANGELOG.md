@@ -11,6 +11,15 @@ Custom versioning scheme (3 numbers `X.Y.Z`, not standard SemVer):
 
 ## [Unreleased]
 
+### Verified
+- Live on staging with 0.7.1: staging-host allowlist saves, CSRF rejection on the setup page, SQL injection probes on list filters, screenshots; plus `composer audit`, PHP lint, PHPStan and an evidence privacy scan.
+
+### Security
+- Replaced the staging API keys of users 5 and 6, which were still set although earlier evidence recorded them as cleared.
+
+### Known issues
+- The module descriptor uses property names Dolibarr ignores (`language_files`, `required_by`, `conflict_with`).
+
 ## [0.7.1] - 2027-01-02
 
 ### Fixed

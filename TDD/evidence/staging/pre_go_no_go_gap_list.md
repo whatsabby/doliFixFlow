@@ -1,6 +1,7 @@
-# Pre Go/No-Go gap and closure list (module 0.6.17)
+# Pre Go/No-Go gap and closure list (module 0.7.1)
 
 > Review date: 2027-01-02
+> Live checks on 0.7.1: [security/live_checks_0.7.1.md](./security/live_checks_0.7.1.md)
 > Source commit at original review: `8ea211d`
 > This file distinguishes implemented changes, evidenced/closed items, live-manual checks, and owner decisions.
 
@@ -59,7 +60,7 @@ Validation:
 - **[PENDING-LIVE] [B]** Disable the native Ticket module and verify activation is blocked with a clear dependency error.
 - **[PENDING-LIVE] [B]** Perform install/enable/disable/reinstall against a blank or second staging database.
 - **[PENDING-LIVE] [R]** Capture representative mapping and idempotency row counts across disable/re-enable and upgrade cycles.
-- **[PARTIAL] [R]** Setup page is implemented and unit-covered; live saving of `LETSFIXTICKETS_STAGING_HOSTS` still needs staging evidence.
+- **[CLOSED] [R]** `LETSFIXTICKETS_STAGING_HOSTS` saved and persisted live on 0.7.1.
 - **[PENDING-LIVE] [R]** Test uninstall/remove behavior and document whether custom mapping tables are retained or removed.
 
 ## 4. Stage D UI and roles — TDD_STAGING_D.md
@@ -68,7 +69,7 @@ Validation:
 - **[PENDING-LIVE] [B]** Add a second customer fixture and ticket, then verify cross-customer direct UI access is denied.
 - **[PENDING-LIVE] [B]** Verify direct denial with separate users missing read, write, admin, and migrate rights.
 - **[PENDING-LIVE] [R]** Create approved technician and integration fixtures and exercise their role matrix.
-- **[PENDING-DOC] [D]** Capture final 0.6.17 screenshots for list, card/detail, setup, and migration pages.
+- **[CLOSED] [D]** 0.7.1 screenshots captured for list, card, setup, and migration pages.
 
 ## 5. Stage C and E API checks
 
@@ -96,11 +97,13 @@ Validation:
 
 - **[CLOSED]** Internal-note leakage, attachment validation, sensitive-field scans, local suite, and staging smoke evidence passed.
 - **[OWNER-DECISION — ACCEPTED: REQUIRE REMEDIATION] [R]** Residual risks are not accepted for staging or release; remaining blocking risks must be remediated and revalidated before Go/No-Go. Decision recorded on 2027-01-02.
-- **[PENDING-LIVE] [R]** Re-open user 5 and user 6 cards and confirm temporary API keys are empty.
-- **[PENDING-LIVE] [R]** Run dependency/vulnerability and static-analysis tools such as Composer audit, PHPStan, or PHPCS.
-- **[PENDING-LIVE] [R]** Test CSRF on admin pages, XSS in rendered thread content, and SQL injection against UI list filters.
+- **[PARTIAL] [B]** Users 5 and 6 still had API keys. Both were replaced with unrecorded values on 2027-01-02; emptying the fields needs a database update by the owner.
+- **[CLOSED] [R]** Composer audit, `php -l`, and PHPStan run; no advisories or security findings.
+- **[PENDING] [R]** Module descriptor uses property names Dolibarr ignores (`language_files`, `required_by`, `conflict_with`).
+- **[CLOSED] [R]** CSRF on the setup page and SQL injection on list filters passed live.
+- **[PENDING-LIVE] [R]** Test XSS in rendered thread content.
 - **[OWNER-DECISION — ACCEPTED: CURRENT RESTRICTED SET] [R]** Keep the current restricted-field set visible to staff, including `ip_address`; customer masking remains unchanged. Recorded on 2027-01-02.
-- **[PENDING-DOC] [R]** Extend the evidence/export privacy scan beyond API-key patterns to emails, phones, names, and personal identifiers.
+- **[PARTIAL] [R]** Privacy scan passed for emails, phones, DNI/NIE, IBAN, IPs, and tokens; personal names still need a manual review.
 
 ## 8. Stage H package and release
 

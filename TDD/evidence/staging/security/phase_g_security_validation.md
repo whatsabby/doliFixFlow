@@ -2,6 +2,8 @@
 
 Run against `https://stg.core.letsfix.es/htdocs` with temporary API keys for admin (user 5) and customer fixture (user 6, thirdparty 11). Keys were cleared afterwards and are not recorded here.
 
+> Correction (2027-01-02): the keys had not been cleared. See [live_checks_0.7.1.md](./live_checks_0.7.1.md).
+
 | # | Check | Expected | Result |
 |---|-------|----------|--------|
 | 1 | Admin creates ticket (thirdparty 11) with internal + public thread | 200 | PASS (create 200, threads 200/200) |
