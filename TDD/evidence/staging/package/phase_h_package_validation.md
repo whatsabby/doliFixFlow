@@ -1,4 +1,48 @@
-# Stage H — Package eligibility (candidate 0.6.17)
+# Stage H — Package eligibility
+
+## Candidate 0.7.1 (current, 2027-01-02)
+
+- Source commit frozen: `679c53a`, tag `0.7.1`.
+- ZIP: `dist/staging/letsfixtickets-0.7.1.zip` (45365 bytes); manifest: `letsfixtickets-0.7.1.zip.manifest.json`.
+- SHA-256: `56b8f24f1ea8782319b33d64f2383ee60056e497a1c20a01b23c3c2fe00c5877` (recomputed, matches the manifest).
+- Local tests: 173 tests, 482 assertions, OK. Module PHP lint clean.
+- Owner authorization to commit, tag and build: given on 2027-01-02.
+- Blank or second instance: **not available**.
+- Go/No-Go: **PENDING** owner signature.
+
+| Step on staging (upgrade from 0.7.0, recorded by the owner) | Result |
+|------|--------|
+| Deploy ZIP through *Deploy external module* | pass |
+| Disable, then enable | pass (menu removed, then restored; listed as 0.7.1) |
+| Module ticket list (38 rows) and native ticket card | pass |
+| Setup page, Save | pass ("Staging host allowlist saved.", empty value) |
+| Migration page as `stgadmin` | pass |
+| Ticket count before / after | 38 / 38 |
+| Separate remove step | not run; the ZIP upload was used as the reinstall |
+
+## Candidate 0.7.0 (rejected)
+
+- Source commit frozen: `0a33d34`, tag `0.7.0`.
+- ZIP: `dist/staging/letsfixtickets-0.7.0.zip` (45347 bytes, 33 files); manifest: `letsfixtickets-0.7.0.zip.manifest.json`.
+- SHA-256: `7e1851541449c5a3fe20c2d61c940e34411be9f635c88d39c5ade3b1d6c0f02e` (recomputed, matches the manifest).
+- Layout: single `letsfixtickets/` root. The owner chose to include all of `docs/`, including internal notes.
+- Local tests: 171 tests, 473 assertions, OK.
+- Owner authorization to commit, tag and build: given on 2027-01-02.
+- Staging run of 0.7.0 (recorded by the owner, 2027-01-02): see below.
+- Blank or second instance: **not available**; only an in-place cycle on staging is possible.
+- Go/No-Go: **NO-GO for 0.7.0** (setup save fails); replaced by 0.7.1.
+
+| Step (upgrade from 0.6.17) | Result |
+|------|--------|
+| Deploy ZIP through *Deploy external module* | installed, module listed as 0.7.0 |
+| Disable, then enable | pass (menu removed, then restored) |
+| Module ticket list and native ticket card | pass |
+| Setup page, Save | **FAIL**: blank page, `dol_set_const()` does not exist (fixed in source, not yet packaged) |
+| Migration page as `stgadmin` | **FAIL**: "Access denied" |
+| Ticket count before / after | 38 / 38 |
+| Separate remove step | not run; the ZIP upload was used as the reinstall |
+
+## Candidate 0.6.17 (superseded)
 
 - Source commit frozen: `c0fe5c3` (module sources unchanged since the 0.6.17 build; only docs/evidence added after).
 - ZIP: `dist/staging/letsfixtickets-0.6.17.zip` (22546 bytes); manifest: `letsfixtickets-0.6.17.zip.manifest.json`.

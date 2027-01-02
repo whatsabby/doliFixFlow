@@ -14,7 +14,9 @@ if (! $res) {
     die('Include of main.inc.php fails');
 }
 
-restrictedArea($user, 'letsfixtickets', 0, '', 'migrate');
+if (empty($user->admin) && ! $user->hasRight('letsfixtickets', 'migrate')) {
+    accessforbidden();
+}
 
 llxHeader('', 'Letsfix Migration');
 print '<div class="fichecenter">';

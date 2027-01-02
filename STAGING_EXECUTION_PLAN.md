@@ -1,8 +1,8 @@
 # Dolibarr Staging Execution Plan
 
 > Scope: Letsfix-first Dolibarr staging, migration, validation, and package eligibility
-> Status: Stages F and G passed on 0.6.17; Stage H package validation passed; owner Go/No-Go remains pending
-> Branch: `feat/execution_plan_phaseG`
+> Status: Stages F and G passed on 0.6.17; Stage H candidate 0.7.1 passed the staging upgrade and disable/enable run; owner Go/No-Go pending
+> Branch: `feat/execution_plan_phaseH`
 > Production cutover: explicitly excluded
 
 ## Objective
@@ -213,7 +213,7 @@ Exit gate:
 
 - [x] Package layout valid.
 - [x] SHA-256 matches the built ZIP.
-- [x] Clean staging install succeeds (in-place reinstall cycle on the single staging instance; see evidence).
+- [ ] Clean staging install succeeds (0.7.1 passed as an in-place upgrade with disable/enable; no blank instance is available).
 - [ ] Owner signs the Go/No-Go record.
 
 Evidence:
