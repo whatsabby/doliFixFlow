@@ -1,6 +1,7 @@
-# Pre Go/No-Go gap and closure list (module 0.6.17)
+# Pre Go/No-Go gap and closure list (module 0.7.1)
 
 > Review date: 2027-01-02
+> Live checks on 0.7.1: [security/live_checks_0.7.1.md](./security/live_checks_0.7.1.md)
 > Source commit at original review: `8ea211d`
 > This file distinguishes implemented changes, evidenced/closed items, live-manual checks, and owner decisions.
 
@@ -51,7 +52,7 @@ Validation:
 
 - **[PENDING-LIVE] [B]** Independently review staging/production isolation across database, document root, SMTP, cron, and webhooks.
 - **[PENDING-LIVE] [B]** Record owner confirmation of isolation authorization and secret-handling acknowledgement.
-- **[PENDING-LIVE] [R]** Create and document approved credentialed fixtures for customer, technician, admin, and integration roles.
+- **[CLOSED] [R]** Synthetic customer, read-only, technician, and no-rights users created and documented in [security/live_checks_group_b_0.7.1.md](./security/live_checks_group_b_0.7.1.md).
 - **[PENDING-LIVE] [D]** Record formal approval for Stage B.
 
 ## 3. Stage B lifecycle — TDD_STAGING_B.md
@@ -59,24 +60,24 @@ Validation:
 - **[PENDING-LIVE] [B]** Disable the native Ticket module and verify activation is blocked with a clear dependency error.
 - **[PENDING-LIVE] [B]** Perform install/enable/disable/reinstall against a blank or second staging database.
 - **[PENDING-LIVE] [R]** Capture representative mapping and idempotency row counts across disable/re-enable and upgrade cycles.
-- **[PARTIAL] [R]** Setup page is implemented and unit-covered; live saving of `LETSFIXTICKETS_STAGING_HOSTS` still needs staging evidence.
+- **[CLOSED] [R]** `LETSFIXTICKETS_STAGING_HOSTS` saved and persisted live on 0.7.1.
 - **[PENDING-LIVE] [R]** Test uninstall/remove behavior and document whether custom mapping tables are retained or removed.
 
 ## 4. Stage D UI and roles — TDD_STAGING_D.md
 
 - **[PENDING-LIVE] [B]** Re-authenticate customer user 6 and verify the custom module list.
-- **[PENDING-LIVE] [B]** Add a second customer fixture and ticket, then verify cross-customer direct UI access is denied.
-- **[PENDING-LIVE] [B]** Verify direct denial with separate users missing read, write, admin, and migrate rights.
-- **[PENDING-LIVE] [R]** Create approved technician and integration fixtures and exercise their role matrix.
-- **[PENDING-DOC] [D]** Capture final 0.6.17 screenshots for list, card/detail, setup, and migration pages.
+- **[PARTIAL] [B]** Second customer added; cross-customer access denied in the API. The direct UI check needs a sign-in as that user.
+- **[PARTIAL] [B]** Users missing read, write, and admin rights are denied in the API; UI denial not run. There is no separate migrate right.
+- **[CLOSED] [R]** Technician and integration (API key) role matrix passed in the API.
+- **[CLOSED] [D]** 0.7.1 screenshots captured for list, card, setup, and migration pages.
 
 ## 5. Stage C and E API checks
 
-- **[PENDING-LIVE] [R]** Complete attachment binary upload/download round trips and verify disk presence, permissions, and customer isolation.
-- **[PENDING-LIVE] [R]** Test simultaneous replay with the same idempotency key and confirm no duplicate write.
-- **[PENDING-LIVE] [R]** Assess rate limiting and brute-force behavior for invalid API keys.
-- **[PENDING-LIVE] [R]** Exercise technician write-only and integration key paths live.
-- **[PARTIAL] [D]** Pagination/filter unit coverage exists; live edge cases such as huge limit and offset beyond the total remain incomplete.
+- **[OWNER-DECISION] [B]** Attachment upload/download round trip passed live, but customer isolation failed: an external user can download another ticket's file through Dolibarr core's documents API. See [security/live_checks_group_b_0.7.1.md](./security/live_checks_group_b_0.7.1.md).
+- **[CLOSED] [R]** Simultaneous replay with the same idempotency key created one thread only.
+- **[PARTIAL] [R]** Invalid API keys are rejected with 401; no rate limiting or lockout was observed in 30 attempts.
+- **[CLOSED] [R]** Technician and integration key paths passed live.
+- **[CLOSED] [D]** Live pagination/filter edge cases passed.
 
 ## 6. Stage F migration
 
@@ -96,11 +97,14 @@ Validation:
 
 - **[CLOSED]** Internal-note leakage, attachment validation, sensitive-field scans, local suite, and staging smoke evidence passed.
 - **[OWNER-DECISION — ACCEPTED: REQUIRE REMEDIATION] [R]** Residual risks are not accepted for staging or release; remaining blocking risks must be remediated and revalidated before Go/No-Go. Decision recorded on 2027-01-02.
-- **[PENDING-LIVE] [R]** Re-open user 5 and user 6 cards and confirm temporary API keys are empty.
-- **[PENDING-LIVE] [R]** Run dependency/vulnerability and static-analysis tools such as Composer audit, PHPStan, or PHPCS.
-- **[PENDING-LIVE] [R]** Test CSRF on admin pages, XSS in rendered thread content, and SQL injection against UI list filters.
+- **[PARTIAL] [B]** Users 5 and 6 still had API keys. Both were replaced with unrecorded values on 2027-01-02; emptying the fields needs a database update by the owner.
+- **[CLOSED] [R]** Composer audit, `php -l`, and PHPStan run; no advisories or security findings.
+- **[PENDING] [R]** Module descriptor uses property names Dolibarr ignores (`language_files`, `required_by`, `conflict_with`).
+- **[CLOSED] [R]** CSRF on the setup page and SQL injection on list filters passed live.
+- **[CLOSED] [R]** XSS probe in thread content did not execute on the module or native ticket pages.
+- **[OWNER-DECISION] [R]** Internal read-only users get an empty list but can open tickets that have no customer. Decide whether they see all tickets or none.
 - **[OWNER-DECISION — ACCEPTED: CURRENT RESTRICTED SET] [R]** Keep the current restricted-field set visible to staff, including `ip_address`; customer masking remains unchanged. Recorded on 2027-01-02.
-- **[PENDING-DOC] [R]** Extend the evidence/export privacy scan beyond API-key patterns to emails, phones, names, and personal identifiers.
+- **[PARTIAL] [R]** Privacy scan passed for emails, phones, DNI/NIE, IBAN, IPs, and tokens; personal names still need a manual review.
 
 ## 8. Stage H package and release
 

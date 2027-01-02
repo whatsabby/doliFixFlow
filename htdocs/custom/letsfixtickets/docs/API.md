@@ -64,6 +64,8 @@ Maximum size: 10 MB.
 
 The API validates the filename, extension, and size. It stores content beneath the native Ticket document directory.
 
+Downloads go through Dolibarr core, not this module. In Dolibarr 20.0.2, core does not limit ticket file downloads by third party: an external user with the ticket read right can download a file from another ticket if they know its ref and file name.
+
 ## Migration endpoints
 
 | Method | Path | Access | Purpose |
